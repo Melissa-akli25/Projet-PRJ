@@ -1,4 +1,4 @@
-package fr.miageconnect.backend;
+package fr.studentconnect.backend;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

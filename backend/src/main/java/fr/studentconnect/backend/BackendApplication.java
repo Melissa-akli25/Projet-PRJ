@@ -1,4 +1,4 @@
-package fr.miageconnect.backend;
+package fr.studentconnect.backend;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
