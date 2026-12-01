@@ -745,3 +745,125 @@ Le fichier `entity/formation.java` a également été renommé en `Formation.jav
 | Authentification commune | À réaliser (équipe) |
  
 La fonctionnalité F4 dispose d'une première version complète côté backend : partage, validation par un professeur et contrôle de la visibilité, couverts par 28 tests automatisés. Les prochaines étapes portent sur la catégorisation des ressources par matière, l'intégration de la page React, le test de bout en bout avec MySQL et la documentation de l'API.
+
+
+# Avancement de la livraison v0.1.0 — F5 Gestion des demandes d'entraide
+
+Cette section présente les travaux réalisés par Hélios LOTT sur la fonctionnalité F5. La fiche détaillée se trouve dans `doc/features/F5-demandes-entraide.md`.
+
+## 1. Objectif de la fonctionnalité
+
+F5 permet à un étudiant bloqué sur une matière de **publier une demande d'entraide** : il décrit sa difficulté, choisit la matière concernée et indique les compétences recherchées. Les autres étudiants, y compris d'autres universités, peuvent consulter ces demandes et les filtrer.
+
+Lorsqu'elles sont saisies librement, les données se dégradent vite. F5 apporte donc deux traitements :
+
+- **normaliser les compétences** pour éviter les doublons (« JAVA », « Java », « Programation Java ») ;
+- **signaler les demandes similaires** déjà ouvertes, pour éviter que les réponses se dispersent.
+
+Le choix de l'étudiant qui aidera ne fait pas partie de F5 : il relève de F14 (v1.0.0).
+
+## 2. Modélisation et base de données
+
+F5 ajoutera deux tables à la base `miage_connect` :
+
+| Table | Rôle |
+|---|---|
+| `demande_entraide` | Auteur, matière, titre, description, statut, dates de création et de mise à jour |
+| `demande_competence` | Compétences recherchées par une demande. Clé composite (`demande_id`, `competence_id`) |
+
+La table `demande_entraide` est reliée aux tables `etudiant` (l'auteur) et `matiere` de F1. La table `demande_competence` réutilise la table `competence` de F1, **sans la modifier**.
+
+Le statut est limité aux valeurs `OUVERTE`, `EN_COURS`, `RESOLUE` et `FERMEE` par une contrainte `CHECK`. Un index sur (`matiere_id`, `statut`) accélère la recherche des demandes ouvertes d'une matière.
+
+Le script prévu est `database/migrations/miage_connect_f5.sql`. Il suivra la même convention que F1, F3 et F4.
+
+## 3. Algorithmes
+
+### 3.1. Normalisation et rapprochement des compétences
+
+Chaque libellé saisi est d'abord **normalisé** : on supprime les espaces en début et en fin, on passe en minuscules, on retire les accents et la ponctuation (en conservant `+` et `#`), puis on réduit les espaces multiples. Ensuite :
+
+- si la forme normalisée existe déjà, la compétence existante est réutilisée ;
+- sinon, on calcule pour chaque compétence la similarité `sim = 1 − lev / max(longueurs)`, où `lev` est la **distance de Levenshtein**. Les compétences avec `sim ≥ 0,8` sont proposées en suggestion (3 au plus) ;
+- si aucune n'atteint ce seuil, le libellé devient une nouvelle compétence.
+
+*Exemple :* « Programation objet » et « programmation objet » ne diffèrent que d'une lettre. On a donc `lev = 1` et `sim = 1 − 1/19 ≈ 0,95` : *Programmation objet* est proposée.
+
+### 3.2. Détection des demandes similaires
+
+Avant la publication, on compare la nouvelle demande aux demandes **ouvertes de la même matière** :
+
+`score = 0,7 × J(compétences) + 0,3 × J(mots du titre)`, où `J` est la **similarité de Jaccard** (intersection / union).
+
+Les demandes dont le score atteint 0,5 sont signalées (3 au plus). Ce signalement est **informatif** : il n'empêche jamais de publier.
+
+### 3.3. Complexité et alternatives
+
+| Algorithme | Temps | Mémoire |
+|---|---|---|
+| Rapprochement (n compétences, L caractères) | O(n·L²) | O(L) |
+| Demandes similaires (d demandes) | O(d), grâce à un tas de taille 3 | O(d) |
+
+Le calcul de Levenshtein est sauté dès que la différence de longueur dépasse la distance tolérée.
+
+Les alternatives écartées sont la comparaison exacte seule, le codage phonétique (Soundex), les embeddings et TF-IDF. Le détail est dans la fiche.
+
+## 4. Règles métier
+
+- Une demande a de **1 à 5 compétences distinctes**, un titre de 5 à 120 caractères et une description de 20 à 2 000 caractères.
+- Un étudiant inactif ne peut pas publier.
+- Cycle de vie : `OUVERTE` → `EN_COURS` ou `FERMEE` ; `EN_COURS` → `OUVERTE`, `RESOLUE` ou `FERMEE`. `RESOLUE` et `FERMEE` sont des états finaux.
+- Seul l'auteur peut changer le statut de sa demande.
+
+## 5. Développement du backend et de l'API REST
+
+Un **prototype en Java pur** des deux algorithmes est réalisé. Il compile, s'exécute et retrouve les résultats des exemples de la fiche. Il sera intégré dans `domain/entraide/`.
+
+Endpoints prévus (erreurs au format `problem+json`) :
+
+| Méthode | Route | Rôle |
+|---|---|---|
+| `POST` | `/api/v1/demandes-entraide` | Publier une demande |
+| `GET` | `/api/v1/demandes-entraide` | Rechercher (filtres : matière, compétence, statut) |
+| `GET` | `/api/v1/demandes-entraide/{id}` | Consulter une demande |
+| `PATCH` | `/api/v1/demandes-entraide/{id}/statut` | Changer le statut |
+| `POST` | `/api/v1/demandes-entraide/similaires` | Prévisualiser les demandes similaires |
+| `GET` | `/api/v1/competences/rapprochement` | Rapprocher un libellé du référentiel |
+
+## 6. Développement du frontend
+
+Écrans prévus dans `frontend/src/entraide/` : un formulaire de publication (suggestions de compétences et encart des demandes similaires), une liste filtrable et une page de détail.
+
+## 7. Tests et validation
+
+Deux tests de scénario sont définis pour vérifier le comportement et les limites de l'algorithme :
+
+| Test | Résultat attendu |
+|---|---|
+| T1 : compétences « Java », « java » puis « Programmation Java » | « Java » et « java » sont fusionnées ; « Programmation Java » devient une nouvelle compétence |
+| T2 : compétences « POO » et « Programmation orientée objet » | Deux compétences distinctes : Levenshtein ne relie pas un sigle à sa forme longue |
+
+Les tests unitaires JUnit des algorithmes, du service et de l'API sont à réaliser.
+
+## 8. Gestion du code et intégration continue
+
+Le développement de F5 est réalisé sur la branche :
+
+`feature/F5-demandes-entraide`
+
+Une issue GitHub suit l'avancement des cinq étapes de la démarche. La fiche d'idéation a été déposée sur la branche, et une Pull Request en brouillon vers `main` a été ouverte pour sa validation.
+
+## 9. État d'avancement de F5
+
+| Élément | État |
+|---|---|
+| Fiche d'idéation | Réalisée, en attente de validation |
+| Prototype des algorithmes (Java pur) | Réalisé |
+| Script SQL | À réaliser |
+| Entités, repositories et service | À réaliser |
+| API REST et gestion des erreurs | À réaliser |
+| Tests unitaires automatisés | À réaliser |
+| Interface React | À réaliser |
+
+La fonctionnalité F5 a terminé sa phase d'idéation et dispose d'un prototype de ses deux algorithmes. Les prochaines étapes portent sur l'intégration dans le backend, une fois les repositories communs de F1 fusionnés dans `main`, puis sur l'API REST, les tests et l'interface React.
+
