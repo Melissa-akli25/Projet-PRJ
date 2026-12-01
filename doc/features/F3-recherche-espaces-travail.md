@@ -1,4 +1,4 @@
-# F<n> : F3-recherche-espaces-travail
+# F3 : Recherche-espaces-travail
 
 | | |
 |---|---|
