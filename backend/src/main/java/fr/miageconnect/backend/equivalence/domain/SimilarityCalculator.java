@@ -1,8 +1,10 @@
-
 package fr.miageconnect.backend.equivalence.domain;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
 
 public final class SimilarityCalculator {
 
@@ -55,5 +57,82 @@ public final class SimilarityCalculator {
         }
 
         return bigrammes;
+    }
+
+    public static SimilarityScore cosine(String contentA, String contentB, List<String> corpus) {
+        if(contentA == null || contentB == null) {
+            return SimilarityScore.ZERO;
+        }
+    
+        List<String> tokensA = TextNormalizer.tokenize(contentA);
+        List<String> tokensB = TextNormalizer.tokenize(contentB);
+        if(tokensA.isEmpty() || tokensB.isEmpty()) {
+            return SimilarityScore.ZERO;
+        }
+    
+        List<String> documents = (corpus == null) ? List.of(contentA, contentB) : corpus;
+    
+        Map<String, Integer> df = new HashMap<>();
+        for(String document : documents) {
+            List<String> mots = TextNormalizer.tokenize(document);
+            List<String> motsUniques = new ArrayList<>(new HashSet<>(mots));
+        
+            for(String mot : motsUniques) {
+                if(df.containsKey(mot)) {
+                    df.put(mot, df.get(mot) + 1);
+                }else {
+                    df.put(mot, 1);
+                }
+            }
+        }
+        int n = documents.size();
+    
+        Map<String, Double> vecteurA = vecteur(tokensA, df, n);
+        Map<String, Double> vecteurB = vecteur(tokensB, df, n);
+    
+        double produitScalaire = 0.0;
+        for(Map.Entry<String, Double> entree : vecteurA.entrySet()) {
+            Double valeurB = vecteurB.get(entree.getKey());
+            if(valeurB != null) {
+                produitScalaire += entree.getValue() * valeurB;
+            }
+        }
+    
+        double normeA = norme(vecteurA);
+        double normeB = norme(vecteurB);
+        if(normeA == 0 || normeB == 0) {
+            return SimilarityScore.ZERO;
+        }
+    
+        return new SimilarityScore(Math.min(1.0, produitScalaire / (normeA * normeB)));
+    }
+    
+    private static Map<String, Double> vecteur(List<String> tokens, Map<String, Integer> df, int n) {
+        Map<String, Double> vecteur = new HashMap<>();
+    
+        for (String mot : tokens) {
+            if (vecteur.containsKey(mot)) {
+                vecteur.put(mot, vecteur.get(mot) + 1.0);
+            } else {
+                vecteur.put(mot, 1.0);
+            }
+        }
+    
+        // Calcule poids TF-IDF de chaque mot
+        for (Map.Entry<String, Double> entree : vecteur.entrySet()) {
+            int frequenceDocument = df.getOrDefault(entree.getKey(), 0);
+            double idf = Math.log((1.0 + n) / (1.0 + frequenceDocument)) + 1.0;
+            entree.setValue(entree.getValue() * idf);
+        }
+    
+        return vecteur;
+    }
+    
+    private static double norme(Map<String, Double> vecteur) {
+        double somme = 0.0;
+        for (double valeur : vecteur.values()) {
+            somme += valeur * valeur;
+        }
+        return Math.sqrt(somme);
     }
 }
