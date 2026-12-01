@@ -1,6 +1,7 @@
 package fr.miageconnect.backend.equivalence.adapters.web;
 
 import fr.miageconnect.backend.equivalence.application.SubjectNotFoundException;
+import fr.miageconnect.backend.equivalence.application.UniversityNotFoundException;
 
 import java.util.stream.Collectors;
 
@@ -16,6 +17,11 @@ public class EquivalenceExceptionHandler {
 
     @ExceptionHandler(SubjectNotFoundException.class)
     public ProblemDetail matiereIntrouvable(SubjectNotFoundException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());
+    }
+
+    @ExceptionHandler(UniversityNotFoundException.class)
+    public ProblemDetail universiteIntrouvable(UniversityNotFoundException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());
     }
 
