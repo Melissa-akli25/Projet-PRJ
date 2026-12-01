@@ -52,4 +52,35 @@ public class FindEquivalentSubjectsTest {
         assertEquals(1, resultats.size());
         assertEquals(AUTRE_UNIVERSITE, resultats.get(0).subject());
     }
+
+    @Test
+    void exclutLesMatieresSousLeScoreMinimum() {
+        double score = service.execute(1L, 0.0, 10).get(0).score().value();
+
+        assertEquals(1, service.execute(1L, score, 10).size());
+        assertEquals(0, service.execute(1L, score + 0.01, 10).size());
+    }
+
+    @Test
+    void limiteLeNombreDeResultats() {
+        Subject autre2 = new Subject(4L, "Bases de données avancées", "SQL modèle relationnel index", 6, 30L);
+        FindEquivalentSubjects serviceAvecDeuxCandidates = new FindEquivalentSubjects(new FakeSubjectRepository(List.of(SOURCE, AUTRE_UNIVERSITE, autre2)));
+
+        assertEquals(2, serviceAvecDeuxCandidates.execute(1L, 0.0, 10).size());
+        assertEquals(1, serviceAvecDeuxCandidates.execute(1L, 0.0, 1).size());
+    }
+
+    @Test
+    void trieLesResultatsParScoreDecroissant() {
+        Subject loin = new Subject(4L, "Algèbre", "matrices vecteurs", 6, 20L);
+        Subject proche = new Subject(5L, "Bases de données", "SQL modèle relationnel normalisation", 6, 30L);
+        FindEquivalentSubjects serviceAvecDeuxCandidates = new FindEquivalentSubjects(new FakeSubjectRepository(List.of(SOURCE, loin, proche)));
+
+        List<SubjectMatch> resultats = serviceAvecDeuxCandidates.execute(1L, 0.0, 10);
+
+        assertEquals(2, resultats.size());
+        assertEquals(proche, resultats.get(0).subject());
+        assertEquals(loin, resultats.get(1).subject());
+    }
+
 }
