@@ -299,3 +299,269 @@ Afin d’assurer une traçabilité de l’usage de l’IA dans notre projet, les
 ![](part-ia.svg){.araignee}
 
 Valeurs dans `doc/part-ia.json`, régénérées à chaque compilation. <!-- Commenter honnêtement les dépassements de plafond. -->
+
+# Avancement de la livraison v0.1.0 — F3 Recherche d'espaces de travail
+
+Cette section présente les travaux réalisés par Yasmine HADDAG sur la fonctionnalité F3.
+
+## 1. Objectif de la fonctionnalité
+
+La fonctionnalité F3 vise à aider les étudiants à trouver un espace de travail adapté à leurs besoins et à leurs contraintes.
+
+Elle permet de rechercher des bibliothèques et des espaces de travail selon plusieurs critères :
+- La localisation géographique de l'étudiant ;
+- La distance maximale souhaitée ;
+- Les équipements nécessaires ;
+- Le jour et les horaires de disponibilité ;
+- Le niveau de calme souhaité.
+
+L'objectif est de proposer des espaces correspondant aux besoins de l'étudiant et de les classer selon leur pertinence.
+
+## 2. Modélisation et base de données
+
+La base de données MySQL `miage_connect` contient quatre tables supplémentaires dédiées à la recherche d'espaces de travail :
+
+| Table | Rôle |
+|---|---|
+| `espace_travail` | Informations sur les espaces : nom, adresse, ville, coordonnées géographiques, capacité et niveau de calme |
+| `equipement` | Liste des équipements disponibles |
+| `espace_equipement` | Association entre les espaces et leurs équipements |
+| `horaire_ouverture` | Jours et horaires d'ouverture des espaces |
+
+La table `espace_travail` constitue l'entité centrale du modèle. Elle est associée aux équipements par une relation plusieurs-à-plusieurs, représentée par la table intermédiaire `espace_equipement`. Chaque espace peut également posséder plusieurs horaires d'ouverture, enregistrés dans la table `horaire_ouverture`.
+
+Des données de démonstration ont été insérées dans la base afin de tester la recherche sur plusieurs lieux situés notamment à Nanterre et à Paris.
+
+Pour cette première version, les tables ont été créées manuellement avec MySQL Workbench à partir du script `database/migrations/miage_connect_f3.sql`.
+
+La configuration Hibernate utilise `ddl-auto=none` afin de ne pas modifier automatiquement le schéma existant. Flyway est temporairement désactivé pour le démarrage local du backend ; l'intégration définitive des migrations reste à réaliser.
+
+## 3. Algorithme de recherche multicritère
+
+L'algorithme de F3 repose sur deux étapes principales : le filtrage des espaces selon les contraintes de l'utilisateur, puis le classement des espaces retenus grâce à un score de pertinence.
+
+### 3.1. Calcul de la distance géographique
+
+Pour calculer la distance entre la position de l'étudiant et un espace de travail, nous utilisons la formule de Haversine.
+
+Cette formule calcule la distance entre deux points à partir de leurs coordonnées géographiques (latitude et longitude), en tenant compte de la courbure de la Terre. La distance est calculée en kilomètres à partir d'un rayon terrestre approximatif de 6 371 km.
+
+### 3.2. Filtrage multicritère
+
+Les espaces actifs sont examinés selon les critères renseignés par l'utilisateur :
+
+- **Distance :** l'espace doit se trouver dans la distance maximale définie par l'étudiant.
+- **Équipements :** tous les équipements demandés doivent être disponibles dans l'espace.
+- **Horaires :** l'espace doit être ouvert pendant l'intégralité du créneau souhaité.
+- **Calme :** le niveau de calme de l'espace doit être supérieur ou égal au minimum demandé.
+
+Un espace qui ne respecte pas l'une des contraintes renseignées est exclu des résultats.
+
+### 3.3. Calcul du score de pertinence
+
+Après le filtrage, les espaces retenus sont classés selon un score pondéré sur 100 points.
+
+| Critère | Pondération | Méthode de calcul |
+|---|---:|---|
+| Distance | 30 points | Plus l'espace est proche, plus il obtient de points |
+| Équipements | 40 points | Points attribués lorsque tous les équipements demandés sont disponibles |
+| Horaires | 20 points | Points attribués lorsque le créneau demandé est respecté |
+| Niveau de calme | 10 points | Points attribués lorsque le niveau de calme minimum est respecté |
+
+Le score final correspond à la somme des points obtenus pour les différents critères applicables. Les espaces sont ensuite triés par score décroissant afin de présenter en premier les lieux les plus pertinents.
+
+### 3.4. Justification des résultats
+
+Pour rendre les résultats compréhensibles, l'application affiche également les raisons pour lesquelles chaque espace a été retenu :
+
+- Situé à proximité de la position de l'étudiant ;
+- Tous les équipements demandés sont disponibles ;
+- Ouvert pendant le créneau souhaité ;
+- Niveau de calme correspondant à la préférence.
+
+Cette approche permet à l'étudiant de comprendre le classement proposé.
+
+### 3.5. Complexité et alternatives
+
+Pour une recherche portant sur N espaces actifs, chaque espace est examiné individuellement. Les calculs de distance, les vérifications des critères et le calcul du score sont réalisés en temps constant par espace, en considérant un nombre limité de critères.
+
+Le filtrage et le calcul des scores ont donc une complexité de O(N). Le classement final des résultats utilise un tri de complexité O(R log R), où R représente le nombre d'espaces retenus.
+
+La complexité globale est donc de O(N + R log R).
+
+Une alternative aurait été d'effectuer une partie du filtrage directement dans des requêtes SQL. Cependant, l'approche retenue permet de centraliser les règles métier et le calcul du score dans le service Java, ce qui facilite leur évolution.
+
+## 4. Règles de sélection des espaces
+
+Le service de recherche applique plusieurs règles avant de retourner les résultats :
+
+- Seuls les espaces actifs sont pris en compte.
+- Les espaces situés au-delà de la distance maximale sont exclus.
+- Tous les équipements demandés doivent être présents.
+- Les horaires d'ouverture doivent couvrir entièrement le créneau demandé.
+- Le niveau de calme doit respecter le minimum choisi.
+- Les espaces retenus sont classés par score décroissant.
+- Chaque résultat contient les informations de l'espace, sa distance, son score et les raisons de sa sélection.
+
+Ces règles permettent de garantir que les résultats correspondent aux contraintes renseignées par l'utilisateur.
+
+## 5. Développement du backend et de l'API REST
+
+Le backend est développé en Java 21 avec Spring Boot, Spring Data JPA et Hibernate.
+
+Les composants réalisés sont :
+- Les entités JPA `EspaceTravail`, `Equipement`, `EspaceEquipement` et `HoraireOuverture` ;
+- Les repositories Spring Data JPA pour l'accès aux données ;
+- La classe `DistanceUtils` pour le calcul de la distance géographique avec la formule de Haversine ;
+- La classe `EspaceTravailService` pour appliquer les filtres et calculer les scores ;
+- La classe `EspaceTravailController` pour exposer les fonctionnalités à travers l'API REST ;
+- Les DTO `RechercheEspaceRequest` et `RechercheEspaceResultat` pour structurer les échanges entre le frontend et le backend.
+
+Les endpoints développés sont :
+
+| Méthode | Endpoint | Rôle |
+|---|---|---|
+| GET | `/api/espaces` | Récupérer la liste des espaces actifs |
+| GET | `/api/espaces/{id}` | Récupérer un espace à partir de son identifiant |
+| POST | `/api/espaces/recherche` | Effectuer une recherche multicritère et retourner les résultats classés |
+
+L'endpoint de recherche reçoit les critères au format JSON et retourne une liste de résultats contenant les espaces correspondant aux contraintes de l'utilisateur.
+
+L'API a été testée localement avec les données présentes dans MySQL. La documentation OpenAPI/Swagger n'est pas encore configurée.
+
+## 6. Développement du frontend
+
+L'interface est développée avec React, JavaScript et CSS, à l'aide de Vite.
+
+Elle permet à l'étudiant de :
+- Renseigner sa position géographique grâce à sa latitude et sa longitude ;
+- Définir une distance maximale de recherche ;
+- Sélectionner les équipements nécessaires ;
+- Choisir un jour et un créneau horaire ;
+- Définir un niveau de calme minimum ;
+- Lancer une recherche multicritère ;
+- Consulter les espaces proposés et leur score de pertinence.
+
+Les résultats affichent notamment le nom de l'espace, son adresse, sa distance, son niveau de calme, son score et les raisons expliquant sa sélection.
+
+Le frontend communique avec le backend à travers l'API REST. Un proxy Vite redirige les requêtes `/api` vers le serveur Spring Boot.
+
+La page F3 a été intégrée à l'interface principale StudentConnect, avec une navigation permettant de passer de la fonctionnalité de matching à la recherche d'espaces de travail.
+
+Le scénario de recherche a été testé de bout en bout avec les données de démonstration présentes dans la base MySQL.
+
+## 7. Tests et validation
+
+Plusieurs tests fonctionnels manuels ont été réalisés afin de vérifier le comportement de la recherche multicritère.
+
+Ils portent notamment sur :
+- La recherche d'espaces avec le Wi-Fi comme équipement nécessaire ;
+- La recherche combinant plusieurs équipements ;
+- Le filtrage selon un niveau de calme minimum ;
+- La vérification des horaires d'ouverture pendant un créneau demandé ;
+- Le filtrage selon la distance maximale ;
+- Le classement des espaces selon leur score de pertinence ;
+- Le comportement de la recherche lorsqu'aucun espace ne satisfait les critères.
+
+Un exemple de recherche a été réalisé avec les critères suivants :
+- Position de référence : BU Paris Nanterre ;
+- Distance maximale : 20 km ;
+- Équipement demandé : Wi-Fi ;
+- Jour : mardi ;
+- Créneau : 17 h à 20 h ;
+- Niveau de calme minimum : 3/5.
+
+Les résultats obtenus étaient :
+
+| Espace | Distance | Calme | Score |
+|---|---:|---:|---:|
+| BU Paris Nanterre | 0,00 km | 4/5 | 100,00/100 |
+| BnF François-Mitterrand | 14,17 km | 5/5 | 78,74/100 |
+
+Ces résultats respectent les critères renseignés et sont classés par score décroissant.
+
+Des vérifications techniques complémentaires ont également été effectuées :
+- Compilation du frontend avec `npm run build` : réussie ;
+- Vérification du frontend avec `npm run lint` : 0 avertissement et 0 erreur ;
+- Compilation du backend avec Maven : réussie ;
+- Démarrage local du backend et connexion à MySQL : vérifiés ;
+- Communication entre le frontend et l'API REST : vérifiée.
+
+Les tests unitaires automatisés avec JUnit 5 et Mockito, ainsi que les tests d'intégration de la persistance, restent à réaliser pour compléter la validation de cette fonctionnalité.
+
+## 8. Gestion du code et intégration continue
+
+Le développement de F3 est réalisé sur la branche :
+
+`feature/F3-espaces-travail`
+
+Les modifications ont été enregistrées dans un commit :
+
+`d47042a` — `feat(F3): implement workspace search with filters and ranking`
+
+La branche a été publiée sur le dépôt GitHub du projet.
+
+Une Pull Request a ensuite été créée :
+
+**Pull Request #4 :** `feat(F3): implement workspace search with filters and ranking`
+
+Cette Pull Request propose l'intégration de la branche `feature/F3-espaces-travail` dans la branche `main`.
+
+La Pull Request est actuellement ouverte et en attente de revue.
+
+Les vérifications locales du frontend ont été effectuées avec les commandes `npm run build` et `npm run lint`.
+
+L'exécution des tests automatisés du backend et la validation complète de l'intégration continue restent à confirmer.
+
+## 9. État d'avancement de F3
+
+| Élément | État |
+|---|---|
+| Modélisation des données F3 | Réalisée |
+| Création des tables MySQL | Réalisée |
+| Insertion des données de démonstration | Réalisée |
+| Connexion à MySQL | Réalisée |
+| Entités et repositories | Réalisés |
+| Calcul de distance avec Haversine | Réalisé |
+| Filtrage multicritère | Réalisé |
+| Calcul du score de pertinence | Réalisé |
+| Service de recherche | Réalisé |
+| API REST | Réalisée et testée localement |
+| Interface React | Réalisée et testée localement |
+| Tests fonctionnels manuels | Réalisés |
+| Compilation du frontend | Réussie |
+| Vérification du frontend avec Oxlint | Réussie |
+| Compilation du backend | Réussie |
+| Tests unitaires automatisés | À réaliser |
+| Tests d'intégration | À réaliser |
+| Documentation OpenAPI/Swagger | À réaliser |
+| Intégration définitive de Flyway | À réaliser |
+| Pull Request GitHub | Créée et ouverte |
+| Fusion dans main | En attente de revue |
+
+La fonctionnalité F3 dispose d'une première version opérationnelle en local. Elle permet de rechercher des espaces de travail selon plusieurs contraintes et de classer les résultats à l'aide d'un score de pertinence.
+
+Les prochaines étapes portent sur la réalisation des tests automatisés, l'intégration définitive des migrations Flyway, la documentation de l'API et la revue de la Pull Request avant son intégration dans la branche principale.
+
+# Protocole d'usage de l'IA
+
+Principes fondamentaux à appliquer pendant tout le long de ce projet :
+
+- Vérifier au maximum les résultats qui vont nous être donnés par les intelligences artificielles que nous serons amenés à utiliser.
+- Chaque prompt devra être réfléchi et notre utilisation de l'IA devra être intelligemment pilotée afin de ne pas perdre le fil de notre travail et des algorithmes/codes que nous serons amenés à écrire.
+- Interdiction d'inclure du code qu'on ne comprend pas et de confier à l'IA des données personnelles.
+| Activité | Ce que fait l'humain | Ce que fait l'IA |
+|---|---|---|
+| Recherche du sujet et conception des objectifs du projet | Trouve le sujet du projet et réfléchit aux fonctionnalités techniques et algorithmiques à inclure. | Aide l'humain dans son choix des fonctionnalités, notamment par rapport à la pertinence vis-à-vis des consignes et pour éviter de faire un projet type « interface d'une simple base de données ». |
+| Algorithmes | Rassemble les attentes de rendu des algorithmes, puis les conçoit et les écrit en prenant en compte leur complexité. | Aide à comprendre les algorithmes de matching, de similarité, de classification et de scoring. Elle peut également vérifier le fonctionnement du code, l'annoter et proposer des améliorations. |
+| Code technique (API, configuration, front) | Relit chaque ligne générée, compile et adapte le code en fonction des besoins pour répondre au sujet. | Peut générer certaines parties, notamment les fonctions les plus complexes, et aider à comprendre les choix techniques. |
+| Tests | Définit les propriétés, vérifie les tests effectués et adapte les propositions de l'IA en fonction de l'avancée du projet. | Suggère les cas de test les plus courants, notamment pour les algorithmes de matching, de constitution des groupes et d'analyse des signalements. |
+| Débogage et revue | Analyse les erreurs et corrige en conséquence. | Propose des diagnostics et des pistes de résolution des bugs persistants. |
+
+Afin d’assurer une traçabilité de l’usage de l’IA dans notre projet, les codes entièrement générés seront annotés en conséquence avec la précision des technologies utilisées et le niveau d’utilisation (l’écriture complète étant le niveau le plus élevé et la simple demande de recommandations ou de perspectives d’amélioration étant plus faible).
+
+# Annexe : part IA / part humaine {#annexe-part-ia}
+
+![](part-ia.svg){.araignee}
+
+Valeurs dans `doc/part-ia.json`, régénérées à chaque compilation. <!-- Commenter honnêtement les dépassements de plafond. -->
