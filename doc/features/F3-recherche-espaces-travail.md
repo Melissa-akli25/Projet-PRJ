@@ -1,4 +1,4 @@
-# F<n> : <nom de la feature>
+# F<n> : F3-recherche-espaces-travail
 
 | | |
 |---|---|
@@ -76,12 +76,54 @@ Les critères obligatoires ne sont jamais ignorés automatiquement : c'est l'ét
 3. L'application ne considère pas une information inconnue comme une caractéristique validée.
 4. Elle signale les informations indisponibles et évite de présenter ces espaces comme respectant des contraintes qui n'ont pas pu être vérifiées.
 
+
 ### Modèle
-<!-- Entités et objets valeur ; invariants (règles toujours vraies) et où ils sont vérifiés. Lien avec l'entité pivot. -->
+
+La fonctionnalité F3 repose sur un modèle métier permettant de représenter les espaces de travail, leurs équipements et leurs horaires d'ouverture.
+
+Les principales entités sont les suivantes :
+
+- **EspaceTravail** : représente un lieu dans lequel un étudiant peut travailler. Il contient notamment son identifiant, son nom, son adresse, ses coordonnées géographiques et son ambiance.
+- **Equipement** : représente un équipement disponible dans un espace, par exemple le Wi-Fi, les prises électriques ou les ordinateurs.
+- **EspaceEquipement** : représente l'association entre un espace de travail et ses équipements. Un espace peut disposer de plusieurs équipements et un même équipement peut être présent dans plusieurs espaces.
+- **HoraireOuverture** : représente les horaires d'ouverture d'un espace selon les jours de la semaine.
+
+Deux objets métier complémentaires sont utilisés pendant une recherche :
+
+- **CritereRecherche** : contient les contraintes et préférences renseignées par l'étudiant, notamment sa localisation, la distance maximale, le créneau horaire, les équipements obligatoires et l'ambiance souhaitée.
+- **ResultatRecherche** : contient les espaces retenus, leur distance, leur score de pertinence et les explications associées à leur classement.
+
+Les équipements, les horaires et les caractéristiques des espaces sont stockés en base de données. Les critères de recherche et les résultats sont construits lors de l'exécution de la recherche.
+
+Ce modèle permet de séparer les informations permanentes relatives aux espaces de travail des données propres à chaque recherche.
 
 ### Algorithme
-<!-- Principe, pseudo-code ou déroulé sur un petit exemple, complexité en temps et en mémoire,
-     alternatives écartées et pourquoi, structures de données choisies. -->
+
+    Vérifier les horaires d'ouverture
+    Vérifier les équipements obligatoires
+
+    Si les contraintes obligatoires sont respectées :
+        Calculer le score de pertinence
+        Ajouter l'espace aux résultats
+
+Trier les résultats par score décroissant
+Afficher les espaces classés à l'étudiant
+
+Complexité :
+
+Pour n espaces et k critères, le filtrage et l'évaluation nécessitent O(n × k). Le tri des espaces retenus nécessite au maximum O(n log n).
+
+La complexité temporelle globale est donc O(n × k + n log n). La mémoire supplémentaire est de O(n) pour stocker les résultats.
+
+Alternatives étudiées :
+
+Un filtrage simple : facile à mettre en place, mais ne permet pas de classer les espaces selon leur pertinence.
+
+Un classement par score pondéré : permet de prendre en compte les préférences de l'étudiant et de lui proposer les espaces les plus adaptés.
+
+Des méthodes multicritères plus complexes : possibles, mais pas nécessaires pour une première version.
+
+Nous retenons donc le filtrage suivi d'un score pondéré, car cette approche est compréhensible, adaptée au besoin et suffisamment simple à tester.
 
 ### Impact sur les couches
 - **BD** : migration `V<n>__<nom>.sql` (tables, contraintes)
