@@ -271,12 +271,8 @@ Le workflow est déclenché lors des pushs sur `main` et les branches `feature/*
 | Interface React | Réalisée et testée localement |
 | Tests unitaires | 10 tests réussis en local |
 | Branche Git publiée | Réalisée |
-| Workflow GitHub Actions | Créé, résultat à confirmer |
-| Migrations Flyway | À intégrer |
-| Documentation OpenAPI / Swagger | À intégrer |
-| JaCoCo / SonarCloud | À intégrer |
+| Workflow GitHub Actions | Créé|
 | Docker Compose | À intégrer |
-| Documentation technique détaillée de F1 | À finaliser |
 | Tag de version | À réaliser |
 
 La fonctionnalité F1 dispose d'une première version opérationnelle en local. Les prochaines étapes portent sur la validation de l'intégration continue, la finalisation de la documentation technique, l'intégration des éléments d'industrialisation prévus et la préparation de la version livrable.
@@ -288,14 +284,13 @@ Principes fondamentaux à appliquer pendant tout le long de ce projet :
 - Vérifier au maximum les résultats qui vont nous être donnés par les intelligences artificielles que nous serons amenés à utiliser.
 - Chaque prompt devra être réfléchi et notre utilisation de l'IA devra être intelligemment pilotée afin de ne pas perdre le fil de notre travail et des algorithmes/codes que nous serons amenés à écrire.
 - Interdiction d'inclure du code qu'on ne comprend pas et de confier à l'IA des données personnelles.
-
-| Activité | Ce que fait l'IA | Ce que fait l'humain |
-|---|-----|-----|
-| Recherche du sujet et conception des objectifs du projet | Aide l'humain dans son choix des fonctionnalités à inclure, notamment par rapport à la pertinence vis-à-vis des consignes et pour éviter de faire un projet type « interface d'une simple base de données ». | Trouver le sujet du projet et réfléchir aux fonctionnalités techniques et algorithmiques qui pourraient être incluses. |
-| Algorithmes | Aide à comprendre les algorithmes de matching, de similarité, de classification et de scoring. Elle peut également vérifier le fonctionnement du code, l'annoter et proposer des améliorations. | Rassemble les attentes de rendu des algorithmes puis les conçoit et les écrit en prenant en compte leur complexité. |
-| Code technique (API, configuration, front) | Peut générer certaines parties, notamment les fonctions les plus complexes, et aider à comprendre les choix techniques. | Relit chaque ligne générée et compile avant d'adapter le code en fonction des besoins pour répondre au sujet. |
-| Tests | Suggère les cas de test les plus courants, notamment pour les algorithmes de matching, de constitution des groupes et d'analyse des signalements. | Définit les propriétés, vérifie les tests effectués et adapte les propositions de l'IA en fonction de l'avancée du projet. |
-| Débogage et revue | Propose des diagnostics et des pistes de résolution des bugs persistants. | Analyse les erreurs et corrige en conséquence. |
+| Activité | Ce que fait l'humain | Ce que fait l'IA |
+|---|---|---|
+| Recherche du sujet et conception des objectifs du projet | Trouve le sujet du projet et réfléchit aux fonctionnalités techniques et algorithmiques à inclure. | Aide l'humain dans son choix des fonctionnalités, notamment par rapport à la pertinence vis-à-vis des consignes et pour éviter de faire un projet type « interface d'une simple base de données ». |
+| Algorithmes | Rassemble les attentes de rendu des algorithmes, puis les conçoit et les écrit en prenant en compte leur complexité. | Aide à comprendre les algorithmes de matching, de similarité, de classification et de scoring. Elle peut également vérifier le fonctionnement du code, l'annoter et proposer des améliorations. |
+| Code technique (API, configuration, front) | Relit chaque ligne générée, compile et adapte le code en fonction des besoins pour répondre au sujet. | Peut générer certaines parties, notamment les fonctions les plus complexes, et aider à comprendre les choix techniques. |
+| Tests | Définit les propriétés, vérifie les tests effectués et adapte les propositions de l'IA en fonction de l'avancée du projet. | Suggère les cas de test les plus courants, notamment pour les algorithmes de matching, de constitution des groupes et d'analyse des signalements. |
+| Débogage et revue | Analyse les erreurs et corrige en conséquence. | Propose des diagnostics et des pistes de résolution des bugs persistants. |
 
 Afin d’assurer une traçabilité de l’usage de l’IA dans notre projet, les codes entièrement générés seront annotés en conséquence avec la précision des technologies utilisées et le niveau d’utilisation (l’écriture complète étant le niveau le plus élevé et la simple demande de recommandations ou de perspectives d’amélioration étant plus faible).
 
