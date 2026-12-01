@@ -76,26 +76,27 @@ Les critères obligatoires ne sont jamais ignorés automatiquement : c'est l'ét
 3. L'application ne considère pas une information inconnue comme une caractéristique validée.
 4. Elle signale les informations indisponibles et évite de présenter ces espaces comme respectant des contraintes qui n'ont pas pu être vérifiées.
 
-
 ### Modèle
+La fonctionnalité F3 repose sur un modèle métier permettant de représenter les différents espaces de travail, leurs équipements et leurs horaires d'ouverture.
 
-La fonctionnalité F3 repose sur un modèle métier permettant de représenter les espaces de travail, leurs équipements et leurs horaires d'ouverture.
+Les espaces proposés dans la première version sont :
+- Les bibliothèques universitaires.
+- Les bibliothèques municipales.
+- Les espaces de coworking.
 
-Les principales entités sont les suivantes :
+Les principales entités envisagées sont :
 
-- **EspaceTravail** : représente un lieu dans lequel un étudiant peut travailler. Il contient notamment son identifiant, son nom, son adresse, ses coordonnées géographiques et son ambiance.
-- **Equipement** : représente un équipement disponible dans un espace, par exemple le Wi-Fi, les prises électriques ou les ordinateurs.
-- **EspaceEquipement** : représente l'association entre un espace de travail et ses équipements. Un espace peut disposer de plusieurs équipements et un même équipement peut être présent dans plusieurs espaces.
-- **HoraireOuverture** : représente les horaires d'ouverture d'un espace selon les jours de la semaine.
+- **EspaceTravail** : identifiant, nom, type, adresse, latitude, longitude, ambiance, tarif et prix indicatif.
+- **Equipement** : identifiant et nom de l'équipement (Wi-Fi, prises électriques, etc.).
+- **EspaceEquipement** : association entre les espaces de travail et leurs équipements.
+- **HoraireOuverture** : identifiant, espace associé, jour de la semaine, heure d'ouverture et heure de fermeture.
 
-Deux objets métier complémentaires sont utilisés pendant une recherche :
+Deux objets métier supplémentaires seront utilisés pendant la recherche :
 
-- **CritereRecherche** : contient les contraintes et préférences renseignées par l'étudiant, notamment sa localisation, la distance maximale, le créneau horaire, les équipements obligatoires et l'ambiance souhaitée.
-- **ResultatRecherche** : contient les espaces retenus, leur distance, leur score de pertinence et les explications associées à leur classement.
+- **CritereRecherche** : localisation, distance maximale, date, horaires, équipements obligatoires, ambiance souhaitée et préférence tarifaire.
+- **ResultatRecherche** : espace retenu, distance calculée, score de pertinence et raisons du classement.
 
-Les équipements, les horaires et les caractéristiques des espaces sont stockés en base de données. Les critères de recherche et les résultats sont construits lors de l'exécution de la recherche.
-
-Ce modèle permet de séparer les informations permanentes relatives aux espaces de travail des données propres à chaque recherche.
+Les informations relatives aux espaces, équipements et horaires seront stockées dans MySQL. Les critères de recherche et les résultats seront construits pendant l'exécution de la recherche.
 
 ### Algorithme
 
