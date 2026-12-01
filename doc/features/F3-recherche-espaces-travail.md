@@ -126,17 +126,47 @@ Des méthodes multicritères plus complexes : possibles, mais pas nécessaires p
 Nous retenons donc le filtrage suivi d'un score pondéré, car cette approche est compréhensible, adaptée au besoin et suffisamment simple à tester.
 
 ### Impact sur les couches
-- **BD** : migration `V<n>__<nom>.sql` (tables, contraintes)
-- **Back** : module `<module>` (domain, application, adapters)
-- **API** : `MÉTHODE /api/v1/...` (codes de retour)
-- **Front** : <écran>
+
+- **BD (MySQL)** : utilisation de la base de données MySQL commune pour stocker les espaces de travail, leurs équipements et leurs horaires d'ouverture. Les principales tables envisagées sont :
+  - `espace_travail` : identifiant, nom, adresse, latitude, longitude et ambiance.
+  - `equipement` : identifiant et nom de l'équipement.
+  - `espace_equipement` : association entre les espaces et leurs équipements.
+  - `horaire_ouverture` : horaires d'ouverture des espaces selon les jours de la semaine.
+
+  Les tables seront reliées par les clés primaires et étrangères nécessaires.
+
+- **Back** : création d'un module `workspace`, organisé en trois parties :
+  - `domain` : représentation des espaces de travail, des équipements et des règles métier.
+  - `application` : service de recherche chargé d'appliquer les filtres obligatoires, de calculer les scores et de classer les résultats.
+  - `adapters` : accès aux données MySQL et récupération des espaces, équipements et horaires.
+
+- **API** :
+  - `GET /api/v1/workspaces` : récupérer la liste des espaces de travail (200 OK).
+  - `GET /api/v1/workspaces/{id}` : consulter les détails d'un espace (200 OK, 404 Not Found).
+  - `POST /api/v1/workspaces/search` : rechercher des espaces selon les critères fournis (200 OK, 400 Bad Request si les critères sont invalides).
+
+- **Front** : création d'un écran de recherche d'espaces de travail permettant de renseigner la localisation, la distance maximale, les horaires, les équipements obligatoires et les préférences. Un écran de résultats présentera les espaces classés par pertinence.
 
 ### Critères d'acceptation
-- [ ] <comportement observable et testable>
-- [ ] <cas d'erreur>
+
+- [ ] L'étudiant peut saisir une localisation et définir une distance maximale pour sa recherche.
+- [ ] L'étudiant peut sélectionner une plage horaire et des équipements obligatoires.
+- [ ] Les espaces qui ne respectent pas les contraintes obligatoires sont exclus des résultats.
+- [ ] Les espaces dont les horaires couvrent toute la durée de la séance sont conservés.
+- [ ] Les espaces restants sont classés par score de pertinence décroissant.
+- [ ] Chaque résultat affiche les informations utiles ainsi que les raisons de son classement.
+- [ ] Si aucun espace ne correspond aux critères, un message indique qu'aucun résultat n'a été trouvé.
+- [ ] Une information manquante ou inconnue n'est jamais considérée comme une contrainte vérifiée.
+- [ ] Une recherche avec des critères invalides retourne une erreur explicite.
 
 ### Limites connues
-<!-- Ce qui n'est pas traité, les simplifications assumées, les pistes pour plus tard. -->
+
+- La fonctionnalité permet uniquement de rechercher et de comparer des espaces de travail ; elle ne permet pas de réserver une place.
+- Les informations relatives aux espaces, aux équipements et aux horaires dépendent des données enregistrées dans la base de données.
+- La disponibilité réelle des places ne peut pas être garantie en l'absence de données actualisées en temps réel.
+- Le classement repose sur des critères et des pondérations définis à l'avance, qui pourront être ajustés ultérieurement.
+- La navigation vers les espaces pourra être assurée par un service externe de cartographie, sans développer un système de navigation intégré.
+- L'intégration de nouvelles sources de données et de critères supplémentaires pourra être envisagée dans une version future.
 
 ## 2. Bilan (à compléter en fin de feature)
 
