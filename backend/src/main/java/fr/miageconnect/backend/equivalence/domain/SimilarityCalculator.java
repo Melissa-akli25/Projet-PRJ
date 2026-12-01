@@ -106,6 +106,11 @@ public final class SimilarityCalculator {
     
         return new SimilarityScore(Math.min(1.0, produitScalaire / (normeA * normeB)));
     }
+
+    public static SimilarityScore combine(SimilarityScore contenu, SimilarityScore titre) {
+        double score = 0.7 * contenu.value() + 0.3 * titre.value();
+        return new SimilarityScore(Math.min(1.0, score));
+    }
     
     private static Map<String, Double> vecteur(List<String> tokens, Map<String, Integer> df, int n) {
         Map<String, Double> vecteur = new HashMap<>();

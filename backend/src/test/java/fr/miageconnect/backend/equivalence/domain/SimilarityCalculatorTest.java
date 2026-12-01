@@ -102,5 +102,35 @@ public class SimilarityCalculatorTest {
         assertEquals(1.0, s.value(), 0.0001);
     }
 
+    @Test
+    void combineDeuxScoresAvecLaBonnePonderation() {
+        SimilarityScore contentScore = new SimilarityScore(0.8);
+        SimilarityScore titleScore = new SimilarityScore(0.6);
+
+        SimilarityScore resultat = SimilarityCalculator.combine(contentScore, titleScore);
+
+        assertEquals(0.74, resultat.value(), 0.0001);
+    }
+
+    @Test
+    void combineDonne70PourcentAuContenu() {
+        SimilarityScore resultat = SimilarityCalculator.combine(SimilarityScore.ONE, SimilarityScore.ZERO);
+
+        assertEquals(0.7, resultat.value(), 0.0001);
+    }
+
+    @Test
+    void combineDonne30PourcentAuTitre() {
+        SimilarityScore resultat = SimilarityCalculator.combine(SimilarityScore.ZERO, SimilarityScore.ONE);
+
+        assertEquals(0.3, resultat.value(), 0.0001);
+    }
+
+    @Test
+    void combineDeuxScoresParfaitsDonneUn() {
+        SimilarityScore resultat = SimilarityCalculator.combine(SimilarityScore.ONE, SimilarityScore.ONE);
+
+        assertEquals(1.0, resultat.value(), 0.0001);
+    }
 
 }
