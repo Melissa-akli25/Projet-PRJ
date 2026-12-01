@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import './App.css'
+import EquivalencePage from './equivalence/EquivalencePage'
 
 function App() {
   const [etudiants, setEtudiants] = useState([])
@@ -104,6 +105,7 @@ function App() {
             )
           })}
         </div>
+        <EquivalencePage />
       </main>
 
       {profilSelectionne && (
