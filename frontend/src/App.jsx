@@ -33,7 +33,7 @@ function App() {
   return (
     <div className="app">
       <header className="navbar">
-        <h2>MIAGE Connect</h2>
+        <h2>StudentConnect</h2>
         <span>Matching interuniversitaire</span>
       </header>
 
