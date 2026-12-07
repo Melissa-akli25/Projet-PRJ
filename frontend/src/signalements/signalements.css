@@ -1,0 +1,158 @@
+.signalements-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+}
+
+.signalements-entete {
+  margin-bottom: 1.75rem;
+  text-align: center;
+}
+
+.signalements-entete h1 {
+  margin: 0 0 0.5rem;
+  color: #3b2f8f;
+  font-size: 2rem;
+}
+
+.signalements-entete > p {
+  color: #666;
+}
+
+.signalements-identite {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.signalements-liste {
+  display: grid;
+  gap: 1rem;
+}
+
+.signalement-carte {
+  padding: 1.25rem 1.5rem;
+  border: 1px solid #e4e0f5;
+  border-left: 5px solid #6a56c4;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(45, 35, 90, 0.06);
+}
+
+.signalement-carte--brouillon {
+  border-left-color: #b7791f;
+  background: #fffdf7;
+}
+
+.signalement-carte-entete {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.signalement-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.signalement-carte-entete h2 {
+  color: #30265f;
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.signalement-statut {
+  flex: 0 0 auto;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.signalement-statut--publie {
+  background: #e6f4ea;
+  color: #246b38;
+}
+
+.signalement-statut--brouillon {
+  background: #fff1d6;
+  color: #805500;
+}
+
+.signalement-auteur {
+  flex: 0 0 auto;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.signalement-auteur--brouillon-courant {
+  background: #fff1d6;
+  border-color: #e4c47f;
+  color: #805500;
+}
+
+.signalement-auteur--publie-courant {
+  background: #eee8ff;
+  border-color: #c9b9f5;
+  color: #4b3698;
+}
+
+.signalement-auteur--publie-autre {
+  background: #f0eff4;
+  border-color: #d9d7e0;
+  color: #5b5768;
+}
+
+.signalement-description {
+  margin: 1rem 0;
+  color: #454155;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.signalement-informations {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  color: #6b667b;
+  font-size: 0.9rem;
+}
+
+.signalements-message {
+  margin: 1.5rem auto;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  background: #f7f5ff;
+  color: #5140aa;
+  text-align: center;
+}
+
+.signalements-erreur {
+  background: #fdecee;
+  color: #a52e38;
+}
+
+@media (max-width: 600px) {
+  .signalements-page {
+    padding: 1.5rem 1rem;
+  }
+
+  .signalement-carte {
+    padding: 1rem;
+  }
+
+  .signalement-carte-entete {
+    flex-direction: column;
+  }
+
+  .signalement-badges {
+    justify-content: flex-start;
+  }
+}

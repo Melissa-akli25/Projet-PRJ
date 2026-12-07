@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import EquivalencePage from './equivalence/EquivalencePage'
 import EspaceTravail from './pages/EspaceTravail'
+import SignalementsPage from './signalements/SignalementsPage'
 
 function App() {
   const [page, setPage] = useState('matching')
@@ -51,6 +52,10 @@ function App() {
 
           <button onClick={() => setPage('espaces')}>
             Espaces de travail
+          </button>
+
+          <button onClick={() => setPage('signalements')}>
+            Signalements
           </button>
         </div>
       </header>
@@ -178,6 +183,7 @@ function App() {
 
       {page === 'equivalences' && <EquivalencePage />}
       {page === 'espaces' && <EspaceTravail />}
+      {page === 'signalements' && <SignalementsPage />}
     </div>
   )
 }
