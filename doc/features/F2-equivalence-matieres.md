@@ -25,7 +25,7 @@ Cette recherche ne peut pas se baser uniquement sur les intitulés, qui peuvent 
 
 - `University` : représente une université ; contient notamment son identifiant, son nom et sa ville.
 - `Formation` : représente une formation rattachée à une université ; contient notamment son identifiant, son nom et son niveau.
-- `Subject` : représente une matière rattachée à une formation ; contient notamment son identifiant, son intitulé, son contenu, son nombre d'ECTS et l'identifiant de son université (nécessaire pour appliquer la règle « autre université »).
+- `Subject` : objet métier représentant une matière avec son identifiant, son intitulé, son contenu, son nombre d'ECTS et l'identifiant de son université (`universityId`). Dans la persistance F2, cet objet est lu et écrit dans l'entité JPA `Cours`, stockée dans la table `cours` et rattachée directement à une université, sans rattachement à une formation.
 - `SubjectMatch` : représente un résultat de recherche, c'est-à-dire une matière équivalente associée à son score.
 
 **Objets valeur**
@@ -59,7 +59,7 @@ Les matières et les scores sont vérifiés dans le domaine. Les autres règles 
 
 6. **Filtrage et classement** : les matières appartenant à d'autres universités sont conservées si leur score atteint le seuil minimum (`minScore`, fixé à 0,30 par défaut). Elles sont ensuite triées du score le plus élevé au plus faible, puis limitées au nombre de résultats demandé (`limit`).
 
-Les pondérations (70 % / 30 %) et le seuil minimum sont configurables et feront l'objet de tests.
+Les tests unitaires couvrent la pondération 70 % / 30 %, les composantes de similarité et les seuils et limites des cas d'usage. La symétrie du score complet reste à vérifier explicitement.
 
 **Complexité**
 
@@ -81,22 +81,24 @@ Pour quelques milliers de matières, ce temps de calcul est jugé acceptable pou
 ### Impact sur les couches
 
 - **BD** : évolutions du schéma réalisées à l'aide de scripts SQL préparés, validés et exécutés manuellement.
-  - Réutilisation des tables `universite`, `formation` et `matiere` créées par F1.
-  - Ajout des colonnes nécessaires à F2 dans `matiere` (notamment `contenu` en `TEXT` pour stocker le contenu détaillé des cours, et `ects` si cette colonne n'existe pas déjà).
+  - Le script F1 crée notamment les tables `universite`, `formation` et `matiere`.
+  - Le script F2 crée la table `cours`, avec les colonnes `titre`, `contenu`, `ects` et `universite_id`. Chaque cours est rattaché directement à une université existante ; le titre est unique dans cette université et le nombre d'ECTS doit être positif.
+  - La table `cours` est distincte de la table F1 `matiere` et n'est pas rattachée à `formation` dans l'implémentation actuelle.
   - Aucune table supplémentaire n'est nécessaire pour stocker les équivalences : elles sont calculées à chaque recherche.
 
 - **Back** :
-  - `domain` : `Subject`, `SubjectMatch`, `SimilarityScore`, `TextNormalizer`, `TfIdfVectorizer`, `SubjectSimilarityCalculator` ;
-  - `application` : port `SubjectRepository` et service `FindEquivalentSubjects` ;
-  - `adapters` : adaptateur de persistance JPA implémentant `SubjectRepository` (les entités JPA `University`, `Formation` et `Subject` y vivent, séparées du domaine), et contrôleur REST.
+  - `domain` : `Subject`, `SubjectMatch`, `SimilarityScore`, `TextNormalizer` et `SimilarityCalculator` ;
+  - `application` : `SubjectRepository`, `SubjectWriter`, `CreateSubject`, `FindEquivalentSubjects` et `SearchEquivalentSubjectsByText` ;
+  - `adapters` : entité JPA `Cours`, repositories JPA des cours et des universités (`CoursJpaRepository`, `UniversiteJpaRepository`), adaptateurs `JpaSubjectRepository` et `JpaSubjectWriter`, contrôleurs REST et DTO.
 
 - **API** (`/api/v1`) :
 
   | Méthode | Route | Rôle |
   |---|---|---|
-  | `POST` | `/subjects` | Enregistrer une matière avec son intitulé, son contenu et sa formation. |
+  | `GET` | `/subjects` | Lister les matières enregistrées avec leur université et leurs ECTS. |
+  | `POST` | `/subjects` | Enregistrer une matière avec `title`, `content`, `ects` et l'identifiant d'une université existante (`universityId`). |
   | `GET` | `/subjects/{id}/equivalents?minScore=&limit=` | Obtenir les matières équivalentes à une matière enregistrée. |
-  | `POST` | `/subjects/equivalents/search` | Rechercher des matières similaires à partir d'un intitulé et d'un contenu saisis. |
+  | `POST` | `/subjects/equivalents/search` | Rechercher à partir de `title`, `content` et `sourceUniversityId` (obligatoires) ; `minScore` et `limit` sont facultatifs. |
   | `GET` | `/universities` | Obtenir la liste des universités disponibles. |
 
   Les erreurs sont renvoyées au format `application/problem+json` : matière inconnue en `404` et paramètres invalides en `400`. Les routes sont documentées avec OpenAPI.
@@ -105,15 +107,17 @@ Pour quelques milliers de matières, ce temps de calcul est jugé acceptable pou
 
 ### Critères d'acceptation
 
-- [ ] Deux matières ayant un contenu et un intitulé identiques obtiennent un score de 1,0.
-- [ ] Deux matières sans mot commun dans leur contenu et sans paire de lettres consécutives commune dans leurs intitulés obtiennent un score de 0,0.
-- [ ] Le score est symétrique : `score(A, B) = score(B, A)`.
-- [ ] Les accents, la casse et les mots vides n'influencent pas la comparaison.
-- [ ] Les résultats ne contiennent jamais une matière de la même université que la matière source.
-- [ ] Les résultats sont triés par score décroissant et respectent `minScore` et `limit`.
-- [ ] Un intitulé ou un contenu vide est refusé avec une erreur `400`.
-- [ ] Les endpoints sont accessibles dans Swagger UI et leurs tests passent.
-- [ ] L'utilisateur peut rechercher une matière depuis le front et consulter les équivalents avec leur score.
+| Critère | État | Preuve ou vérification restante |
+|---|---|---|
+| Deux matières ayant un contenu et un intitulé identiques obtiennent un score de 1,0. | Partiellement testé | Les tests vérifient séparément les scores parfaits de Dice et du cosinus ainsi que la combinaison de deux scores parfaits ; un test de bout en bout du calcul pour une paire de matières reste à ajouter. |
+| Deux matières sans mot commun dans leur contenu et sans paire de lettres consécutives commune dans leurs intitulés obtiennent un score de 0,0. | Partiellement testé | Les composantes Dice et cosinus sont testées séparément ; le cas combiné complet reste à vérifier explicitement. |
+| Le score est symétrique : `score(A, B) = score(B, A)`. | Non validé | Aucun test explicite de symétrie du score complet n'est présent. |
+| Les accents, la casse et les mots vides n'influencent pas la comparaison. | Testé au niveau du domaine | Les tests de normalisation couvrent les accents, la casse et les mots vides. |
+| Les résultats ne contiennent jamais une matière de la même université que la matière source. | Testé dans les cas d'usage | Les tests couvrent l'exclusion de l'université source ; la recherche textuelle teste aussi l'exclusion des matières sans université et conserve une matière d'une autre université. |
+| Les résultats sont triés par score décroissant et respectent `minScore` et `limit`. | Testé dans les cas d'usage | Ces comportements ont des tests pour la recherche textuelle et la recherche depuis une matière enregistrée. |
+| Un intitulé ou un contenu vide est refusé avec une erreur `400`. | Partiellement testé | MockMvc vérifie un titre vide ; un test HTTP explicite pour un contenu vide reste à ajouter. |
+| Les endpoints sont accessibles dans Swagger UI et leurs tests passent. | Partiellement testé | Les routes sont couvertes par MockMvc ; l'affichage et l'accès dans Swagger UI restent à vérifier manuellement. |
+| L'utilisateur peut rechercher une matière depuis le front et consulter les équivalents avec leur score. | À vérifier manuellement | Les deux parcours sont implémentés dans React, mais aucun test frontend automatisé n'est défini. |
 
 ### Limites connues
 
@@ -122,24 +126,26 @@ Pour quelques milliers de matières, ce temps de calcul est jugé acceptable pou
 - Les similarités sont calculées à chaque recherche. Aucun précalcul ni cache n'est prévu en v0.1.0.
 - La version 0.1.0 vise un corpus de quelques milliers de matières. Les performances sur des volumes plus importants restent à évaluer.
 
-## 2. Bilan (à compléter en fin de feature)
+## 2. Bilan
 
 ### Tests
 
-**Tests prévus :**
+**Tests réalisés et stratégie de vérification :**
 
-- Tests unitaires de l'algorithme : cas limites (texte vide, un seul mot, mots répétés) et vérification des règles (symétrie, score compris entre 0 et 1, identité).
-- Tests du service avec un faux dépôt en mémoire.
-- Tests d'intégration de la persistance avec H2.
-- Tests de l'API avec MockMvc.
+- Tests unitaires du domaine et des algorithmes.
+- Tests des cas d'usage avec un faux dépôt en mémoire.
+- Tests des contrôleurs avec MockMvc.
+- Tests de persistance JPA configurés pour MySQL, avec le schéma initialisé manuellement par les scripts SQL F1 puis F2. Aucun moteur H2 n'est configuré.
+- Vérification manuelle des parcours React ; aucun test frontend automatisé n'est défini.
 
-**Bilan à compléter après l'implémentation :**
+**Bilan du dernier passage ciblé :**
 
-- Nombre de tests unitaires : à compléter.
-- Nombre de tests de service : à compléter.
-- Nombre de tests d'intégration : à compléter.
-- Nombre de tests API : à compléter.
-- Couverture du module : à compléter.
+- Tests de domaine : 43 réussis.
+- Tests de cas d'usage : 12 réussis.
+- Tests MockMvc : 19 réussis.
+- Tests de persistance MySQL : 6 présents, non exécutés lors du dernier passage ciblé.
+- Tests frontend automatisés : aucun défini.
+- Couverture du module : non mesurée.
 
 ### Part IA / part humaine
 
