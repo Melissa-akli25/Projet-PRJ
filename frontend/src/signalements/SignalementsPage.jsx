@@ -178,9 +178,11 @@ export default function SignalementsPage() {
 
   return (
     <main className="signalements-page">
-      <header className="signalements-entete">
-        <h1>Signalements</h1>
-        <p>Consultez les signalements publiés et vos brouillons.</p>
+      <header className="hero signalements-entete">
+        <h1>Signalez et partagez les difficultés rencontrées</h1>
+        <p>
+          Consultez les signalements des étudiants et confirmez les problèmes que vous rencontrez également.
+        </p>
         <p className="signalements-identite">
           Mode prototype : étudiant n°{ETUDIANT_ID_PROTOTYPE}
         </p>
