@@ -26,6 +26,7 @@ import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.never;
@@ -277,6 +278,38 @@ class SignalementConfirmationServiceTest {
                 () -> service.compterConfirmationsActives(20L));
 
         verify(confirmationRepository, never()).countBySignalement_IdAndDateRetraitIsNull(20L);
+    }
+
+    @Test
+    void aConfirmationActiveRetourneVraiSiLeRepositoryEnTrouveUne() {
+        when(confirmationRepository.existsBySignalement_IdAndEtudiant_IdAndDateRetraitIsNull(20L, 11L))
+                .thenReturn(true);
+
+        assertTrue(service.aConfirmationActive(20L, 11L));
+
+        verify(confirmationRepository)
+                .existsBySignalement_IdAndEtudiant_IdAndDateRetraitIsNull(20L, 11L);
+    }
+
+    @Test
+    void aConfirmationActiveRetourneFauxSiLeRepositoryNenTrouvePas() {
+        when(confirmationRepository.existsBySignalement_IdAndEtudiant_IdAndDateRetraitIsNull(20L, 11L))
+                .thenReturn(false);
+
+        assertFalse(service.aConfirmationActive(20L, 11L));
+
+        verify(confirmationRepository)
+                .existsBySignalement_IdAndEtudiant_IdAndDateRetraitIsNull(20L, 11L);
+    }
+
+    @Test
+    void aConfirmationActiveAvecUnIdentifiantNulNInterrogePasLeRepository() {
+        assertThrows(DonneesSignalementInvalidesException.class,
+                () -> service.aConfirmationActive(null, 11L));
+        assertThrows(DonneesSignalementInvalidesException.class,
+                () -> service.aConfirmationActive(20L, null));
+
+        verifyNoInteractions(confirmationRepository);
     }
 
     private void verifyNoConfirmationWrite() {

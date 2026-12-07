@@ -38,16 +38,24 @@ public class SignalementController {
         Signalement signalement = signalementService.creerSignalement(
                 request.etudiantId(), request.titre(), request.description(), request.statut());
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(convertirEnResponse(signalement, 0));
+        return ResponseEntity.status(HttpStatus.CREATED).body(convertirEnResponse(signalement, 0, false));
     }
 
     @GetMapping
     public List<SignalementResponse> listerSignalementsVisibles(
             @RequestParam Long etudiantId) {
         return signalementService.listerSignalementsVisibles(etudiantId).stream()
-                .map(signalement -> convertirEnResponse(
-                        signalement,
-                        signalementConfirmationService.compterConfirmationsActives(signalement.getId())))
+                .map(signalement -> {
+                    long nombreConfirmationsActives =
+                            signalementConfirmationService.compterConfirmationsActives(signalement.getId());
+                    boolean estAuteur = signalement.getAuteur().getId().equals(etudiantId);
+                    boolean confirmationActiveParEtudiant = !estAuteur
+                            && signalementConfirmationService.aConfirmationActive(signalement.getId(), etudiantId);
+                    return convertirEnResponse(
+                            signalement,
+                            nombreConfirmationsActives,
+                            confirmationActiveParEtudiant);
+                })
                 .toList();
     }
 
@@ -59,7 +67,7 @@ public class SignalementController {
         long nombreConfirmationsActives =
                 signalementConfirmationService.compterConfirmationsActives(signalement.getId());
 
-        return ResponseEntity.ok(convertirEnResponse(signalement, nombreConfirmationsActives));
+        return ResponseEntity.ok(convertirEnResponse(signalement, nombreConfirmationsActives, false));
     }
 
     @PostMapping("/{id}/confirmations")
@@ -78,7 +86,10 @@ public class SignalementController {
         return ResponseEntity.noContent().build();
     }
 
-    private SignalementResponse convertirEnResponse(Signalement signalement, long nombreConfirmationsActives) {
+    private SignalementResponse convertirEnResponse(
+            Signalement signalement,
+            long nombreConfirmationsActives,
+            boolean confirmationActiveParEtudiant) {
         return new SignalementResponse(
                 signalement.getId(),
                 signalement.getAuteur().getId(),
@@ -87,6 +98,7 @@ public class SignalementController {
                 signalement.getStatut(),
                 signalement.getDateCreation(),
                 signalement.getDatePublication(),
-                nombreConfirmationsActives);
+                nombreConfirmationsActives,
+                confirmationActiveParEtudiant);
     }
 }

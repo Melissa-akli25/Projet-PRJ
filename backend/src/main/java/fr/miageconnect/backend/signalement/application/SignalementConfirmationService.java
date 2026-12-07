@@ -89,4 +89,14 @@ public class SignalementConfirmationService {
         }
         return confirmationRepository.countBySignalement_IdAndDateRetraitIsNull(signalementId);
     }
+
+    @Transactional(readOnly = true)
+    public boolean aConfirmationActive(Long signalementId, Long etudiantId) {
+        if (signalementId == null || etudiantId == null) {
+            throw new DonneesSignalementInvalidesException(
+                    "Les identifiants du signalement et de l'étudiant sont obligatoires");
+        }
+        return confirmationRepository.existsBySignalement_IdAndEtudiant_IdAndDateRetraitIsNull(
+                signalementId, etudiantId);
+    }
 }

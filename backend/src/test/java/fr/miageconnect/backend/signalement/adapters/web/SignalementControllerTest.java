@@ -70,7 +70,8 @@ class SignalementControllerTest {
                 .andExpect(jsonPath("$.statut").value("PUBLIE"))
                 .andExpect(jsonPath("$.dateCreation").value("2026-01-02T03:04:05"))
                 .andExpect(jsonPath("$.datePublication").value("2026-01-02T03:04:05"))
-                .andExpect(jsonPath("$.nombreConfirmationsActives").value(0));
+                .andExpect(jsonPath("$.nombreConfirmationsActives").value(0))
+                .andExpect(jsonPath("$.confirmationActiveParEtudiant").value(false));
 
         verify(signalementService).creerSignalement(5L, "Blocage", "Description", StatutSignalement.PUBLIE);
         verify(signalementConfirmationService, never()).compterConfirmationsActives(12L);
@@ -99,25 +100,43 @@ class SignalementControllerTest {
 
     @Test
     void listerSignalementsRetourneLesDtoEtLeCompteurDeChaqueSignalement() throws Exception {
-        Signalement premier = signalement(12L, 5L, "Publié", StatutSignalement.PUBLIE);
-        Signalement brouillon = signalement(13L, 5L, "Brouillon", StatutSignalement.BROUILLON);
-        when(signalementService.listerSignalementsVisibles(5L)).thenReturn(List.of(premier, brouillon));
+        Signalement premier = signalement(12L, 8L, "Déjà confirmé", StatutSignalement.PUBLIE);
+        Signalement second = signalement(13L, 9L, "Pas encore confirmé", StatutSignalement.PUBLIE);
+        Signalement publieParEtudiant = signalement(14L, 5L, "Mon signalement", StatutSignalement.PUBLIE);
+        Signalement brouillon = signalement(15L, 5L, "Brouillon", StatutSignalement.BROUILLON);
+        when(signalementService.listerSignalementsVisibles(5L))
+                .thenReturn(List.of(premier, second, publieParEtudiant, brouillon));
         when(signalementConfirmationService.compterConfirmationsActives(12L)).thenReturn(3L);
-        when(signalementConfirmationService.compterConfirmationsActives(13L)).thenReturn(0L);
+        when(signalementConfirmationService.compterConfirmationsActives(13L)).thenReturn(1L);
+        when(signalementConfirmationService.compterConfirmationsActives(14L)).thenReturn(0L);
+        when(signalementConfirmationService.compterConfirmationsActives(15L)).thenReturn(0L);
+        when(signalementConfirmationService.aConfirmationActive(12L, 5L)).thenReturn(true);
+        when(signalementConfirmationService.aConfirmationActive(13L, 5L)).thenReturn(false);
 
         mockMvc.perform(get("/api/v1/signalements").param("etudiantId", "5"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].id").value(12))
-                .andExpect(jsonPath("$[0].auteurEtudiantId").value(5))
+                .andExpect(jsonPath("$[0].auteurEtudiantId").value(8))
                 .andExpect(jsonPath("$[0].statut").value("PUBLIE"))
                 .andExpect(jsonPath("$[0].nombreConfirmationsActives").value(3))
+                .andExpect(jsonPath("$[0].confirmationActiveParEtudiant").value(true))
                 .andExpect(jsonPath("$[1].id").value(13))
-                .andExpect(jsonPath("$[1].statut").value("BROUILLON"))
-                .andExpect(jsonPath("$[1].nombreConfirmationsActives").value(0));
+                .andExpect(jsonPath("$[1].confirmationActiveParEtudiant").value(false))
+                .andExpect(jsonPath("$[2].id").value(14))
+                .andExpect(jsonPath("$[2].auteurEtudiantId").value(5))
+                .andExpect(jsonPath("$[2].confirmationActiveParEtudiant").value(false))
+                .andExpect(jsonPath("$[3].id").value(15))
+                .andExpect(jsonPath("$[3].statut").value("BROUILLON"))
+                .andExpect(jsonPath("$[3].nombreConfirmationsActives").value(0))
+                .andExpect(jsonPath("$[3].confirmationActiveParEtudiant").value(false));
 
         verify(signalementService).listerSignalementsVisibles(5L);
         verify(signalementConfirmationService).compterConfirmationsActives(12L);
         verify(signalementConfirmationService).compterConfirmationsActives(13L);
+        verify(signalementConfirmationService).aConfirmationActive(12L, 5L);
+        verify(signalementConfirmationService).aConfirmationActive(13L, 5L);
+        verify(signalementConfirmationService, never()).aConfirmationActive(14L, 5L);
+        verify(signalementConfirmationService, never()).aConfirmationActive(15L, 5L);
     }
 
     @Test
@@ -149,7 +168,8 @@ class SignalementControllerTest {
                 .andExpect(jsonPath("$.titre").value("Brouillon publié"))
                 .andExpect(jsonPath("$.statut").value("PUBLIE"))
                 .andExpect(jsonPath("$.datePublication").value("2026-01-02T03:04:05"))
-                .andExpect(jsonPath("$.nombreConfirmationsActives").value(2));
+                .andExpect(jsonPath("$.nombreConfirmationsActives").value(2))
+                .andExpect(jsonPath("$.confirmationActiveParEtudiant").value(false));
 
         verify(signalementService).publierBrouillon(12L, 5L);
         verify(signalementConfirmationService).compterConfirmationsActives(12L);

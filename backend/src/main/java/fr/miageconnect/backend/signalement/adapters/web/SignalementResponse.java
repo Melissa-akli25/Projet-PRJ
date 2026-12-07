@@ -12,5 +12,6 @@ public record SignalementResponse(
         StatutSignalement statut,
         LocalDateTime dateCreation,
         LocalDateTime datePublication,
-        long nombreConfirmationsActives) {
+        long nombreConfirmationsActives,
+        boolean confirmationActiveParEtudiant) {
 }
