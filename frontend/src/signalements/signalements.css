@@ -125,6 +125,33 @@
   font-size: 0.9rem;
 }
 
+.signalement-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.signalement-publier {
+  padding: 0.65rem 1.1rem;
+  border: 0;
+  border-radius: 9px;
+  background: #6652c8;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, opacity 0.15s;
+}
+
+.signalement-publier:hover:not(:disabled) {
+  background: #5140aa;
+}
+
+.signalement-publier:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
 .signalements-message {
   margin: 1.5rem auto;
   padding: 1rem 1.25rem;

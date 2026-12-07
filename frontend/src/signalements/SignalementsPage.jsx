@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { listerSignalements } from './signalementsApi'
+import { useEffect, useRef, useState } from 'react'
+import { listerSignalements, publierBrouillon } from './signalementsApi'
 import './signalements.css'
 
 // Le frontend ne dispose pas encore d'une identité de session.
@@ -21,24 +21,95 @@ function formaterDate(date) {
     : dateFormatee.toLocaleString('fr-FR')
 }
 
+async function recupererSignalements() {
+  const resultat = await listerSignalements(ETUDIANT_ID_PROTOTYPE)
+  if (!Array.isArray(resultat)) {
+    throw new Error('La réponse reçue n’est pas une liste de signalements.')
+  }
+  return resultat
+}
+
 export default function SignalementsPage() {
   const [signalements, setSignalements] = useState([])
   const [chargement, setChargement] = useState(true)
   const [erreur, setErreur] = useState('')
+  const [publicationsEnCours, setPublicationsEnCours] = useState(() => new Set())
+  const publicationsEnCoursRef = useRef(new Set())
+  const numeroRechargementRef = useRef(0)
+
+  function lancerRechargement() {
+    const numeroRequete = ++numeroRechargementRef.current
+    return { numeroRequete, resultat: recupererSignalements() }
+  }
 
   useEffect(() => {
-    listerSignalements(ETUDIANT_ID_PROTOTYPE)
-      .then(resultat => {
-        if (!Array.isArray(resultat)) {
-          throw new Error('La réponse reçue n’est pas une liste de signalements.')
+    let actif = true
+    const { numeroRequete, resultat } = lancerRechargement()
+
+    resultat
+      .then(signalementsRecuperes => {
+        if (actif && numeroRequete === numeroRechargementRef.current) {
+          setSignalements(signalementsRecuperes)
         }
-        setSignalements(resultat)
       })
       .catch(exception => {
-        setErreur(exception.message || 'Impossible de charger les signalements.')
+        if (actif && numeroRequete === numeroRechargementRef.current) {
+          setErreur(exception.message || 'Impossible de charger les signalements.')
+        }
       })
-      .finally(() => setChargement(false))
+      .finally(() => {
+        if (actif && numeroRequete === numeroRechargementRef.current) {
+          setChargement(false)
+        }
+      })
+
+    return () => {
+      actif = false
+      numeroRechargementRef.current += 1
+    }
   }, [])
+
+  async function publier(signalementId) {
+    if (publicationsEnCoursRef.current.has(signalementId)) {
+      return
+    }
+
+    publicationsEnCoursRef.current.add(signalementId)
+    setPublicationsEnCours(courantes => new Set(courantes).add(signalementId))
+    setErreur('')
+
+    try {
+      const signalementPublie = await publierBrouillon(
+        signalementId,
+        ETUDIANT_ID_PROTOTYPE,
+      )
+      setSignalements(courantes => courantes.map(signalement => (
+        signalement.id === signalementId ? signalementPublie : signalement
+      )))
+
+      const requeteListe = lancerRechargement()
+      try {
+        const listeActualisee = await requeteListe.resultat
+        if (requeteListe.numeroRequete === numeroRechargementRef.current) {
+          setSignalements(listeActualisee)
+          setErreur('')
+        }
+      } catch (exception) {
+        if (requeteListe.numeroRequete === numeroRechargementRef.current) {
+          setErreur(`Le brouillon a été publié, mais la liste n’a pas pu être actualisée : ${exception.message || 'erreur inconnue.'}`)
+        }
+      }
+    } catch (exception) {
+      setErreur(exception.message || 'Impossible de publier ce brouillon.')
+    } finally {
+      publicationsEnCoursRef.current.delete(signalementId)
+      setPublicationsEnCours(courantes => {
+        const nouvelles = new Set(courantes)
+        nouvelles.delete(signalementId)
+        return nouvelles
+      })
+    }
+  }
 
   return (
     <main className="signalements-page">
@@ -68,7 +139,7 @@ export default function SignalementsPage() {
         </p>
       )}
 
-      {!chargement && !erreur && signalements.length > 0 && (
+      {!chargement && signalements.length > 0 && (
         <div className="signalements-liste">
           {signalements.map(signalement => {
             const estBrouillon = signalement.statut === 'BROUILLON'
@@ -112,6 +183,21 @@ export default function SignalementsPage() {
                     {signalement.nombreConfirmationsActives === 1 ? '' : 's'}
                   </span>
                 </div>
+
+                {estBrouillon && estAuteurCourant && (
+                  <div className="signalement-actions">
+                    <button
+                      className="signalement-publier"
+                      type="button"
+                      disabled={publicationsEnCours.has(signalement.id)}
+                      onClick={() => publier(signalement.id)}
+                    >
+                      {publicationsEnCours.has(signalement.id)
+                        ? 'Publication en cours…'
+                        : 'Publier'}
+                    </button>
+                  </div>
+                )}
               </article>
             )
           })}
