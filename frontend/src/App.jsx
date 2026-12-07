@@ -41,23 +41,23 @@ function App() {
       <header className="navbar">
         <h2>StudentConnect</h2>
 
-        <div>
-          <button onClick={() => setPage('matching')}>
+        <nav className="navbar-links" aria-label="Navigation principale">
+          <button className={page === 'matching' ? 'navbar-link active' : 'navbar-link'} aria-current={page === 'matching' ? 'page' : undefined} onClick={() => setPage('matching')}>
             Matching
           </button>
 
-          <button onClick={() => setPage('equivalences')}>
+          <button className={page === 'equivalences' ? 'navbar-link active' : 'navbar-link'} aria-current={page === 'equivalences' ? 'page' : undefined} onClick={() => setPage('equivalences')}>
             Équivalences
           </button>
 
-          <button onClick={() => setPage('espaces')}>
+          <button className={page === 'espaces' ? 'navbar-link active' : 'navbar-link'} aria-current={page === 'espaces' ? 'page' : undefined} onClick={() => setPage('espaces')}>
             Espaces de travail
           </button>
 
-          <button onClick={() => setPage('signalements')}>
+          <button className={page === 'signalements' ? 'navbar-link active' : 'navbar-link'} aria-current={page === 'signalements' ? 'page' : undefined} onClick={() => setPage('signalements')}>
             Signalements
           </button>
-        </div>
+        </nav>
       </header>
 
       {page === 'matching' && (
