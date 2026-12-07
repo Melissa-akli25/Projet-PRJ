@@ -33,7 +33,7 @@ Pour le prototype, les requêtes transmettent `etudiantId`, vérifié dans la ta
 
 À la création d'une confirmation, le système vérifie que l'étudiant existe, que le signalement est publié et que l'étudiant n'en est pas l'auteur. Il vérifie ensuite qu'il n'existe pas déjà de confirmation active de cet étudiant pour ce signalement. Si ces conditions sont respectées, il enregistre la confirmation. Le compteur correspond au nombre de confirmations dont la date de retrait est absente.
 
-Lors d'un retrait, le système enregistre la date de retrait de la confirmation active. Une nouvelle confirmation crée un nouvel enregistrement actif. Une vérification métier et une protection en base devront empêcher deux confirmations actives du même étudiant pour le même signalement.
+Lors d'un retrait, le système renseigne `date_retrait` sans supprimer la confirmation. Une nouvelle confirmation crée un nouvel enregistrement actif. Le service vérifie qu'il n'existe pas déjà de confirmation active et verrouille le signalement. La base protège également l'unicité avec la contrainte `uq_signalement_confirmation_active`.
 
 Cette approche permet de compter les confirmations actives simplement, tout en conservant la possibilité de confirmer à nouveau après un retrait.
 
@@ -52,20 +52,25 @@ Avec :
 - \(n\) : nombre total de confirmations enregistrées ;
 - \(k\) : nombre de confirmations du signalement parcourues dans l'index.
 
-Ces complexités supposent la présence des index adaptés, qui seront définis lors de la conception SQL. Sans index adapté, le comptage des confirmations actives peut nécessiter un parcours de l'ensemble des confirmations, soit une complexité en \(O(n)\).
+Ces complexités supposent les index déclarés dans le script SQL F7. Sans index adapté, le comptage des confirmations actives peut nécessiter un parcours de l'ensemble des confirmations, soit une complexité en \(O(n)\).
 
 ### Impact sur les couches
 
-- **BD (MySQL)** : création des deux tables indépendantes dans le script SQL d'initialisation, selon la méthode actuellement utilisée dans le projet :
-  - `signalement` : `id`, `auteur_etudiant_id` (clé étrangère vers `etudiant`), `titre`, `description`, `statut` (brouillon ou publié), `created_at`, `published_at`.
-  - `signalement_confirmation` : `id`, `signalement_id`, `etudiant_id`, `created_at`, `retired_at` nullable. Les clés étrangères pointent vers `signalement` et `etudiant`. Un index sur le signalement et l'état actif facilitera le comptage ; l'unicité d'une confirmation active sera garantie par la logique métier et, si possible, par une contrainte adaptée à MySQL.
+- **BD (MySQL)** : le script manuel `database/migrations/miage_connect_f7.sql`, exécuté après F1, crée les deux tables :
+  - `signalement` : `id`, `auteur_etudiant_id`, `titre`, `description`, `statut`, `date_creation` (`DATETIME(6)`) et `date_publication` (`DATETIME(6)`, nullable). La clé étrangère de l'auteur référence `etudiant(id)`.
+  - `signalement_confirmation` : `id`, `signalement_id`, `etudiant_id`, `date_confirmation` (`DATETIME(6)`) et `date_retrait` (`DATETIME(6)`, nullable). Ses clés étrangères référencent `signalement(id)` et `etudiant(id)`.
+  - La colonne virtuelle générée `active_etudiant_id` (`BIGINT UNSIGNED`) vaut `etudiant_id` lorsque `date_retrait` est nulle et `NULL` après le retrait. La contrainte `uq_signalement_confirmation_active` est unique sur `(signalement_id, active_etudiant_id)`. MySQL autorise plusieurs valeurs `NULL` dans un index unique : les anciennes confirmations retirées sont donc conservées et une nouvelle confirmation peut être créée. Deux confirmations actives du même étudiant pour le même signalement sont refusées. Le script ajoute aussi `idx_signalement_statut`, `idx_signalement_auteur_statut`, `idx_signalement_confirmation_signalement_retrait` et `idx_signalement_confirmation_etudiant_signalement`.
 - **Back** : module indépendant `signalement`, avec les règles de publication et de confirmation, le service de comptage et les adaptateurs de persistance.
 - **API** :
-  - `POST /api/v1/signalements` : créer un signalement en choisissant le statut `brouillon` ou `publié`. Le signalement est enregistré avec le statut choisi. Un signalement publié est visible par les autres étudiants et peut recevoir des confirmations ; un brouillon reste invisible aux autres étudiants et ne peut pas recevoir de confirmations (`201`, `400` si les données sont invalides, `404` si l'étudiant est inconnu).
-  - `PATCH /api/v1/signalements/{id}/publication` : permettre uniquement à l'auteur de publier ultérieurement son signalement enregistré en brouillon. Un autre étudiant ne peut pas le publier (`200`, `403` si un étudiant autre que l'auteur tente de le publier, `404` si le signalement n'existe pas, `409` si le signalement est déjà publié).
-  - `GET /api/v1/signalements` : consulter les signalements publiés, visibles par tous les étudiants, ainsi que leur nombre de confirmations actives. L'auteur peut également consulter ses propres brouillons pour les retrouver et les publier ultérieurement ; ceux-ci ne sont jamais visibles par les autres étudiants (`200`).
-  - `POST /api/v1/signalements/{id}/confirmations` : confirmer avec `etudiantId` dans la requête (`201`, `404` si le signalement ou l'étudiant n'existe pas, `409` si le signalement n'est pas publié, si l'auteur tente de confirmer ou si une confirmation est déjà active).
-  - `DELETE /api/v1/signalements/{id}/confirmations?etudiantId={etudiantId}` : retirer la confirmation de l'étudiant identifié par `etudiantId` transmis dans la requête (par exemple `DELETE /api/v1/signalements/12/confirmations?etudiantId=5`; `204`, `404` si aucune confirmation active n'existe).
+  - `POST /api/v1/signalements` : le corps contient `etudiantId`, `titre`, `description` et `statut` (`BROUILLON` ou `PUBLIE`). Le DTO exige un identifiant et un statut non nuls, ainsi qu'un titre et une description non vides. La réponse est `201 Created` avec le DTO du signalement créé et un compteur initial à zéro. Les données ou le JSON invalides renvoient `400` ; un identifiant étudiant numérique qui ne correspond à aucun étudiant renvoie `404`.
+  - `GET /api/v1/signalements?etudiantId={id}` : `etudiantId` est obligatoire. L'endpoint retourne les signalements publiés et les brouillons de cet étudiant ; chaque élément contient le nombre de confirmations actives. La réponse est `200 OK`. Un paramètre absent ou non convertible en nombre renvoie `400` ; un identifiant numérique négatif ou correspondant à un étudiant inexistant renvoie `404`.
+  - `PATCH /api/v1/signalements/{id}/publication?etudiantId={id}` : `id` est dans le chemin et `etudiantId` est obligatoire en paramètre. Seul l'auteur peut publier son brouillon. La réponse est `200 OK` avec le DTO mis à jour et son compteur actif. L'absence de `etudiantId` ou une valeur non convertible renvoie `400` ; un autre étudiant reçoit `403` ; un signalement ou étudiant inexistant, notamment pour un identifiant numérique négatif, renvoie `404` ; un signalement déjà publié renvoie `409`.
+  - `POST /api/v1/signalements/{id}/confirmations?etudiantId={id}` : crée une confirmation active et répond `201 Created` sans corps. L'absence de `etudiantId` ou une valeur non convertible renvoie `400`. Un signalement ou étudiant inexistant, y compris pour un identifiant numérique négatif, renvoie `404`. Un signalement non publié, une tentative de l'auteur ou une confirmation déjà active renvoie `409`. Une violation MySQL de `uq_signalement_confirmation_active` est aussi convertie en `409` si la chaîne d'exception contient le code MySQL `1062` et le nom de cette contrainte. Les autres erreurs d'intégrité ne sont pas converties en `409` par le gestionnaire F7.
+  - `DELETE /api/v1/signalements/{id}/confirmations?etudiantId={id}` : retire la confirmation active de l'étudiant et répond `204 No Content` sans corps. L'absence de `etudiantId` ou une valeur non convertible renvoie `400`. Un signalement, un étudiant ou une confirmation active introuvable renvoie `404`, notamment lorsque l'identifiant fourni est numérique mais négatif.
+  - Pour les routes avec `{id}`, une valeur présente mais non numérique renvoie `400`. Un identifiant numérique négatif est traité comme inexistant et renvoie `404`. Si le segment `{id}` est absent, l'URL ne correspond pas à la route et renvoie `404` ; cette erreur de routage n'est pas produite par le gestionnaire F7 et ne suit pas le format `ApiErrorResponse`.
+  - DTO implémentés : `CreerSignalementRequest` contient `etudiantId`, `titre`, `description` et `statut` ; `SignalementResponse` contient `id`, `auteurEtudiantId`, `titre`, `description`, `statut`, `dateCreation`, `datePublication` et `nombreConfirmationsActives` ; `ApiErrorResponse` contient `status`, `message` et `path`. Les erreurs métier et de requête prises en charge par le gestionnaire utilisent `ApiErrorResponse`. Aucun DTO de réponse n'est utilisé pour les confirmations.
+  - Le compteur de la liste est calculé avec `compterConfirmationsActives()` pour chaque signalement. Cette solution simple entraîne un comptage par élément. Les confirmations retirées restent dans l'historique et ne sont pas comptabilisées.
+  - Pour le prototype, `etudiantId` est transmis par le client et vérifié dans la table `etudiant`. Cette valeur ne prouve pas l'identité de l'appelant et ne constitue pas une authentification.
 - **Front** : écran de consultation des signalements publiés, affichant leur compteur et permettant de confirmer ou retirer sa confirmation.
 
 ### Critères d'acceptation
@@ -94,7 +99,7 @@ Ces complexités supposent la présence des index adaptés, qui seront définis 
 
 ### Tests
 
-À prévoir : tests des règles de confirmation et de retrait, des signalements non publiés, de l'interdiction pour l'auteur, des étudiants inconnus, du comptage actif et d'une nouvelle confirmation après retrait. Prévoir aussi des tests d'intégration de la persistance et des endpoints REST.
+Les tests unitaires couvrent la création, la publication, la visibilité, la confirmation, le retrait, le comptage et les refus métier. Les tests web vérifient les cinq endpoints et le format des erreurs. Les tests d'intégration couvrent les repositories, la contrainte MySQL d'unicité, la reconfirmation après retrait et le conflit HTTP lorsqu'une deuxième confirmation active est demandée.
 
 ### Part IA / part humaine
 
