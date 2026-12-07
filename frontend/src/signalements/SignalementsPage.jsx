@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   confirmerSignalement,
+  creerSignalement,
   listerSignalements,
   publierBrouillon,
   retirerConfirmation,
@@ -38,6 +39,11 @@ export default function SignalementsPage() {
   const [signalements, setSignalements] = useState([])
   const [chargement, setChargement] = useState(true)
   const [erreur, setErreur] = useState('')
+  const [titre, setTitre] = useState('')
+  const [description, setDescription] = useState('')
+  const [statutCreation, setStatutCreation] = useState('PUBLIE')
+  const [creationEnCours, setCreationEnCours] = useState(false)
+  const creationEnCoursRef = useRef(false)
   const [actionsEnCours, setActionsEnCours] = useState(() => new Map())
   const actionsEnCoursRef = useRef(new Set())
   const numeroRechargementRef = useRef(0)
@@ -73,6 +79,54 @@ export default function SignalementsPage() {
       numeroRechargementRef.current += 1
     }
   }, [])
+
+  async function soumettreCreation(evenement) {
+    evenement.preventDefault()
+
+    if (creationEnCoursRef.current) {
+      return
+    }
+
+    const titreSaisi = titre.trim()
+    const descriptionSaisie = description.trim()
+    if (!titreSaisi || !descriptionSaisie) {
+      setErreur('Le titre et la description sont obligatoires.')
+      return
+    }
+
+    creationEnCoursRef.current = true
+    setCreationEnCours(true)
+    setErreur('')
+
+    try {
+      await creerSignalement({
+        etudiantId: ETUDIANT_ID_PROTOTYPE,
+        titre: titreSaisi,
+        description: descriptionSaisie,
+        statut: statutCreation,
+      })
+      setTitre('')
+      setDescription('')
+
+      const requeteListe = lancerRechargement()
+      try {
+        const listeActualisee = await requeteListe.resultat
+        if (requeteListe.numeroRequete === numeroRechargementRef.current) {
+          setSignalements(listeActualisee)
+          setErreur('')
+        }
+      } catch (exception) {
+        if (requeteListe.numeroRequete === numeroRechargementRef.current) {
+          setErreur(`Le signalement a été créé, mais la liste n’a pas pu être actualisée : ${exception.message || 'erreur inconnue.'}`)
+        }
+      }
+    } catch (exception) {
+      setErreur(exception.message || 'Impossible de créer le signalement.')
+    } finally {
+      creationEnCoursRef.current = false
+      setCreationEnCours(false)
+    }
+  }
 
   async function executerAction(signalementId, action) {
     if (actionsEnCoursRef.current.has(signalementId)) {
@@ -131,6 +185,63 @@ export default function SignalementsPage() {
           Mode prototype : étudiant n°{ETUDIANT_ID_PROTOTYPE}
         </p>
       </header>
+
+      <section className="signalement-formulaire">
+        <h2>Créer un signalement</h2>
+        <form onSubmit={soumettreCreation}>
+          <label htmlFor="signalement-titre">Titre</label>
+          <input
+            id="signalement-titre"
+            type="text"
+            value={titre}
+            onChange={evenement => setTitre(evenement.target.value)}
+            required
+            disabled={creationEnCours}
+          />
+
+          <label htmlFor="signalement-description">Description</label>
+          <textarea
+            id="signalement-description"
+            value={description}
+            onChange={evenement => setDescription(evenement.target.value)}
+            rows={5}
+            required
+            disabled={creationEnCours}
+          />
+
+          <fieldset className="signalement-choix-statut" disabled={creationEnCours}>
+            <legend>Que souhaitez-vous faire ?</legend>
+            <label>
+              <input
+                type="radio"
+                name="statut-signalement"
+                value="PUBLIE"
+                checked={statutCreation === 'PUBLIE'}
+                onChange={() => setStatutCreation('PUBLIE')}
+              />
+              Publier directement
+            </label>
+            <label>
+              <input
+                type="radio"
+                name="statut-signalement"
+                value="BROUILLON"
+                checked={statutCreation === 'BROUILLON'}
+                onChange={() => setStatutCreation('BROUILLON')}
+              />
+              Enregistrer comme brouillon
+            </label>
+          </fieldset>
+
+          <button
+            className="signalement-action"
+            type="submit"
+            disabled={creationEnCours}
+          >
+            {creationEnCours ? 'Envoi en cours…' : 'Créer le signalement'}
+          </button>
+        </form>
+      </section>
 
       {chargement && (
         <p className="signalements-message" role="status">

@@ -24,6 +24,81 @@
   font-size: 0.9rem;
 }
 
+.signalement-formulaire {
+  max-width: 760px;
+  margin: 0 auto 2rem;
+  padding: 1.5rem;
+  border: 1px solid #e4e0f5;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(45, 35, 90, 0.06);
+}
+
+.signalement-formulaire h2 {
+  margin-bottom: 1rem;
+  color: #3b2f8f;
+  font-size: 1.35rem;
+}
+
+.signalement-formulaire form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.signalement-formulaire form > label {
+  color: #39334f;
+  font-weight: 600;
+}
+
+.signalement-formulaire input[type="text"],
+.signalement-formulaire textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #d8d4f0;
+  border-radius: 10px;
+  background: #fff;
+  color: #25243a;
+  font: inherit;
+}
+
+.signalement-formulaire input:focus,
+.signalement-formulaire textarea:focus {
+  outline: none;
+  border-color: #6a56c4;
+  box-shadow: 0 0 0 3px rgba(106, 86, 196, 0.15);
+}
+
+.signalement-formulaire textarea {
+  resize: vertical;
+}
+
+.signalement-choix-statut {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.5rem 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid #e4e0f5;
+  border-radius: 10px;
+}
+
+.signalement-choix-statut legend {
+  padding: 0 0.35rem;
+  color: #39334f;
+  font-weight: 600;
+}
+
+.signalement-choix-statut label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #454155;
+}
+
+.signalement-choix-statut input {
+  accent-color: #6652c8;
+}
+
 .signalements-liste {
   display: grid;
   gap: 1rem;
