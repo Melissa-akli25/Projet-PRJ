@@ -131,7 +131,7 @@
   margin-top: 1rem;
 }
 
-.signalement-publier {
+.signalement-action {
   padding: 0.65rem 1.1rem;
   border: 0;
   border-radius: 9px;
@@ -143,11 +143,19 @@
   transition: background-color 0.15s, opacity 0.15s;
 }
 
-.signalement-publier:hover:not(:disabled) {
+.signalement-action:hover:not(:disabled) {
   background: #5140aa;
 }
 
-.signalement-publier:disabled {
+.signalement-action--retrait {
+  background: #625b74;
+}
+
+.signalement-action--retrait:hover:not(:disabled) {
+  background: #494455;
+}
+
+.signalement-action:disabled {
   cursor: wait;
   opacity: 0.65;
 }

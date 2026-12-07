@@ -1,5 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { listerSignalements, publierBrouillon } from './signalementsApi'
+import {
+  confirmerSignalement,
+  listerSignalements,
+  publierBrouillon,
+  retirerConfirmation,
+} from './signalementsApi'
 import './signalements.css'
 
 // Le frontend ne dispose pas encore d'une identité de session.
@@ -33,8 +38,8 @@ export default function SignalementsPage() {
   const [signalements, setSignalements] = useState([])
   const [chargement, setChargement] = useState(true)
   const [erreur, setErreur] = useState('')
-  const [publicationsEnCours, setPublicationsEnCours] = useState(() => new Set())
-  const publicationsEnCoursRef = useRef(new Set())
+  const [actionsEnCours, setActionsEnCours] = useState(() => new Map())
+  const actionsEnCoursRef = useRef(new Set())
   const numeroRechargementRef = useRef(0)
 
   function lancerRechargement() {
@@ -69,23 +74,29 @@ export default function SignalementsPage() {
     }
   }, [])
 
-  async function publier(signalementId) {
-    if (publicationsEnCoursRef.current.has(signalementId)) {
+  async function executerAction(signalementId, action) {
+    if (actionsEnCoursRef.current.has(signalementId)) {
       return
     }
 
-    publicationsEnCoursRef.current.add(signalementId)
-    setPublicationsEnCours(courantes => new Set(courantes).add(signalementId))
+    actionsEnCoursRef.current.add(signalementId)
+    setActionsEnCours(courantes => new Map(courantes).set(signalementId, action))
     setErreur('')
 
     try {
-      const signalementPublie = await publierBrouillon(
-        signalementId,
-        ETUDIANT_ID_PROTOTYPE,
-      )
-      setSignalements(courantes => courantes.map(signalement => (
-        signalement.id === signalementId ? signalementPublie : signalement
-      )))
+      if (action === 'publier') {
+        const signalementPublie = await publierBrouillon(
+          signalementId,
+          ETUDIANT_ID_PROTOTYPE,
+        )
+        setSignalements(courantes => courantes.map(signalement => (
+          signalement.id === signalementId ? signalementPublie : signalement
+        )))
+      } else if (action === 'confirmer') {
+        await confirmerSignalement(signalementId, ETUDIANT_ID_PROTOTYPE)
+      } else {
+        await retirerConfirmation(signalementId, ETUDIANT_ID_PROTOTYPE)
+      }
 
       const requeteListe = lancerRechargement()
       try {
@@ -96,15 +107,15 @@ export default function SignalementsPage() {
         }
       } catch (exception) {
         if (requeteListe.numeroRequete === numeroRechargementRef.current) {
-          setErreur(`Le brouillon a été publié, mais la liste n’a pas pu être actualisée : ${exception.message || 'erreur inconnue.'}`)
+          setErreur(`L’action a réussi, mais la liste n’a pas pu être actualisée : ${exception.message || 'erreur inconnue.'}`)
         }
       }
     } catch (exception) {
-      setErreur(exception.message || 'Impossible de publier ce brouillon.')
+      setErreur(exception.message || 'Impossible d’effectuer cette action.')
     } finally {
-      publicationsEnCoursRef.current.delete(signalementId)
-      setPublicationsEnCours(courantes => {
-        const nouvelles = new Set(courantes)
+      actionsEnCoursRef.current.delete(signalementId)
+      setActionsEnCours(courantes => {
+        const nouvelles = new Map(courantes)
         nouvelles.delete(signalementId)
         return nouvelles
       })
@@ -155,6 +166,10 @@ export default function SignalementsPage() {
               : estAuteurCourant
                 ? 'Publié par vous'
                 : 'Publié par un autre étudiant'
+            const actionEnCours = actionsEnCours.get(signalement.id)
+            const actionConfirmation = signalement.confirmationActiveParEtudiant
+              ? 'retirer'
+              : 'confirmer'
 
             return (
               <article
@@ -187,14 +202,33 @@ export default function SignalementsPage() {
                 {estBrouillon && estAuteurCourant && (
                   <div className="signalement-actions">
                     <button
-                      className="signalement-publier"
+                      className="signalement-action"
                       type="button"
-                      disabled={publicationsEnCours.has(signalement.id)}
-                      onClick={() => publier(signalement.id)}
+                      disabled={actionsEnCours.has(signalement.id)}
+                      onClick={() => executerAction(signalement.id, 'publier')}
                     >
-                      {publicationsEnCours.has(signalement.id)
+                      {actionEnCours === 'publier'
                         ? 'Publication en cours…'
                         : 'Publier'}
+                    </button>
+                  </div>
+                )}
+
+                {signalement.statut === 'PUBLIE' && !estAuteurCourant && (
+                  <div className="signalement-actions">
+                    <button
+                      className={`signalement-action ${actionConfirmation === 'retirer' ? 'signalement-action--retrait' : ''}`}
+                      type="button"
+                      disabled={actionsEnCours.has(signalement.id)}
+                      onClick={() => executerAction(signalement.id, actionConfirmation)}
+                    >
+                      {actionEnCours === 'confirmer'
+                        ? 'Confirmation en cours…'
+                        : actionEnCours === 'retirer'
+                          ? 'Retrait en cours…'
+                          : actionConfirmation === 'retirer'
+                            ? 'Retirer ma confirmation'
+                            : 'Confirmer'}
                     </button>
                   </div>
                 )}
