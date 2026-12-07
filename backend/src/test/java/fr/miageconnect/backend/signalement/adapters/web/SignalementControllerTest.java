@@ -26,7 +26,6 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
@@ -184,33 +183,30 @@ class SignalementControllerTest {
     }
 
     @Test
-    void publierBrouillonPropageLeRefusQuandLEtudiantNestPasLAuteur() {
+    void publierBrouillonRetourneForbiddenQuandLEtudiantNestPasLAuteur() throws Exception {
         when(signalementService.publierBrouillon(12L, 8L))
                 .thenThrow(new PublicationSignalementInterditeException(12L));
 
-        org.assertj.core.api.Assertions.assertThatThrownBy(() -> mockMvc.perform(
-                        patch("/api/v1/signalements/12/publication").param("etudiantId", "8")))
-                .hasRootCauseInstanceOf(PublicationSignalementInterditeException.class);
+        mockMvc.perform(patch("/api/v1/signalements/12/publication").param("etudiantId", "8"))
+                .andExpect(status().isForbidden());
     }
 
     @Test
-    void publierBrouillonPropageSignalementIntrouvable() {
+    void publierBrouillonRetourneNotFoundSiSignalementIntrouvable() throws Exception {
         when(signalementService.publierBrouillon(99L, 5L))
                 .thenThrow(new SignalementIntrouvableException(99L));
 
-        org.assertj.core.api.Assertions.assertThatThrownBy(() -> mockMvc.perform(
-                        patch("/api/v1/signalements/99/publication").param("etudiantId", "5")))
-                .hasRootCauseInstanceOf(SignalementIntrouvableException.class);
+        mockMvc.perform(patch("/api/v1/signalements/99/publication").param("etudiantId", "5"))
+                .andExpect(status().isNotFound());
     }
 
     @Test
-    void publierBrouillonPropageSignalementDejaPublie() {
+    void publierBrouillonRetourneConflictSiSignalementDejaPublie() throws Exception {
         when(signalementService.publierBrouillon(12L, 5L))
                 .thenThrow(new SignalementDejaPublieException(12L));
 
-        org.assertj.core.api.Assertions.assertThatThrownBy(() -> mockMvc.perform(
-                        patch("/api/v1/signalements/12/publication").param("etudiantId", "5")))
-                .hasRootCauseInstanceOf(SignalementDejaPublieException.class);
+        mockMvc.perform(patch("/api/v1/signalements/12/publication").param("etudiantId", "5"))
+                .andExpect(status().isConflict());
     }
 
     @Test
@@ -268,53 +264,48 @@ class SignalementControllerTest {
     }
 
     @Test
-    void confirmerPropageSignalementIntrouvable() {
+    void confirmerRetourneNotFoundSiSignalementIntrouvable() throws Exception {
         when(signalementConfirmationService.confirmer(99L, 5L))
                 .thenThrow(new SignalementIntrouvableException(99L));
 
-        assertThatThrownBy(() -> mockMvc.perform(
-                        post("/api/v1/signalements/99/confirmations").param("etudiantId", "5")))
-                .hasRootCauseInstanceOf(SignalementIntrouvableException.class);
+        mockMvc.perform(post("/api/v1/signalements/99/confirmations").param("etudiantId", "5"))
+                .andExpect(status().isNotFound());
     }
 
     @Test
-    void confirmerPropageEtudiantIntrouvable() {
+    void confirmerRetourneNotFoundSiEtudiantIntrouvable() throws Exception {
         when(signalementConfirmationService.confirmer(12L, 99L))
                 .thenThrow(new EtudiantIntrouvableException(99L));
 
-        assertThatThrownBy(() -> mockMvc.perform(
-                        post("/api/v1/signalements/12/confirmations").param("etudiantId", "99")))
-                .hasRootCauseInstanceOf(EtudiantIntrouvableException.class);
+        mockMvc.perform(post("/api/v1/signalements/12/confirmations").param("etudiantId", "99"))
+                .andExpect(status().isNotFound());
     }
 
     @Test
-    void confirmerPropageSignalementNonPublie() {
+    void confirmerRetourneConflictSiSignalementNonPublie() throws Exception {
         when(signalementConfirmationService.confirmer(12L, 5L))
                 .thenThrow(new SignalementNonPublieException(12L));
 
-        assertThatThrownBy(() -> mockMvc.perform(
-                        post("/api/v1/signalements/12/confirmations").param("etudiantId", "5")))
-                .hasRootCauseInstanceOf(SignalementNonPublieException.class);
+        mockMvc.perform(post("/api/v1/signalements/12/confirmations").param("etudiantId", "5"))
+                .andExpect(status().isConflict());
     }
 
     @Test
-    void confirmerPropageTentativeDeLAuteur() {
+    void confirmerRetourneConflictSiLauteurConfirme() throws Exception {
         when(signalementConfirmationService.confirmer(12L, 5L))
                 .thenThrow(new AuteurNePeutConfirmerException(12L));
 
-        assertThatThrownBy(() -> mockMvc.perform(
-                        post("/api/v1/signalements/12/confirmations").param("etudiantId", "5")))
-                .hasRootCauseInstanceOf(AuteurNePeutConfirmerException.class);
+        mockMvc.perform(post("/api/v1/signalements/12/confirmations").param("etudiantId", "5"))
+                .andExpect(status().isConflict());
     }
 
     @Test
-    void confirmerPropageConfirmationDejaActive() {
+    void confirmerRetourneConflictSiConfirmationDejaActive() throws Exception {
         when(signalementConfirmationService.confirmer(12L, 5L))
                 .thenThrow(new ConfirmationDejaActiveException(12L, 5L));
 
-        assertThatThrownBy(() -> mockMvc.perform(
-                        post("/api/v1/signalements/12/confirmations").param("etudiantId", "5")))
-                .hasRootCauseInstanceOf(ConfirmationDejaActiveException.class);
+        mockMvc.perform(post("/api/v1/signalements/12/confirmations").param("etudiantId", "5"))
+                .andExpect(status().isConflict());
     }
 
     @Test
@@ -354,33 +345,30 @@ class SignalementControllerTest {
     }
 
     @Test
-    void retirerConfirmationPropageSignalementIntrouvable() {
+    void retirerConfirmationRetourneNotFoundSiSignalementIntrouvable() throws Exception {
         org.mockito.Mockito.doThrow(new SignalementIntrouvableException(99L))
                 .when(signalementConfirmationService).retirerConfirmation(99L, 5L);
 
-        assertThatThrownBy(() -> mockMvc.perform(
-                        delete("/api/v1/signalements/99/confirmations").param("etudiantId", "5")))
-                .hasRootCauseInstanceOf(SignalementIntrouvableException.class);
+        mockMvc.perform(delete("/api/v1/signalements/99/confirmations").param("etudiantId", "5"))
+                .andExpect(status().isNotFound());
     }
 
     @Test
-    void retirerConfirmationPropageEtudiantIntrouvable() {
+    void retirerConfirmationRetourneNotFoundSiEtudiantIntrouvable() throws Exception {
         org.mockito.Mockito.doThrow(new EtudiantIntrouvableException(99L))
                 .when(signalementConfirmationService).retirerConfirmation(12L, 99L);
 
-        assertThatThrownBy(() -> mockMvc.perform(
-                        delete("/api/v1/signalements/12/confirmations").param("etudiantId", "99")))
-                .hasRootCauseInstanceOf(EtudiantIntrouvableException.class);
+        mockMvc.perform(delete("/api/v1/signalements/12/confirmations").param("etudiantId", "99"))
+                .andExpect(status().isNotFound());
     }
 
     @Test
-    void retirerConfirmationPropageConfirmationActiveIntrouvable() {
+    void retirerConfirmationRetourneNotFoundSiConfirmationActiveIntrouvable() throws Exception {
         org.mockito.Mockito.doThrow(new ConfirmationActiveIntrouvableException(12L, 5L))
                 .when(signalementConfirmationService).retirerConfirmation(12L, 5L);
 
-        assertThatThrownBy(() -> mockMvc.perform(
-                        delete("/api/v1/signalements/12/confirmations").param("etudiantId", "5")))
-                .hasRootCauseInstanceOf(ConfirmationActiveIntrouvableException.class);
+        mockMvc.perform(delete("/api/v1/signalements/12/confirmations").param("etudiantId", "5"))
+                .andExpect(status().isNotFound());
     }
 
     private Signalement signalement(Long id, Long auteurId, String titre, StatutSignalement statut) {
