@@ -9,7 +9,7 @@ Mise en place de l'environnement backend avec les technologies suivantes :
 - Maven
 - MySQL 8.0
 - Spring Data JPA
-- Flyway
+- Scripts SQL d'initialisation manuelle
 - Spring Web
 
 ## 2. Configuration du backend

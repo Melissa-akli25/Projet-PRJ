@@ -22,7 +22,7 @@
      alternatives écartées et pourquoi, structures de données choisies. -->
 
 ### Impact sur les couches
-- **BD** : migration `V<n>__<nom>.sql` (tables, contraintes)
+- **BD** : script SQL d'initialisation ou d'évolution du schéma (tables, contraintes), exécuté et documenté explicitement
 - **Back** : module `<module>` (domain, application, adapters)
 - **API** : `MÉTHODE /api/v1/...` (codes de retour)
 - **Front** : <écran>

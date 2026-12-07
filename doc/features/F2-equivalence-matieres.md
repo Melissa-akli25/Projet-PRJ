@@ -80,7 +80,7 @@ Pour quelques milliers de matières, ce temps de calcul est jugé acceptable pou
 
 ### Impact sur les couches
 
-- **BD** : migration Flyway `V<n>__f2_matiere_contenu.sql`.
+- **BD** : évolutions du schéma réalisées à l'aide de scripts SQL préparés, validés et exécutés manuellement.
   - Réutilisation des tables `universite`, `formation` et `matiere` créées par F1.
   - Ajout des colonnes nécessaires à F2 dans `matiere` (notamment `contenu` en `TEXT` pour stocker le contenu détaillé des cours, et `ects` si cette colonne n'existe pas déjà).
   - Aucune table supplémentaire n'est nécessaire pour stocker les équivalences : elles sont calculées à chaque recherche.
