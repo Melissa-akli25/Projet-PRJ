@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.DeleteMapping;
 
 import java.util.List;
 
@@ -59,6 +60,22 @@ public class SignalementController {
                 signalementConfirmationService.compterConfirmationsActives(signalement.getId());
 
         return ResponseEntity.ok(convertirEnResponse(signalement, nombreConfirmationsActives));
+    }
+
+    @PostMapping("/{id}/confirmations")
+    public ResponseEntity<Void> confirmer(
+            @PathVariable Long id,
+            @RequestParam Long etudiantId) {
+        signalementConfirmationService.confirmer(id, etudiantId);
+        return ResponseEntity.status(HttpStatus.CREATED).build();
+    }
+
+    @DeleteMapping("/{id}/confirmations")
+    public ResponseEntity<Void> retirerConfirmation(
+            @PathVariable Long id,
+            @RequestParam Long etudiantId) {
+        signalementConfirmationService.retirerConfirmation(id, etudiantId);
+        return ResponseEntity.noContent().build();
     }
 
     private SignalementResponse convertirEnResponse(Signalement signalement, long nombreConfirmationsActives) {

@@ -3,10 +3,15 @@ package fr.miageconnect.backend.signalement.adapters.web;
 import fr.miageconnect.backend.entity.Etudiant;
 import fr.miageconnect.backend.entity.Signalement;
 import fr.miageconnect.backend.entity.StatutSignalement;
+import fr.miageconnect.backend.signalement.application.AuteurNePeutConfirmerException;
+import fr.miageconnect.backend.signalement.application.ConfirmationActiveIntrouvableException;
+import fr.miageconnect.backend.signalement.application.ConfirmationDejaActiveException;
+import fr.miageconnect.backend.signalement.application.EtudiantIntrouvableException;
 import fr.miageconnect.backend.signalement.application.PublicationSignalementInterditeException;
 import fr.miageconnect.backend.signalement.application.SignalementDejaPublieException;
 import fr.miageconnect.backend.signalement.application.SignalementIntrouvableException;
 import fr.miageconnect.backend.signalement.application.SignalementConfirmationService;
+import fr.miageconnect.backend.signalement.application.SignalementNonPublieException;
 import fr.miageconnect.backend.signalement.application.SignalementService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,6 +26,8 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -204,6 +211,176 @@ class SignalementControllerTest {
         org.assertj.core.api.Assertions.assertThatThrownBy(() -> mockMvc.perform(
                         patch("/api/v1/signalements/12/publication").param("etudiantId", "5")))
                 .hasRootCauseInstanceOf(SignalementDejaPublieException.class);
+    }
+
+    @Test
+    void confirmerRetourneCreatedSansCorps() throws Exception {
+        mockMvc.perform(post("/api/v1/signalements/12/confirmations").param("etudiantId", "5"))
+                .andExpect(status().isCreated())
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.content().string(""));
+
+        verify(signalementConfirmationService).confirmer(12L, 5L);
+    }
+
+    @Test
+    void retirerConfirmationRetourneNoContentSansCorps() throws Exception {
+        mockMvc.perform(delete("/api/v1/signalements/12/confirmations").param("etudiantId", "5"))
+                .andExpect(status().isNoContent())
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.content().string(""));
+
+        verify(signalementConfirmationService).retirerConfirmation(12L, 5L);
+    }
+
+    @Test
+    void confirmerRefuseUnIdentifiantSignalementAbsent() throws Exception {
+        mockMvc.perform(post("/api/v1/signalements/confirmations").param("etudiantId", "5"))
+                .andExpect(status().isNotFound());
+
+        verify(signalementConfirmationService, never()).confirmer(
+                org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+    }
+
+    @Test
+    void confirmerRefuseUnIdentifiantSignalementNonNumerique() throws Exception {
+        mockMvc.perform(post("/api/v1/signalements/invalide/confirmations").param("etudiantId", "5"))
+                .andExpect(status().isBadRequest());
+
+        verify(signalementConfirmationService, never()).confirmer(
+                org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+    }
+
+    @Test
+    void confirmerRefuseUnIdentifiantEtudiantAbsent() throws Exception {
+        mockMvc.perform(post("/api/v1/signalements/12/confirmations"))
+                .andExpect(status().isBadRequest());
+
+        verify(signalementConfirmationService, never()).confirmer(
+                org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+    }
+
+    @Test
+    void confirmerRefuseUnIdentifiantEtudiantNonNumerique() throws Exception {
+        mockMvc.perform(post("/api/v1/signalements/12/confirmations").param("etudiantId", "abc"))
+                .andExpect(status().isBadRequest());
+
+        verify(signalementConfirmationService, never()).confirmer(
+                org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+    }
+
+    @Test
+    void confirmerPropageSignalementIntrouvable() {
+        when(signalementConfirmationService.confirmer(99L, 5L))
+                .thenThrow(new SignalementIntrouvableException(99L));
+
+        assertThatThrownBy(() -> mockMvc.perform(
+                        post("/api/v1/signalements/99/confirmations").param("etudiantId", "5")))
+                .hasRootCauseInstanceOf(SignalementIntrouvableException.class);
+    }
+
+    @Test
+    void confirmerPropageEtudiantIntrouvable() {
+        when(signalementConfirmationService.confirmer(12L, 99L))
+                .thenThrow(new EtudiantIntrouvableException(99L));
+
+        assertThatThrownBy(() -> mockMvc.perform(
+                        post("/api/v1/signalements/12/confirmations").param("etudiantId", "99")))
+                .hasRootCauseInstanceOf(EtudiantIntrouvableException.class);
+    }
+
+    @Test
+    void confirmerPropageSignalementNonPublie() {
+        when(signalementConfirmationService.confirmer(12L, 5L))
+                .thenThrow(new SignalementNonPublieException(12L));
+
+        assertThatThrownBy(() -> mockMvc.perform(
+                        post("/api/v1/signalements/12/confirmations").param("etudiantId", "5")))
+                .hasRootCauseInstanceOf(SignalementNonPublieException.class);
+    }
+
+    @Test
+    void confirmerPropageTentativeDeLAuteur() {
+        when(signalementConfirmationService.confirmer(12L, 5L))
+                .thenThrow(new AuteurNePeutConfirmerException(12L));
+
+        assertThatThrownBy(() -> mockMvc.perform(
+                        post("/api/v1/signalements/12/confirmations").param("etudiantId", "5")))
+                .hasRootCauseInstanceOf(AuteurNePeutConfirmerException.class);
+    }
+
+    @Test
+    void confirmerPropageConfirmationDejaActive() {
+        when(signalementConfirmationService.confirmer(12L, 5L))
+                .thenThrow(new ConfirmationDejaActiveException(12L, 5L));
+
+        assertThatThrownBy(() -> mockMvc.perform(
+                        post("/api/v1/signalements/12/confirmations").param("etudiantId", "5")))
+                .hasRootCauseInstanceOf(ConfirmationDejaActiveException.class);
+    }
+
+    @Test
+    void retirerConfirmationRefuseUnIdentifiantSignalementAbsent() throws Exception {
+        mockMvc.perform(delete("/api/v1/signalements/confirmations").param("etudiantId", "5"))
+                .andExpect(status().isNotFound());
+
+        verify(signalementConfirmationService, never()).retirerConfirmation(
+                org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+    }
+
+    @Test
+    void retirerConfirmationRefuseUnIdentifiantSignalementNonNumerique() throws Exception {
+        mockMvc.perform(delete("/api/v1/signalements/invalide/confirmations").param("etudiantId", "5"))
+                .andExpect(status().isBadRequest());
+
+        verify(signalementConfirmationService, never()).retirerConfirmation(
+                org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+    }
+
+    @Test
+    void retirerConfirmationRefuseUnIdentifiantEtudiantAbsent() throws Exception {
+        mockMvc.perform(delete("/api/v1/signalements/12/confirmations"))
+                .andExpect(status().isBadRequest());
+
+        verify(signalementConfirmationService, never()).retirerConfirmation(
+                org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+    }
+
+    @Test
+    void retirerConfirmationRefuseUnIdentifiantEtudiantNonNumerique() throws Exception {
+        mockMvc.perform(delete("/api/v1/signalements/12/confirmations").param("etudiantId", "abc"))
+                .andExpect(status().isBadRequest());
+
+        verify(signalementConfirmationService, never()).retirerConfirmation(
+                org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+    }
+
+    @Test
+    void retirerConfirmationPropageSignalementIntrouvable() {
+        org.mockito.Mockito.doThrow(new SignalementIntrouvableException(99L))
+                .when(signalementConfirmationService).retirerConfirmation(99L, 5L);
+
+        assertThatThrownBy(() -> mockMvc.perform(
+                        delete("/api/v1/signalements/99/confirmations").param("etudiantId", "5")))
+                .hasRootCauseInstanceOf(SignalementIntrouvableException.class);
+    }
+
+    @Test
+    void retirerConfirmationPropageEtudiantIntrouvable() {
+        org.mockito.Mockito.doThrow(new EtudiantIntrouvableException(99L))
+                .when(signalementConfirmationService).retirerConfirmation(12L, 99L);
+
+        assertThatThrownBy(() -> mockMvc.perform(
+                        delete("/api/v1/signalements/12/confirmations").param("etudiantId", "99")))
+                .hasRootCauseInstanceOf(EtudiantIntrouvableException.class);
+    }
+
+    @Test
+    void retirerConfirmationPropageConfirmationActiveIntrouvable() {
+        org.mockito.Mockito.doThrow(new ConfirmationActiveIntrouvableException(12L, 5L))
+                .when(signalementConfirmationService).retirerConfirmation(12L, 5L);
+
+        assertThatThrownBy(() -> mockMvc.perform(
+                        delete("/api/v1/signalements/12/confirmations").param("etudiantId", "5")))
+                .hasRootCauseInstanceOf(ConfirmationActiveIntrouvableException.class);
     }
 
     private Signalement signalement(Long id, Long auteurId, String titre, StatutSignalement statut) {
