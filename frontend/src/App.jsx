@@ -1,7 +1,11 @@
+
 import { useEffect, useState } from 'react'
 import './App.css'
+import EspaceTravail from './pages/EspaceTravail'
 
 function App() {
+  const [page, setPage] = useState('matching')
+
   const [etudiants, setEtudiants] = useState([])
   const [chargement, setChargement] = useState(true)
   const [erreur, setErreur] = useState('')
@@ -30,11 +34,40 @@ function App() {
     )
   })
 
+  // Affichage de la fonctionnalité F3
+  if (page === 'espaces') {
+    return (
+      <>
+        <nav className="navbar">
+          <h2>StudentConnect</h2>
+          <div>
+            <button onClick={() => setPage('matching')}>
+              Matching
+            </button>
+            <button onClick={() => setPage('espaces')}>
+              Espaces de travail
+            </button>
+          </div>
+        </nav>
+
+        <EspaceTravail />
+      </>
+    )
+  }
+
   return (
     <div className="app">
       <header className="navbar">
         <h2>StudentConnect</h2>
-        <span>Matching interuniversitaire</span>
+        <div>
+          <button onClick={() => setPage('matching')}>
+            Matching
+          </button>
+
+          <button onClick={() => setPage('espaces')}>
+            Espaces de travail
+          </button>
+        </div>
       </header>
 
       <main className="container">
