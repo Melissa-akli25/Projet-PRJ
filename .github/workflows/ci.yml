@@ -1,3 +1,4 @@
+
 name: Backend CI
 
 on:
@@ -13,6 +14,25 @@ on:
 jobs:
   tests:
     runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_DATABASE: miage_connect
+          MYSQL_USER: miage_app
+          MYSQL_PASSWORD: testpass
+          MYSQL_ROOT_PASSWORD: rootpass
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -u root -prootpass"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    env:
+      DB_PASSWORD: testpass
 
     steps:
       - name: Récupérer le code
