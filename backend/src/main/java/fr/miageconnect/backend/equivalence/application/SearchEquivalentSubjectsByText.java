@@ -17,13 +17,15 @@ public class SearchEquivalentSubjectsByText {
         this.repository = repository;
     }
 
-    public List<SubjectMatch> execute(String title, String content, double minScore, int limit) {
+    public List<SubjectMatch> execute(String title, String content, Long sourceUniversityId, double minScore, int limit) {
         List<Subject> toutes = repository.findAll();
 
         List<String> corpus = new ArrayList<>(toutes.stream().map(Subject::content).toList());
         corpus.add(content);
 
         return toutes.stream()
+                .filter(candidate -> candidate.universityId() != null
+                        && !candidate.universityId().equals(sourceUniversityId))
                 .map(candidate -> new SubjectMatch(candidate, score(title, content, candidate, corpus)))
                 .filter(match -> match.score().value() >= minScore)
                 .sorted(Comparator.comparingDouble((SubjectMatch m) -> m.score().value()).reversed())

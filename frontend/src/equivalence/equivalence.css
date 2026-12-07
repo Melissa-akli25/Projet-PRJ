@@ -23,7 +23,8 @@
   }
   
   .eq-form input,
-  .eq-form textarea {
+  .eq-form textarea,
+  .eq-form select {
     padding: 0.8rem 1rem;
     border: 1px solid #d8d4f0;
     border-radius: 12px;
@@ -40,7 +41,8 @@
   }
   
   .eq-form input:focus,
-  .eq-form textarea:focus {
+  .eq-form textarea:focus,
+  .eq-form select:focus {
     outline: none;
     border-color: #6a56c4;
     box-shadow: 0 0 0 3px rgba(106, 86, 196, 0.2);

@@ -45,7 +45,8 @@ public class EquivalenceController {
         double minScore = request.minScore() != null ? request.minScore() : MIN_SCORE_PAR_DEFAUT;
         int limit = request.limit() != null ? request.limit() : LIMITE_PAR_DEFAUT;
 
-        return searchEquivalentSubjectsByText.execute(request.title(), request.content(), minScore, limit).stream()
+        return searchEquivalentSubjectsByText.execute(
+                        request.title(), request.content(), request.sourceUniversityId(), minScore, limit).stream()
                 .map(EquivalentSubjectResponse::from)
                 .toList();
     }

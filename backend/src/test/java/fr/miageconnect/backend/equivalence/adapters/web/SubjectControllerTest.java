@@ -1,11 +1,13 @@
 package fr.miageconnect.backend.equivalence.adapters.web;
 
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import fr.miageconnect.backend.equivalence.application.CreateSubject;
+import fr.miageconnect.backend.equivalence.application.SubjectRepository;
 import fr.miageconnect.backend.equivalence.application.UniversityNotFoundException;
 import fr.miageconnect.backend.equivalence.domain.Subject;
 
@@ -16,6 +18,8 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.util.List;
+
 @WebMvcTest(SubjectController.class)
 class SubjectControllerTest {
 
@@ -24,6 +28,35 @@ class SubjectControllerTest {
 
     @MockitoBean
     private CreateSubject createSubject;
+
+    @MockitoBean
+    private SubjectRepository subjectRepository;
+
+    @Test
+    void listeLesMatieresEnregistrees() throws Exception {
+        when(subjectRepository.findAll()).thenReturn(List.of(
+                new Subject(5L, "Bases de donnees", "SQL jointures", 6, 10L),
+                new Subject(6L, "Algorithmique", "Tri et graphes", 5, 20L)));
+
+        mockMvc.perform(get("/api/v1/subjects"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].id").value(5))
+                .andExpect(jsonPath("$[0].title").value("Bases de donnees"))
+                .andExpect(jsonPath("$[0].content").value("SQL jointures"))
+                .andExpect(jsonPath("$[0].ects").value(6))
+                .andExpect(jsonPath("$[0].universityId").value(10))
+                .andExpect(jsonPath("$[1].id").value(6))
+                .andExpect(jsonPath("$[1].universityId").value(20));
+    }
+
+    @Test
+    void listeVideSiAucuneMatiereEnregistree() throws Exception {
+        when(subjectRepository.findAll()).thenReturn(List.of());
+
+        mockMvc.perform(get("/api/v1/subjects"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isEmpty());
+    }
 
     @Test
     void creeLaMatiereEtRetourne201() throws Exception {

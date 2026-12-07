@@ -35,7 +35,7 @@ class EquivalenceControllerTest {
     private SearchEquivalentSubjectsByText searchEquivalentSubjectsByText;
 
     @Test
-    void retourneLesMatieresEquivalentes() throws Exception {
+    void retourneLesMatieresEquivalentesPourUneMatiereSelectionnee() throws Exception {
         Subject candidate = new Subject(2L, "Base de donnees", "SQL jointures", 6, 20L);
         when(findEquivalentSubjects.execute(1L, 0.30, 10))
                 .thenReturn(List.of(new SubjectMatch(candidate, new SimilarityScore(0.8))));
@@ -45,6 +45,20 @@ class EquivalenceControllerTest {
                 .andExpect(jsonPath("$[0].id").value(2))
                 .andExpect(jsonPath("$[0].title").value("Base de donnees"))
                 .andExpect(jsonPath("$[0].universityId").value(20))
+                .andExpect(jsonPath("$[0].score").value(0.8));
+    }
+
+    @Test
+    void recherchePourUneMatiereSelectionneeAccepteScoreEtLimite() throws Exception {
+        Subject candidate = new Subject(2L, "Base de donnees", "SQL jointures", 6, 20L);
+        when(findEquivalentSubjects.execute(1L, 0.6, 5))
+                .thenReturn(List.of(new SubjectMatch(candidate, new SimilarityScore(0.8))));
+
+        mockMvc.perform(get("/api/v1/subjects/1/equivalents")
+                        .param("minScore", "0.6")
+                        .param("limit", "5"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].id").value(2))
                 .andExpect(jsonPath("$[0].score").value(0.8));
     }
 
@@ -68,13 +82,13 @@ class EquivalenceControllerTest {
     @Test
     void rechercheParTexteUtiliseLesValeursParDefaut() throws Exception {
         Subject candidate = new Subject(2L, "Base de donnees", "SQL jointures", 6, 20L);
-        when(searchEquivalentSubjectsByText.execute("Bases de donnees", "SQL jointures", 0.30, 10))
+        when(searchEquivalentSubjectsByText.execute("Bases de donnees", "SQL jointures", 10L, 0.30, 10))
                 .thenReturn(List.of(new SubjectMatch(candidate, new SimilarityScore(0.8))));
 
         mockMvc.perform(post("/api/v1/subjects/equivalents/search")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"title": "Bases de donnees", "content": "SQL jointures"}
+                                {"title": "Bases de donnees", "content": "SQL jointures", "sourceUniversityId": 10}
                                 """))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].id").value(2))
@@ -87,7 +101,7 @@ class EquivalenceControllerTest {
         mockMvc.perform(post("/api/v1/subjects/equivalents/search")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"title": "", "content": "SQL jointures"}
+                                {"title": "", "content": "SQL jointures", "sourceUniversityId": 10}
                                 """))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.status").value(400))
@@ -99,7 +113,7 @@ class EquivalenceControllerTest {
         mockMvc.perform(post("/api/v1/subjects/equivalents/search")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"title": "Bases de donnees", "content": "SQL jointures", "minScore": 1.5}
+                                {"title": "Bases de donnees", "content": "SQL jointures", "sourceUniversityId": 10, "minScore": 1.5}
                                 """))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.status").value(400));
@@ -108,16 +122,38 @@ class EquivalenceControllerTest {
     @Test
     void rechercheParTexteTransmetLeScoreMinimumEtLaLimite() throws Exception {
         Subject candidate = new Subject(3L, "Algorithmique", "tri graphes", 6, 30L);
-        when(searchEquivalentSubjectsByText.execute("Algo", "tri graphes", 0.5, 3))
+        when(searchEquivalentSubjectsByText.execute("Algo", "tri graphes", 10L, 0.5, 3))
                 .thenReturn(List.of(new SubjectMatch(candidate, new SimilarityScore(0.9))));
 
         mockMvc.perform(post("/api/v1/subjects/equivalents/search")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"title": "Algo", "content": "tri graphes", "minScore": 0.5, "limit": 3}
+                                {"title": "Algo", "content": "tri graphes", "sourceUniversityId": 10, "minScore": 0.5, "limit": 3}
                                 """))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].id").value(3))
                 .andExpect(jsonPath("$[0].score").value(0.9));
+    }
+
+    @Test
+    void rechercheParTexteSansUniversiteSourceRetourne400() throws Exception {
+        mockMvc.perform(post("/api/v1/subjects/equivalents/search")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"title": "Bases de donnees", "content": "SQL jointures"}
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400));
+    }
+
+    @Test
+    void rechercheParTexteAvecUniversiteSourceNonPositiveRetourne400() throws Exception {
+        mockMvc.perform(post("/api/v1/subjects/equivalents/search")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"title": "Bases de donnees", "content": "SQL jointures", "sourceUniversityId": 0}
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400));
     }
 }
