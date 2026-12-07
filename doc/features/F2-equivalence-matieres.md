@@ -32,6 +32,14 @@ Cette recherche ne peut pas se baser uniquement sur les intitulés, qui peuvent 
 
 - `SimilarityScore` : représente un score de similarité compris entre 0 et 1.
 
+### Distinction entre matière (F1) et cours (F2)
+
+Dans F1, la table `matiere` sert à répertorier les matières associées aux étudiants. Elle contient un nom et une description, mais n'est pas liée directement à une université et ne possède pas d'ECTS ni de contenu détaillé.
+
+Pour F2, nous avons choisi d'utiliser une table `cours` distincte. Elle permet d'associer chaque cours à une université et de stocker son titre, son contenu et ses ECTS. Cela permet notamment de comparer les cours de différentes universités, même lorsqu'ils portent le même nom.
+
+Les deux tables ont donc des rôles différents : `matiere` sert au catalogue de F1, tandis que `cours` contient les informations nécessaires à la recherche d'équivalences de F2. Aucune relation entre les deux tables n'existe actuellement.
+
 **Invariants et règles**
 
 - Une matière doit avoir un intitulé et un contenu non vides.
