@@ -3,6 +3,9 @@ package fr.miageconnect.backend.signalement.adapters.web;
 import fr.miageconnect.backend.entity.Etudiant;
 import fr.miageconnect.backend.entity.Signalement;
 import fr.miageconnect.backend.entity.StatutSignalement;
+import fr.miageconnect.backend.signalement.application.PublicationSignalementInterditeException;
+import fr.miageconnect.backend.signalement.application.SignalementDejaPublieException;
+import fr.miageconnect.backend.signalement.application.SignalementIntrouvableException;
 import fr.miageconnect.backend.signalement.application.SignalementConfirmationService;
 import fr.miageconnect.backend.signalement.application.SignalementService;
 import org.junit.jupiter.api.Test;
@@ -19,6 +22,7 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -124,6 +128,82 @@ class SignalementControllerTest {
                 .andExpect(status().isBadRequest());
 
         verify(signalementService, never()).listerSignalementsVisibles(org.mockito.ArgumentMatchers.any());
+    }
+
+    @Test
+    void publierBrouillonParSonAuteurRetourneLeSignalementMisAJour() throws Exception {
+        Signalement publie = signalement(12L, 5L, "Brouillon publié", StatutSignalement.PUBLIE);
+        when(signalementService.publierBrouillon(12L, 5L)).thenReturn(publie);
+        when(signalementConfirmationService.compterConfirmationsActives(12L)).thenReturn(2L);
+
+        mockMvc.perform(patch("/api/v1/signalements/12/publication").param("etudiantId", "5"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(12))
+                .andExpect(jsonPath("$.auteurEtudiantId").value(5))
+                .andExpect(jsonPath("$.titre").value("Brouillon publié"))
+                .andExpect(jsonPath("$.statut").value("PUBLIE"))
+                .andExpect(jsonPath("$.datePublication").value("2026-01-02T03:04:05"))
+                .andExpect(jsonPath("$.nombreConfirmationsActives").value(2));
+
+        verify(signalementService).publierBrouillon(12L, 5L);
+        verify(signalementConfirmationService).compterConfirmationsActives(12L);
+    }
+
+    @Test
+    void publierBrouillonRefuseUnIdentifiantSignalementNonNumerique() throws Exception {
+        mockMvc.perform(patch("/api/v1/signalements/invalide/publication").param("etudiantId", "5"))
+                .andExpect(status().isBadRequest());
+
+        verify(signalementService, never()).publierBrouillon(
+                org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+    }
+
+    @Test
+    void publierBrouillonRefuseUnIdentifiantEtudiantAbsent() throws Exception {
+        mockMvc.perform(patch("/api/v1/signalements/12/publication"))
+                .andExpect(status().isBadRequest());
+
+        verify(signalementService, never()).publierBrouillon(
+                org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+    }
+
+    @Test
+    void publierBrouillonRefuseUnIdentifiantEtudiantNonNumerique() throws Exception {
+        mockMvc.perform(patch("/api/v1/signalements/12/publication").param("etudiantId", "abc"))
+                .andExpect(status().isBadRequest());
+
+        verify(signalementService, never()).publierBrouillon(
+                org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+    }
+
+    @Test
+    void publierBrouillonPropageLeRefusQuandLEtudiantNestPasLAuteur() {
+        when(signalementService.publierBrouillon(12L, 8L))
+                .thenThrow(new PublicationSignalementInterditeException(12L));
+
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> mockMvc.perform(
+                        patch("/api/v1/signalements/12/publication").param("etudiantId", "8")))
+                .hasRootCauseInstanceOf(PublicationSignalementInterditeException.class);
+    }
+
+    @Test
+    void publierBrouillonPropageSignalementIntrouvable() {
+        when(signalementService.publierBrouillon(99L, 5L))
+                .thenThrow(new SignalementIntrouvableException(99L));
+
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> mockMvc.perform(
+                        patch("/api/v1/signalements/99/publication").param("etudiantId", "5")))
+                .hasRootCauseInstanceOf(SignalementIntrouvableException.class);
+    }
+
+    @Test
+    void publierBrouillonPropageSignalementDejaPublie() {
+        when(signalementService.publierBrouillon(12L, 5L))
+                .thenThrow(new SignalementDejaPublieException(12L));
+
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> mockMvc.perform(
+                        patch("/api/v1/signalements/12/publication").param("etudiantId", "5")))
+                .hasRootCauseInstanceOf(SignalementDejaPublieException.class);
     }
 
     private Signalement signalement(Long id, Long auteurId, String titre, StatutSignalement statut) {

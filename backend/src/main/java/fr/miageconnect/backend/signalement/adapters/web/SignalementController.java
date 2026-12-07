@@ -7,6 +7,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -47,6 +48,17 @@ public class SignalementController {
                         signalement,
                         signalementConfirmationService.compterConfirmationsActives(signalement.getId())))
                 .toList();
+    }
+
+    @PatchMapping("/{id}/publication")
+    public ResponseEntity<SignalementResponse> publierBrouillon(
+            @PathVariable Long id,
+            @RequestParam Long etudiantId) {
+        Signalement signalement = signalementService.publierBrouillon(id, etudiantId);
+        long nombreConfirmationsActives =
+                signalementConfirmationService.compterConfirmationsActives(signalement.getId());
+
+        return ResponseEntity.ok(convertirEnResponse(signalement, nombreConfirmationsActives));
     }
 
     private SignalementResponse convertirEnResponse(Signalement signalement, long nombreConfirmationsActives) {
