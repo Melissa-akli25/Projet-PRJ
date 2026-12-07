@@ -59,7 +59,6 @@ function App() {
     <div className="app">
       <header className="navbar">
         <h2>StudentConnect</h2>
-
         <div>
           <button onClick={() => setPage('matching')}>
             Matching
@@ -104,7 +103,6 @@ function App() {
                   <div className="avatar">
                     {etudiant.prenom?.charAt(0)}
                   </div>
-
                   <div>
                     <h3>{etudiant.prenom} {etudiant.nom}</h3>
                     <p>{etudiant.formation} · {etudiant.niveau}</p>
