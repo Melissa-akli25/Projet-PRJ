@@ -84,7 +84,7 @@ Le front transmet les demandes à l'API REST. Le back exécute les règles méti
 | Front | React, JavaScript, HTML/CSS | création et gestion des profils étudiants, recherche de ressources et d'espaces de travail, consultation des groupes et des signalements ; client de l'API REST uniquement ; dossier `front/` |
 | API REST | Spring Web (Spring Boot), OpenAPI / Swagger UI | échanges HTTP et JSON ; versionnée sous `/api/v1` |
 | Back | Java, Spring Boot, Spring Data JPA, Hibernate, Bean Validation | règles métier et algorithmes ; **algorithmes en Java pur, indépendants de Spring** |
-| BD | MySQL (H2 pour les tests) | étudiants, universités, formations, matières, ressources pédagogiques, espaces de travail, demandes d'entraide, groupes de travail et signalements ; schéma versionné par **Flyway** |
+| BD | MySQL | étudiants, universités, formations, matières, ressources pédagogiques, espaces de travail, demandes d'entraide, groupes de travail et signalements ; schéma initialisé manuellement avec les scripts SQL F1 puis F2 |
 | Qualité | JUnit 5, JaCoCo, SonarCloud | intégration continue GitHub Actions |
 | Conteneurs | Docker Compose | BD dès v0.1.0, application en v0.2.0 |
 
@@ -103,7 +103,7 @@ Les étapes s'enchaînent **dans cet ordre, sans en sauter** : on ne commence un
 | Étape | Ce qu'on fait | Terminé quand |
 |--|--------|-----|
 | 1. Idéation | Besoin et scénario ; **algorithme retenu**, complexité, alternatives ; impact sur le schéma et l'API ; critères d'acceptation. Issue + fiche `doc/features/`. | La fiche est validée par un autre membre. |
-| 2. Back | Migration Flyway ; **domaine** en Java pur (modèle, règles métier, algorithme de matching, similarité, classification ou scoring selon la feature) ; **application** (ports, services) ; adaptateur de persistance. | Le code compile et ArchUnit passe. |
+| 2. Back | Initialisation et évolution explicites du schéma avec des scripts SQL ; **domaine** en Java pur (modèle, règles métier, algorithme de matching, similarité, classification ou scoring selon la feature) ; **application** (ports, services) ; adaptateur de persistance. | Le code compile et ArchUnit passe. |
 | 3. Tests | Tests unitaires des algorithmes (cas limites, invariants, propriétés) ; tests des services avec de faux adaptateurs ; tests d'intégration de la persistance. | `./gradlew build` passe ; chaque critère d'acceptation est couvert. |
 | 4. API REST | Endpoints `/api/v1`, DTO validés, erreurs `problem+json`, documentation OpenAPI ; tests de l'API. | Visible dans Swagger UI ; tests de l'API verts. |
 | 5. Front | Développement des interfaces React qui consomment **uniquement** l'API REST : profils étudiants, recherche, ressources, entraide et signalements selon la feature. | Scénario jouable de bout en bout ; PR relue ; fiche complétée avec son araignée. |
