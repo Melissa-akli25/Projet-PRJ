@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import EspaceTravail from './pages/EspaceTravail'
-
+import RessourcesPage from './ressources/RessourcesPage'
 function App() {
   const [page, setPage] = useState('matching')
 
