@@ -23,6 +23,38 @@ body {
 .navbar h2 { color: #6652c8; }
 .navbar span { color: #777; }
 
+.app-navigation {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-navigation-link {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: transparent;
+  color: #5d5872;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.app-navigation-link:hover {
+  background: #f2efff;
+  color: #5944b4;
+}
+
+.app-navigation-link.active {
+  background: #6652c8;
+  color: white;
+}
+
+.app-navigation-link:focus-visible {
+  outline: 3px solid rgba(102, 82, 200, 0.35);
+  outline-offset: 2px;
+}
+
 /* Contenu principal */
 .container {
   max-width: 1200px;
@@ -266,8 +298,30 @@ body {
 
 /* Adaptation mobile */
 @media (max-width: 600px) {
-  .navbar { padding: 18px; }
+  .navbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 18px;
+    gap: 12px;
+  }
+  .navbar h2 {
+    text-align: center;
+    font-size: clamp(1.1rem, 6vw, 1.5rem);
+  }
   .navbar span { display: none; }
+  .app-navigation {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+  .app-navigation-link {
+    flex: 1 1 140px;
+    min-width: 0;
+    padding: 9px 10px;
+    font-size: 13px;
+    white-space: normal;
+  }
   .hero { padding: 35px 25px; }
   .hero h1 { font-size: 25px; }
   .profile-modal { padding: 25px; }
