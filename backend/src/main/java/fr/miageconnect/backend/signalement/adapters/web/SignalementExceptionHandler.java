@@ -13,6 +13,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.core.Ordered;
+import org.springframework.core.annotation.Order;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
@@ -29,7 +31,8 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-@RestControllerAdvice
+@RestControllerAdvice(basePackageClasses = SignalementController.class)
+@Order(Ordered.HIGHEST_PRECEDENCE)
 public class SignalementExceptionHandler {
 
     private static final String CONTRAINTE_CONFIRMATION_ACTIVE = "uq_signalement_confirmation_active";
