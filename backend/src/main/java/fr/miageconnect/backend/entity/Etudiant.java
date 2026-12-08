@@ -1,5 +1,7 @@
 package fr.miageconnect.backend.entity;
 
+import java.util.List;
+import java.util.ArrayList;
 import jakarta.persistence.*;
 
 @Entity
@@ -28,6 +30,14 @@ public class Etudiant {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "formation_id", nullable = false)
     private Formation formation;
+
+    // Matières associées à l'étudiant
+    @OneToMany(mappedBy = "etudiant")
+    private List<EtudiantMatiere> matieres = new ArrayList<>();
+
+    // Compétences associées à l'étudiant
+    @OneToMany(mappedBy = "etudiant")
+    private List<EtudiantCompetence> competences = new ArrayList<>();
 
     public Etudiant() {
     }
@@ -82,5 +92,13 @@ public class Etudiant {
 
     public void setFormation(Formation formation) {
         this.formation = formation;
+    }
+
+    public List<EtudiantMatiere> getMatieres() {
+        return matieres;
+    }
+
+    public List<EtudiantCompetence> getCompetences() {
+        return competences;
     }
 }
