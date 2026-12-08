@@ -34,6 +34,30 @@ function App() {
     )
   })
 
+  // Affichage de la fonctionnalité F4
+  if (page === 'ressources') {
+    return (
+      <>
+        <nav className="navbar">
+          <h2>StudentConnect</h2>
+          <div>
+            <button onClick={() => setPage('matching')}>
+              Matching
+            </button>
+            <button onClick={() => setPage('espaces')}>
+              Espaces de travail
+            </button>
+            <button onClick={() => setPage('ressources')}>
+              Ressources
+            </button>
+          </div>
+        </nav>
+
+        <RessourcesPage />
+      </>
+    )
+  }
+
   // Affichage de la fonctionnalité F3
   if (page === 'espaces') {
     return (
@@ -46,6 +70,9 @@ function App() {
             </button>
             <button onClick={() => setPage('espaces')}>
               Espaces de travail
+            </button>
+            <button onClick={() => setPage('ressources')}>
+              Ressources
             </button>
           </div>
         </nav>
@@ -66,6 +93,10 @@ function App() {
 
           <button onClick={() => setPage('espaces')}>
             Espaces de travail
+          </button>
+
+          <button onClick={() => setPage('ressources')}>
+            Ressources
           </button>
         </div>
       </header>
