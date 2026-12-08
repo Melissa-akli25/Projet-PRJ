@@ -2,10 +2,13 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import EquivalencePage from './equivalence/EquivalencePage'
 import EspaceTravail from './pages/EspaceTravail'
+import SignalementsPage from './signalements/SignalementsPage'
 
 const pages = [
   { id: 'matching', label: 'Matching' },
-  { id: 'espaces', label: 'Espaces de travail' }
+  { id: 'equivalences', label: 'Équivalences' },
+  { id: 'espaces', label: 'Espaces de travail' },
+  { id: 'signalements', label: 'Signalements' }
 ]
 
 function Navigation({ pageActive, onNaviguer }) {
@@ -104,7 +107,6 @@ function MatchingPage({
         })}
       </div>
 
-      <EquivalencePage />
     </main>
   )
 }
@@ -180,7 +182,7 @@ function App() {
   })
 
   function naviguerVers(pageCible) {
-    if (pageCible === 'espaces') {
+    if (pageCible !== 'matching') {
       setProfilSelectionne(null)
     }
 
@@ -194,8 +196,12 @@ function App() {
         <Navigation pageActive={page} onNaviguer={naviguerVers} />
       </header>
 
-      {page === 'espaces' ? (
+      {page === 'equivalences' ? (
+        <EquivalencePage />
+      ) : page === 'espaces' ? (
         <EspaceTravail />
+      ) : page === 'signalements' ? (
+        <SignalementsPage />
       ) : (
         <MatchingPage
           etudiantsFiltres={etudiantsFiltres}

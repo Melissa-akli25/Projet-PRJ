@@ -1,0 +1,254 @@
+.signalements-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 25px;
+}
+
+.signalements-identite {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.signalement-formulaire {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto 2rem;
+  padding: 1.5rem;
+  border: 1px solid #e4e0f5;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(45, 35, 90, 0.06);
+}
+
+.signalement-formulaire h2 {
+  margin-bottom: 1rem;
+  color: #3b2f8f;
+  font-size: 1.35rem;
+}
+
+.signalement-formulaire form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.signalement-formulaire form > label {
+  color: #39334f;
+  font-weight: 600;
+}
+
+.signalement-formulaire input[type="text"],
+.signalement-formulaire textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #d8d4f0;
+  border-radius: 10px;
+  background: #fff;
+  color: #25243a;
+  font: inherit;
+}
+
+.signalement-formulaire input:focus,
+.signalement-formulaire textarea:focus {
+  outline: none;
+  border-color: #6a56c4;
+  box-shadow: 0 0 0 3px rgba(106, 86, 196, 0.15);
+}
+
+.signalement-formulaire textarea {
+  resize: vertical;
+}
+
+.signalement-choix-statut {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.5rem 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid #e4e0f5;
+  border-radius: 10px;
+}
+
+.signalement-choix-statut legend {
+  padding: 0 0.35rem;
+  color: #39334f;
+  font-weight: 600;
+}
+
+.signalement-choix-statut label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #454155;
+}
+
+.signalement-choix-statut input {
+  accent-color: #6652c8;
+}
+
+.signalements-liste {
+  display: grid;
+  gap: 1rem;
+}
+
+.signalement-carte {
+  padding: 1.25rem 1.5rem;
+  border: 1px solid #e4e0f5;
+  border-left: 5px solid #6a56c4;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(45, 35, 90, 0.06);
+}
+
+.signalement-carte--brouillon {
+  border-left-color: #b7791f;
+  background: #fffdf7;
+}
+
+.signalement-carte-entete {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.signalement-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.signalement-carte-entete h2 {
+  color: #30265f;
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.signalement-statut {
+  flex: 0 0 auto;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.signalement-statut--publie {
+  background: #e6f4ea;
+  color: #246b38;
+}
+
+.signalement-statut--brouillon {
+  background: #fff1d6;
+  color: #805500;
+}
+
+.signalement-auteur {
+  flex: 0 0 auto;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.signalement-auteur--brouillon-courant {
+  background: #fff1d6;
+  border-color: #e4c47f;
+  color: #805500;
+}
+
+.signalement-auteur--publie-courant {
+  background: #eee8ff;
+  border-color: #c9b9f5;
+  color: #4b3698;
+}
+
+.signalement-auteur--publie-autre {
+  background: #f0eff4;
+  border-color: #d9d7e0;
+  color: #5b5768;
+}
+
+.signalement-description {
+  margin: 1rem 0;
+  color: #454155;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.signalement-informations {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  color: #6b667b;
+  font-size: 0.9rem;
+}
+
+.signalement-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.signalement-action {
+  padding: 0.65rem 1.1rem;
+  border: 0;
+  border-radius: 9px;
+  background: #6652c8;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, opacity 0.15s;
+}
+
+.signalement-action:hover:not(:disabled) {
+  background: #5140aa;
+}
+
+.signalement-action--retrait {
+  background: #625b74;
+}
+
+.signalement-action--retrait:hover:not(:disabled) {
+  background: #494455;
+}
+
+.signalement-action:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.signalements-message {
+  margin: 1.5rem auto;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  background: #f7f5ff;
+  color: #5140aa;
+  text-align: center;
+}
+
+.signalements-erreur {
+  background: #fdecee;
+  color: #a52e38;
+}
+
+@media (max-width: 600px) {
+  .signalements-page {
+    padding: 1.5rem 1rem;
+  }
+
+  .signalement-carte {
+    padding: 1rem;
+  }
+
+  .signalement-carte-entete {
+    flex-direction: column;
+  }
+
+  .signalement-badges {
+    justify-content: flex-start;
+  }
+}
