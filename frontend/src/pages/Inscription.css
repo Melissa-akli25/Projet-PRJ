@@ -1,0 +1,112 @@
+.inscription-page {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 75vh;
+  padding: 45px 20px;
+}
+
+.inscription-card {
+  width: 100%;
+  max-width: 720px;
+  padding: 40px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 8px 35px rgba(40, 35, 100, 0.08);
+}
+
+.inscription-card h1 {
+  font-size: 30px;
+  color: #25243b;
+  margin-bottom: 10px;
+}
+
+.inscription-card > p {
+  color: #858599;
+  margin-bottom: 30px;
+}
+
+.inscription-card form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 20px;
+}
+
+.inscription-card label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #45445b;
+  margin-bottom: -5px;
+}
+
+.inscription-card input,
+.inscription-card select {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #e2e1ed;
+  border-radius: 9px;
+  background: #fafaff;
+  font-size: 14px;
+  color: #333247;
+  outline: none;
+  transition: 0.2s;
+}
+
+.inscription-card input:focus,
+.inscription-card select:focus {
+  border-color: #7562dc;
+  box-shadow: 0 0 0 3px rgba(117, 98, 220, 0.12);
+}
+
+.inscription-card button {
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 15px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(110deg, #6253d5, #8871ec);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.inscription-card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(98, 83, 213, 0.25);
+}
+
+.inscription-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.inscription-error,
+.inscription-success {
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.inscription-error {
+  background: #fff0f0;
+  color: #c0392b;
+}
+
+.inscription-success {
+  background: #edfff2;
+  color: #248447;
+}
+
+@media (max-width: 650px) {
+  .inscription-card {
+    padding: 25px 20px;
+  }
+
+  .inscription-card form {
+    grid-template-columns: 1fr;
+  }
+}

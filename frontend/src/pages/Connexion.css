@@ -1,0 +1,127 @@
+.connexion-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 75vh;
+  padding: 40px 20px;
+}
+
+.connexion-card {
+  width: 100%;
+  max-width: 520px;
+  padding: 45px;
+  background: white;
+  border-radius: 22px;
+  box-shadow: 0 8px 35px rgba(40, 35, 100, 0.08);
+}
+
+.connexion-icon {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #6253d5, #8871ec);
+  color: white;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.connexion-card h1 {
+  color: #25243b;
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.connexion-card > p {
+  color: #858599;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.connexion-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.connexion-card label {
+  color: #45445b;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.connexion-card input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px;
+  border: 1px solid #e2e1ed;
+  border-radius: 10px;
+  background: #fafaff;
+  font-size: 15px;
+  outline: none;
+}
+
+.connexion-card input:focus {
+  border-color: #7562dc;
+  box-shadow: 0 0 0 3px rgba(117, 98, 220, 0.12);
+}
+
+.connexion-card button {
+  margin-top: 18px;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(110deg, #6253d5, #8871ec);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.connexion-card button:hover {
+  opacity: 0.9;
+}
+
+.connexion-error {
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  background: #fff0f0;
+  color: #c0392b;
+}
+
+.connexion-footer {
+  margin-top: 25px;
+  text-align: center;
+  color: #858599;
+  font-size: 14px;
+}
+
+.connexion-footer span {
+  color: #6858d8;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .connexion-card {
+    padding: 28px 22px;
+  }
+  .connexion-footer button {
+  background: none;
+  border: none;
+  color: #6858d8;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 5px;
+  font-size: inherit;
+}
+
+.connexion-footer button:hover {
+  text-decoration: underline;
+}
+}

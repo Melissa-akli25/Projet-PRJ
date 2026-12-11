@@ -1,0 +1,786 @@
+2026.12.11 13:53:13 INFO  Started: Metals version 1.6.9 in folders 'C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ' for client Visual Studio Code 1.150.0.
+2026.12.11 13:53:13 INFO  Memory monitor started
+2026.12.11 13:53:15 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026.12.11 13:53:15 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 13:53:18 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 13:53:31 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+déc. 11, 2026 1:53:31 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 7
+2026.12.11 13:53:31 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 13:53:31 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 13:53:31 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 13:53:33 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 13:53:33 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+déc. 11, 2026 1:53:33 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 13
+2026.12.11 13:53:33 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 13:53:34 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java
+2026.12.11 13:53:34 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 13:53:34 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/entity/Etudiant.java. Output:
+
+2026.12.11 13:53:35 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java
+2026.12.11 13:53:35 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 13:54:46 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java
+2026.12.11 13:54:46 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 13:54:46 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/repository/EtudiantRepository.java. Output:
+
+2026.12.11 13:54:46 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 13:54:46 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 13:54:46 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+déc. 11, 2026 1:54:46 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 28
+2026.12.11 13:54:46 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 13:54:53 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 13:54:53 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 13:54:53 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 13:54:53 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 13:54:53 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 13:54:54 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 13:54:54 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/repository/EtudiantRepository.java. Output:
+
+2026.12.11 13:54:56 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java
+2026.12.11 13:54:56 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 13:55:06 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 13:55:07 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java
+2026.12.11 13:55:07 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 13:56:07 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java
+2026.12.11 13:56:07 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 13:57:49 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 13:58:04 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\InscriptionService.java
+2026.12.11 13:58:04 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/service/InscriptionService.java. Output:
+
+2026.12.11 13:58:04 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\InscriptionService.java. Using fallback presentation compiler.
+2026.12.11 13:58:04 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\InscriptionService.java. Using fallback presentation compiler.
+2026.12.11 13:58:04 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\InscriptionService.java. Using fallback presentation compiler.
+2026.12.11 13:58:04 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\InscriptionService.java. Using fallback presentation compiler.
+2026.12.11 13:58:04 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\InscriptionService.java. Using fallback presentation compiler.
+2026.12.11 13:58:05 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/service/InscriptionService.java. Output:
+
+2026.12.11 13:58:09 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\InscriptionService.java. Using fallback presentation compiler.
+2026.12.11 13:58:09 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\InscriptionService.java. Using fallback presentation compiler.
+2026.12.11 13:58:11 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\InscriptionService.java. Using fallback presentation compiler.
+2026.12.11 13:58:11 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\InscriptionService.java. Using fallback presentation compiler.
+2026.12.11 13:58:11 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\InscriptionService.java. Using fallback presentation compiler.
+2026.12.11 13:58:11 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\InscriptionService.java. Using fallback presentation compiler.
+2026.12.11 13:58:11 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/service/InscriptionService.java. Output:
+
+2026.12.11 13:58:12 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\InscriptionService.java
+2026.12.11 13:58:12 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\InscriptionService.java. Using fallback presentation compiler.
+2026.12.11 13:58:16 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\InscriptionService.java
+2026.12.11 13:58:16 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\InscriptionService.java. Using fallback presentation compiler.
+2026.12.11 13:59:42 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\InscriptionController.java
+2026.12.11 13:59:42 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/controller/InscriptionController.java. Output:
+
+2026.12.11 13:59:42 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\InscriptionController.java. Using fallback presentation compiler.
+2026.12.11 13:59:43 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\InscriptionController.java. Using fallback presentation compiler.
+2026.12.11 13:59:43 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\InscriptionController.java. Using fallback presentation compiler.
+2026.12.11 13:59:43 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\InscriptionController.java. Using fallback presentation compiler.
+déc. 11, 2026 1:59:43 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 88
+2026.12.11 13:59:43 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\InscriptionController.java. Using fallback presentation compiler.
+2026.12.11 13:59:43 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/controller/InscriptionController.java. Output:
+
+2026.12.11 14:00:21 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\InscriptionController.java. Using fallback presentation compiler.
+2026.12.11 14:00:21 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\InscriptionController.java. Using fallback presentation compiler.
+2026.12.11 14:00:21 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\InscriptionController.java. Using fallback presentation compiler.
+2026.12.11 14:00:21 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\InscriptionController.java. Using fallback presentation compiler.
+2026.12.11 14:00:21 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\InscriptionController.java. Using fallback presentation compiler.
+2026.12.11 14:00:22 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\InscriptionController.java. Using fallback presentation compiler.
+2026.12.11 14:00:22 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/controller/InscriptionController.java. Output:
+
+2026.12.11 14:00:23 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\InscriptionController.java
+2026.12.11 14:00:23 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\InscriptionController.java. Using fallback presentation compiler.
+2026.12.11 14:01:10 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\InscriptionController.java. Using fallback presentation compiler.
+2026.12.11 14:01:45 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\InscriptionController.java. Using fallback presentation compiler.
+2026.12.11 14:01:48 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java
+2026.12.11 14:01:48 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/config/SecurityConfig.java. Output:
+
+2026.12.11 14:01:48 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:01:49 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:01:49 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:01:49 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:01:49 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:01:49 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/config/SecurityConfig.java. Output:
+
+2026.12.11 14:01:49 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:02:14 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:02:14 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:02:14 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:02:14 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:02:14 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:02:15 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:02:15 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/config/SecurityConfig.java. Output:
+
+2026.12.11 14:02:16 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:02:16 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java
+2026.12.11 14:02:16 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:11:05 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:11:05 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java
+2026.12.11 14:11:05 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:11:05 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:11:05 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:11:05 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:11:06 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:11:06 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:11:25 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:11:25 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:11:25 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:11:25 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:11:26 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:11:26 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:11:26 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:11:26 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:11:26 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/config/SecurityConfig.java. Output:
+
+2026.12.11 14:11:26 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:11:27 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java
+2026.12.11 14:11:26 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:11:30 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:12:14 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:12:14 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:12:14 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:12:14 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:12:14 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:12:15 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:12:15 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/config/SecurityConfig.java. Output:
+
+2026.12.11 14:12:15 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:12:16 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java
+2026.12.11 14:12:16 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:13:50 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:14:54 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:15:05 INFO  no build target found for c:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:15:05 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\config\SecurityConfig.java
+2026.12.11 14:15:05 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\config\SecurityConfig.java. Using fallback presentation compiler.
+déc. 11, 2026 2:15:05 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 190
+2026.12.11 14:15:05 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:15:05 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/config/SecurityConfig.java. Output:
+
+2026.12.11 14:15:05 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:15:05 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:15:06 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:15:06 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:15:26 INFO  no build target found for c:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:15:26 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\config\SecurityConfig.java
+2026.12.11 14:15:26 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\config\SecurityConfig.java. Using fallback presentation compiler.
+déc. 11, 2026 2:15:26 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 201
+2026.12.11 14:15:26 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:15:26 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:15:26 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/config/SecurityConfig.java. Output:
+
+2026.12.11 14:15:26 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:15:27 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:15:26 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:15:28 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:15:41 INFO  no build target found for c:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:15:41 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\config\SecurityConfig.java
+2026.12.11 14:15:41 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:15:41 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:15:41 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/config/SecurityConfig.java. Output:
+
+2026.12.11 14:15:41 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:15:41 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:15:41 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:15:48 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\config\SecurityConfig.java
+2026.12.11 14:15:48 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\config\SecurityConfig.java. Using fallback presentation compiler.
+2026.12.11 14:20:31 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\FormationController.java
+2026.12.11 14:20:31 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/controller/FormationController.java. Output:
+
+2026.12.11 14:20:31 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\FormationController.java. Using fallback presentation compiler.
+2026.12.11 14:20:32 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\FormationController.java. Using fallback presentation compiler.
+2026.12.11 14:20:32 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\FormationController.java. Using fallback presentation compiler.
+2026.12.11 14:20:32 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\FormationController.java. Using fallback presentation compiler.
+2026.12.11 14:20:32 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/controller/FormationController.java. Output:
+
+2026.12.11 14:20:33 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\FormationController.java
+2026.12.11 14:20:33 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\FormationController.java. Using fallback presentation compiler.
+2026.12.11 14:21:23 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\FormationController.java. Using fallback presentation compiler.
+2026.12.11 18:21:32 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java
+2026.12.11 18:21:32 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java. Using fallback presentation compiler.
+2026.12.11 18:21:32 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/service/ConnexionService.java. Output:
+
+2026.12.11 18:21:33 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java. Using fallback presentation compiler.
+2026.12.11 18:21:33 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java. Using fallback presentation compiler.
+2026.12.11 18:21:33 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java. Using fallback presentation compiler.
+2026.12.11 18:21:33 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java. Using fallback presentation compiler.
+2026.12.11 18:21:34 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/service/ConnexionService.java. Output:
+
+2026.12.11 18:21:37 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java. Using fallback presentation compiler.
+2026.12.11 18:21:37 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java. Using fallback presentation compiler.
+2026.12.11 18:21:37 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java. Using fallback presentation compiler.
+2026.12.11 18:21:37 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java. Using fallback presentation compiler.
+2026.12.11 18:21:37 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java. Using fallback presentation compiler.
+2026.12.11 18:21:38 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java. Using fallback presentation compiler.
+2026.12.11 18:21:38 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/service/ConnexionService.java. Output:
+
+2026.12.11 18:21:39 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java
+2026.12.11 18:21:39 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java. Using fallback presentation compiler.
+2026.12.11 18:22:21 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java
+2026.12.11 18:22:21 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/controller/ConnexionController.java. Output:
+
+2026.12.11 18:22:21 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java. Using fallback presentation compiler.
+2026.12.11 18:22:22 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java. Using fallback presentation compiler.
+2026.12.11 18:22:22 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java. Using fallback presentation compiler.
+2026.12.11 18:22:22 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java. Using fallback presentation compiler.
+2026.12.11 18:22:22 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java. Using fallback presentation compiler.
+2026.12.11 18:22:22 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/controller/ConnexionController.java. Output:
+
+2026.12.11 18:22:26 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java. Using fallback presentation compiler.
+2026.12.11 18:22:26 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java. Using fallback presentation compiler.
+2026.12.11 18:22:26 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java. Using fallback presentation compiler.
+2026.12.11 18:22:26 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java. Using fallback presentation compiler.
+2026.12.11 18:22:26 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java. Using fallback presentation compiler.
+2026.12.11 18:22:27 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java. Using fallback presentation compiler.
+2026.12.11 18:22:27 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/controller/ConnexionController.java. Output:
+
+2026.12.11 18:22:27 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java
+2026.12.11 18:22:27 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java. Using fallback presentation compiler.
+2026.12.11 18:24:24 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\service\ConnexionServiceTest.java
+2026.12.11 18:24:24 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/test/java/fr/miageconnect/backend/service/ConnexionServiceTest.java. Output:
+
+2026.12.11 18:24:24 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\service\ConnexionServiceTest.java. Using fallback presentation compiler.
+2026.12.11 18:24:25 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\service\ConnexionServiceTest.java. Using fallback presentation compiler.
+2026.12.11 18:24:25 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\service\ConnexionServiceTest.java. Using fallback presentation compiler.
+2026.12.11 18:24:25 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\service\ConnexionServiceTest.java. Using fallback presentation compiler.
+2026.12.11 18:24:25 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/test/java/fr/miageconnect/backend/service/ConnexionServiceTest.java. Output:
+
+2026.12.11 18:24:25 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\service\ConnexionServiceTest.java. Using fallback presentation compiler.
+2026.12.11 18:24:28 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\service\ConnexionServiceTest.java. Using fallback presentation compiler.
+2026.12.11 18:24:28 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\service\ConnexionServiceTest.java. Using fallback presentation compiler.
+2026.12.11 18:24:28 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\service\ConnexionServiceTest.java. Using fallback presentation compiler.
+2026.12.11 18:24:28 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\service\ConnexionServiceTest.java. Using fallback presentation compiler.
+2026.12.11 18:24:28 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\service\ConnexionServiceTest.java. Using fallback presentation compiler.
+2026.12.11 18:24:29 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\service\ConnexionServiceTest.java. Using fallback presentation compiler.
+2026.12.11 18:24:29 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/test/java/fr/miageconnect/backend/service/ConnexionServiceTest.java. Output:
+
+2026.12.11 18:24:30 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\service\ConnexionServiceTest.java
+2026.12.11 18:24:30 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\service\ConnexionServiceTest.java. Using fallback presentation compiler.
+2026.12.11 18:24:39 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\service\ConnexionServiceTest.java. Using fallback presentation compiler.
+2026.12.11 18:27:24 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\service\ConnexionServiceTest.java. Using fallback presentation compiler.
+2026.12.11 18:39:47 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java. Using fallback presentation compiler.
+2026.12.11 18:39:47 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java
+2026.12.11 18:39:47 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java. Using fallback presentation compiler.
+2026.12.11 18:39:47 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java. Using fallback presentation compiler.
+2026.12.11 18:39:47 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java. Using fallback presentation compiler.
+2026.12.11 18:39:52 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java. Using fallback presentation compiler.
+2026.12.11 18:39:55 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java. Using fallback presentation compiler.
+2026.12.11 18:39:55 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java. Using fallback presentation compiler.
+2026.12.11 18:40:14 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java. Using fallback presentation compiler.
+2026.12.11 18:40:14 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java
+2026.12.11 18:40:14 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java. Using fallback presentation compiler.
+2026.12.11 18:40:14 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java. Using fallback presentation compiler.
+2026.12.11 18:40:14 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java. Using fallback presentation compiler.
+2026.12.11 18:40:16 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java. Using fallback presentation compiler.
+2026.12.11 18:40:18 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java. Using fallback presentation compiler.
+2026.12.11 18:40:18 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java. Using fallback presentation compiler.
+2026.12.11 18:40:18 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java. Using fallback presentation compiler.
+2026.12.11 18:40:39 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java. Using fallback presentation compiler.
+déc. 11, 2026 6:40:39 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 348
+2026.12.11 18:40:39 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java. Using fallback presentation compiler.
+2026.12.11 18:40:40 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java. Using fallback presentation compiler.
+2026.12.11 18:40:40 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java. Using fallback presentation compiler.
+2026.12.11 18:40:41 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java. Using fallback presentation compiler.
+2026.12.11 18:40:41 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java. Using fallback presentation compiler.
+2026.12.11 18:40:41 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java. Using fallback presentation compiler.
+2026.12.11 18:40:41 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java. Using fallback presentation compiler.
+2026.12.11 18:40:41 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/controller/ConnexionController.java. Output:
+
+2026.12.11 18:40:41 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java
+2026.12.11 18:40:42 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java. Using fallback presentation compiler.
+2026.12.11 18:41:01 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java
+2026.12.11 18:41:01 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ConnexionController.java. Using fallback presentation compiler.
+2026.12.11 18:46:43 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java
+2026.12.11 18:46:43 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/service/ProfilService.java. Output:
+
+2026.12.11 18:46:43 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 18:46:43 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 18:46:43 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 18:46:43 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 18:46:43 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 18:46:44 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/service/ProfilService.java. Output:
+
+2026.12.11 18:46:47 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 18:46:47 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 18:46:47 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 18:46:47 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 18:46:47 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 18:46:48 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 18:46:48 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/service/ProfilService.java. Output:
+
+2026.12.11 18:46:48 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java
+2026.12.11 18:46:48 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 18:47:55 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java
+2026.12.11 18:47:55 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/controller/ProfilController.java. Output:
+
+2026.12.11 18:47:55 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+2026.12.11 18:47:56 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+2026.12.11 18:47:56 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+2026.12.11 18:47:56 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+2026.12.11 18:47:56 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+2026.12.11 18:47:56 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/controller/ProfilController.java. Output:
+
+2026.12.11 18:48:00 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+2026.12.11 18:48:00 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+2026.12.11 18:48:00 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+2026.12.11 18:48:00 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+2026.12.11 18:48:00 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+2026.12.11 18:48:01 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+2026.12.11 18:48:01 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/controller/ProfilController.java. Output:
+
+2026.12.11 18:48:02 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java
+2026.12.11 18:48:02 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+2026.12.11 18:55:26 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 18:55:26 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 18:56:07 INFO  Shutting down server
+2026.12.11 18:56:07 INFO  Memory monitor stopped
+2026.12.11 18:56:07 INFO  shutting down Metals
+2026.12.11 18:56:07 INFO  Exiting server
+2026.12.11 19:06:23 INFO  Started: Metals version 1.6.9 in folders 'C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ' for client Visual Studio Code 1.150.0.
+2026.12.11 19:06:23 INFO  Memory monitor started
+2026.12.11 19:06:25 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026.12.11 19:06:25 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:06:27 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:06:27 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+déc. 11, 2026 7:06:28 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 2
+déc. 11, 2026 7:06:28 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 7
+2026.12.11 19:06:27 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:06:27 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+déc. 11, 2026 7:06:28 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 3
+déc. 11, 2026 7:06:28 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 9
+2026.12.11 19:06:27 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+déc. 11, 2026 7:06:28 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 10
+2026.12.11 19:06:29 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:06:43 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:06:43 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:06:43 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:06:44 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:06:45 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java
+2026.12.11 19:06:45 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:06:46 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/service/ProfilService.java. Output:
+
+2026.12.11 19:06:47 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java
+2026.12.11 19:06:47 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:06:47 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:06:58 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:06:59 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java
+2026.12.11 19:06:59 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java. Using fallback presentation compiler.
+déc. 11, 2026 7:07:00 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 34
+2026.12.11 19:07:00 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java. Using fallback presentation compiler.
+2026.12.11 19:06:59 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java. Using fallback presentation compiler.
+2026.12.11 19:07:00 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/service/ConnexionService.java. Output:
+
+2026.12.11 19:06:59 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java. Using fallback presentation compiler.
+2026.12.11 19:07:00 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java. Using fallback presentation compiler.
+2026.12.11 19:07:02 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:07:02 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java
+déc. 11, 2026 7:07:02 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 43
+2026.12.11 19:07:02 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:07:02 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:07:02 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:07:02 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:07:06 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:07:07 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:10:08 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:10:09 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java
+déc. 11, 2026 7:10:09 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 56
+2026.12.11 19:10:08 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:10:09 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:10:08 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:10:08 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:10:14 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:10:14 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:10:14 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:10:14 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:10:17 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:10:17 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:10:29 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java
+2026.12.11 19:10:29 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+déc. 11, 2026 7:10:29 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 86
+2026.12.11 19:10:29 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 19:10:29 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 19:10:29 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/repository/EtudiantRepository.java. Output:
+
+2026.12.11 19:10:29 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 19:10:30 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 19:10:33 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 19:10:33 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 19:10:33 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 19:10:33 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 19:10:33 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 19:10:34 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 19:10:34 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/repository/EtudiantRepository.java. Output:
+
+2026.12.11 19:10:34 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java
+2026.12.11 19:10:34 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 19:10:35 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java
+2026.12.11 19:10:35 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 19:10:34 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java
+2026.12.11 19:10:34 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 19:10:35 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java
+2026.12.11 19:10:35 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 19:10:35 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java
+2026.12.11 19:10:34 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 19:10:35 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java
+2026.12.11 19:10:34 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 19:11:15 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 19:11:15 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 19:11:17 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 19:11:17 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 19:11:18 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 19:11:18 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 19:11:25 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantRepository.java. Using fallback presentation compiler.
+2026.12.11 19:11:29 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java
+2026.12.11 19:11:29 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:11:29 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/entity/Etudiant.java. Output:
+
+déc. 11, 2026 7:11:29 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 134
+2026.12.11 19:11:29 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:11:29 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:11:29 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:11:30 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:11:30 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:11:30 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:11:46 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:11:46 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:11:46 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:11:46 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:11:47 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:11:47 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:11:47 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:11:48 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:11:48 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/entity/Etudiant.java. Output:
+
+2026.12.11 19:11:48 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java
+2026.12.11 19:11:48 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:11:48 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java
+2026.12.11 19:11:48 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:11:48 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java
+2026.12.11 19:11:48 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:11:48 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java
+2026.12.11 19:11:48 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:11:48 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java
+2026.12.11 19:11:48 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:11:48 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java
+2026.12.11 19:11:48 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:11:49 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java
+2026.12.11 19:11:48 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:11:55 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:11:55 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:11:55 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:11:55 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:11:55 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/entity/Etudiant.java. Output:
+
+2026.12.11 19:11:58 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java
+2026.12.11 19:11:58 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:12:03 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:12:03 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:12:11 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:12:11 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:12:11 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:12:11 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:12:11 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:12:12 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:12:13 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/entity/Etudiant.java. Output:
+
+2026.12.11 19:12:13 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java
+2026.12.11 19:12:13 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Etudiant.java. Using fallback presentation compiler.
+2026.12.11 19:12:14 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\EtudiantCompetence.java
+2026.12.11 19:12:15 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\EtudiantCompetence.java. Using fallback presentation compiler.
+2026.12.11 19:12:15 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/entity/EtudiantCompetence.java. Output:
+
+2026.12.11 19:12:15 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\EtudiantCompetence.java. Using fallback presentation compiler.
+2026.12.11 19:12:15 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\EtudiantCompetence.java. Using fallback presentation compiler.
+2026.12.11 19:12:15 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\EtudiantCompetence.java. Using fallback presentation compiler.
+2026.12.11 19:12:15 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\EtudiantCompetence.java. Using fallback presentation compiler.
+2026.12.11 19:12:15 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\EtudiantCompetence.java. Using fallback presentation compiler.
+2026.12.11 19:12:15 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\EtudiantCompetence.java. Using fallback presentation compiler.
+2026.12.11 19:12:17 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\EtudiantCompetence.java. Using fallback presentation compiler.
+2026.12.11 19:12:17 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\EtudiantMatiere.java
+2026.12.11 19:12:17 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\EtudiantMatiere.java. Using fallback presentation compiler.
+2026.12.11 19:12:17 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/entity/EtudiantMatiere.java. Output:
+
+déc. 11, 2026 7:12:17 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 208
+2026.12.11 19:12:17 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\EtudiantMatiere.java. Using fallback presentation compiler.
+2026.12.11 19:12:17 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\EtudiantMatiere.java. Using fallback presentation compiler.
+2026.12.11 19:12:17 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\EtudiantMatiere.java. Using fallback presentation compiler.
+2026.12.11 19:12:18 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\EtudiantMatiere.java. Using fallback presentation compiler.
+2026.12.11 19:12:17 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\EtudiantMatiere.java. Using fallback presentation compiler.
+2026.12.11 19:12:22 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\EtudiantMatiere.java. Using fallback presentation compiler.
+2026.12.11 19:12:22 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Ressource.java
+2026.12.11 19:12:22 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Ressource.java. Using fallback presentation compiler.
+déc. 11, 2026 7:12:22 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 218
+2026.12.11 19:12:22 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Ressource.java. Using fallback presentation compiler.
+2026.12.11 19:12:22 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Ressource.java. Using fallback presentation compiler.
+2026.12.11 19:12:22 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/entity/Ressource.java. Output:
+
+2026.12.11 19:12:23 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Ressource.java. Using fallback presentation compiler.
+2026.12.11 19:12:22 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Ressource.java. Using fallback presentation compiler.
+2026.12.11 19:12:24 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\Ressource.java. Using fallback presentation compiler.
+2026.12.11 19:12:24 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\RessourceAcces.java
+2026.12.11 19:12:24 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\RessourceAcces.java. Using fallback presentation compiler.
+2026.12.11 19:12:24 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/entity/RessourceAcces.java. Output:
+
+2026.12.11 19:12:24 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\RessourceAcces.java. Using fallback presentation compiler.
+déc. 11, 2026 7:12:24 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 227
+2026.12.11 19:12:24 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\RessourceAcces.java. Using fallback presentation compiler.
+2026.12.11 19:12:24 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\RessourceAcces.java. Using fallback presentation compiler.
+2026.12.11 19:12:24 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\RessourceAcces.java. Using fallback presentation compiler.
+2026.12.11 19:12:30 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\entity\RessourceAcces.java. Using fallback presentation compiler.
+2026.12.11 19:12:30 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\matching\MatchingAlgorithm.java
+2026.12.11 19:12:30 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\matching\MatchingAlgorithm.java. Using fallback presentation compiler.
+2026.12.11 19:12:30 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/matching/MatchingAlgorithm.java. Output:
+
+2026.12.11 19:12:30 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\matching\MatchingAlgorithm.java. Using fallback presentation compiler.
+2026.12.11 19:12:30 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\matching\MatchingAlgorithm.java. Using fallback presentation compiler.
+déc. 11, 2026 7:12:30 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 236
+déc. 11, 2026 7:12:30 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 239
+2026.12.11 19:12:30 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\matching\MatchingAlgorithm.java. Using fallback presentation compiler.
+2026.12.11 19:12:31 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\matching\MatchingAlgorithm.java. Using fallback presentation compiler.
+2026.12.11 19:12:30 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\matching\MatchingAlgorithm.java. Using fallback presentation compiler.
+2026.12.11 19:12:30 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\matching\MatchingAlgorithm.java. Using fallback presentation compiler.
+2026.12.11 19:12:31 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\matching\MatchingResult.java
+2026.12.11 19:12:30 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\matching\MatchingResult.java. Using fallback presentation compiler.
+2026.12.11 19:12:31 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/matching/MatchingResult.java. Output:
+
+déc. 11, 2026 7:12:31 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 245
+2026.12.11 19:12:31 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\matching\MatchingResult.java. Using fallback presentation compiler.
+2026.12.11 19:12:31 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\matching\MatchingResult.java. Using fallback presentation compiler.
+2026.12.11 19:12:31 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\matching\MatchingResult.java. Using fallback presentation compiler.
+2026.12.11 19:12:31 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\matching\MatchingResult.java. Using fallback presentation compiler.
+2026.12.11 19:12:31 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\matching\MatchingResult.java. Using fallback presentation compiler.
+2026.12.11 19:12:31 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\matching\MatchingResult.java. Using fallback presentation compiler.
+2026.12.11 19:12:33 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\matching\MatchingResult.java. Using fallback presentation compiler.
+2026.12.11 19:12:33 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\matching\MatchingService.java
+2026.12.11 19:12:33 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\matching\MatchingService.java. Using fallback presentation compiler.
+2026.12.11 19:12:34 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\matching\MatchingService.java. Using fallback presentation compiler.
+2026.12.11 19:12:33 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\matching\MatchingService.java. Using fallback presentation compiler.
+2026.12.11 19:12:34 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/matching/MatchingService.java. Output:
+
+2026.12.11 19:12:33 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\matching\MatchingService.java. Using fallback presentation compiler.
+2026.12.11 19:12:34 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\matching\MatchingService.java. Using fallback presentation compiler.
+2026.12.11 19:12:33 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\matching\MatchingService.java. Using fallback presentation compiler.
+2026.12.11 19:12:33 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\matching\MatchingService.java. Using fallback presentation compiler.
+2026.12.11 19:12:35 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java. Using fallback presentation compiler.
+2026.12.11 19:12:35 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java
+2026.12.11 19:12:35 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java. Using fallback presentation compiler.
+2026.12.11 19:12:35 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ConnexionService.java. Using fallback presentation compiler.
+2026.12.11 19:12:38 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\matching\MatchingService.java. Using fallback presentation compiler.
+2026.12.11 19:12:38 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EspaceTravailRepository.java
+2026.12.11 19:12:38 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EspaceTravailRepository.java. Using fallback presentation compiler.
+2026.12.11 19:12:38 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EspaceTravailRepository.java. Using fallback presentation compiler.
+déc. 11, 2026 7:12:38 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 273
+2026.12.11 19:12:38 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EspaceTravailRepository.java. Using fallback presentation compiler.
+2026.12.11 19:12:38 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/repository/EspaceTravailRepository.java. Output:
+
+2026.12.11 19:12:39 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EspaceTravailRepository.java. Using fallback presentation compiler.
+2026.12.11 19:12:38 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EspaceTravailRepository.java. Using fallback presentation compiler.
+2026.12.11 19:12:39 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantCompetenceRepository.java
+2026.12.11 19:12:38 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantCompetenceRepository.java. Using fallback presentation compiler.
+2026.12.11 19:12:39 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/repository/EtudiantCompetenceRepository.java. Output:
+
+déc. 11, 2026 7:12:39 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 280
+2026.12.11 19:12:39 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantCompetenceRepository.java. Using fallback presentation compiler.
+2026.12.11 19:12:38 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantCompetenceRepository.java. Using fallback presentation compiler.
+2026.12.11 19:12:39 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantCompetenceRepository.java. Using fallback presentation compiler.
+2026.12.11 19:12:39 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantCompetenceRepository.java. Using fallback presentation compiler.
+2026.12.11 19:12:39 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantCompetenceRepository.java. Using fallback presentation compiler.
+2026.12.11 19:12:39 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantCompetenceRepository.java. Using fallback presentation compiler.
+2026.12.11 19:12:40 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantMatiereRepository.java
+2026.12.11 19:12:39 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantMatiereRepository.java. Using fallback presentation compiler.
+2026.12.11 19:12:39 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantMatiereRepository.java. Using fallback presentation compiler.
+2026.12.11 19:12:39 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantMatiereRepository.java. Using fallback presentation compiler.
+2026.12.11 19:12:40 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/repository/EtudiantMatiereRepository.java. Output:
+
+2026.12.11 19:12:40 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantMatiereRepository.java. Using fallback presentation compiler.
+2026.12.11 19:12:40 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantMatiereRepository.java. Using fallback presentation compiler.
+2026.12.11 19:12:40 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantMatiereRepository.java. Using fallback presentation compiler.
+2026.12.11 19:12:41 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\EtudiantMatiereRepository.java. Using fallback presentation compiler.
+2026.12.11 19:12:42 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\RessourceAccesRepository.java
+2026.12.11 19:12:41 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\RessourceAccesRepository.java. Using fallback presentation compiler.
+déc. 11, 2026 7:12:42 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 300
+2026.12.11 19:12:42 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\RessourceAccesRepository.java. Using fallback presentation compiler.
+2026.12.11 19:12:41 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\RessourceAccesRepository.java. Using fallback presentation compiler.
+2026.12.11 19:12:42 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/repository/RessourceAccesRepository.java. Output:
+
+2026.12.11 19:12:42 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\RessourceAccesRepository.java. Using fallback presentation compiler.
+2026.12.11 19:12:41 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\RessourceAccesRepository.java. Using fallback presentation compiler.
+2026.12.11 19:12:43 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\RessourceAccesRepository.java. Using fallback presentation compiler.
+2026.12.11 19:12:43 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\RessourceRepository.java
+2026.12.11 19:12:43 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\RessourceRepository.java. Using fallback presentation compiler.
+2026.12.11 19:12:43 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\RessourceRepository.java. Using fallback presentation compiler.
+déc. 11, 2026 7:12:43 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 309
+2026.12.11 19:12:43 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/repository/RessourceRepository.java. Output:
+
+2026.12.11 19:12:43 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\RessourceRepository.java. Using fallback presentation compiler.
+2026.12.11 19:12:43 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\RessourceRepository.java. Using fallback presentation compiler.
+2026.12.11 19:12:43 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\RessourceRepository.java. Using fallback presentation compiler.
+2026.12.11 19:12:46 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\InscriptionService.java
+2026.12.11 19:12:46 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\InscriptionService.java. Using fallback presentation compiler.
+2026.12.11 19:12:46 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/service/InscriptionService.java. Output:
+
+2026.12.11 19:12:46 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\InscriptionService.java. Using fallback presentation compiler.
+2026.12.11 19:12:46 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\InscriptionService.java. Using fallback presentation compiler.
+2026.12.11 19:12:46 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\InscriptionService.java. Using fallback presentation compiler.
+2026.12.11 19:12:46 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\InscriptionService.java. Using fallback presentation compiler.
+2026.12.11 19:12:48 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\repository\RessourceRepository.java. Using fallback presentation compiler.
+2026.12.11 19:12:48 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\RessourceService.java
+2026.12.11 19:12:48 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\RessourceService.java. Using fallback presentation compiler.
+2026.12.11 19:12:48 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\RessourceService.java. Using fallback presentation compiler.
+déc. 11, 2026 7:12:48 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 327
+2026.12.11 19:12:48 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\RessourceService.java. Using fallback presentation compiler.
+2026.12.11 19:12:48 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/service/RessourceService.java. Output:
+
+2026.12.11 19:12:49 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\RessourceService.java. Using fallback presentation compiler.
+2026.12.11 19:12:48 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\RessourceService.java. Using fallback presentation compiler.
+2026.12.11 19:12:51 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\RessourceService.java. Using fallback presentation compiler.
+2026.12.11 19:12:52 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\RessourceService.java
+2026.12.11 19:12:52 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\RessourceService.java. Using fallback presentation compiler.
+2026.12.11 19:13:06 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\controller\RessourceControllerTest.java
+2026.12.11 19:13:06 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\controller\RessourceControllerTest.java. Using fallback presentation compiler.
+déc. 11, 2026 7:13:06 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 338
+2026.12.11 19:13:06 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\controller\RessourceControllerTest.java. Using fallback presentation compiler.
+2026.12.11 19:13:06 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\controller\RessourceControllerTest.java. Using fallback presentation compiler.
+2026.12.11 19:13:06 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\controller\RessourceControllerTest.java. Using fallback presentation compiler.
+2026.12.11 19:13:07 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/test/java/fr/miageconnect/backend/controller/RessourceControllerTest.java. Output:
+
+2026.12.11 19:13:07 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\controller\RessourceControllerTest.java. Using fallback presentation compiler.
+2026.12.11 19:13:10 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\controller\RessourceControllerTest.java. Using fallback presentation compiler.
+2026.12.11 19:13:11 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\matching\MatchingAlgorithmTest.java
+2026.12.11 19:13:10 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\matching\MatchingAlgorithmTest.java. Using fallback presentation compiler.
+2026.12.11 19:13:11 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/test/java/fr/miageconnect/backend/matching/MatchingAlgorithmTest.java. Output:
+
+déc. 11, 2026 7:13:11 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 347
+2026.12.11 19:13:11 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\matching\MatchingAlgorithmTest.java. Using fallback presentation compiler.
+2026.12.11 19:13:10 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\matching\MatchingAlgorithmTest.java. Using fallback presentation compiler.
+2026.12.11 19:13:11 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\matching\MatchingServiceTest.java
+2026.12.11 19:13:11 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\matching\MatchingServiceTest.java. Using fallback presentation compiler.
+2026.12.11 19:13:10 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\matching\MatchingServiceTest.java. Using fallback presentation compiler.
+déc. 11, 2026 7:13:12 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 354
+2026.12.11 19:13:12 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\matching\MatchingServiceTest.java. Using fallback presentation compiler.
+2026.12.11 19:13:12 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/test/java/fr/miageconnect/backend/matching/MatchingServiceTest.java. Output:
+
+2026.12.11 19:13:12 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\matching\MatchingServiceTest.java. Using fallback presentation compiler.
+2026.12.11 19:13:12 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\matching\MatchingServiceTest.java. Using fallback presentation compiler.
+2026.12.11 19:13:13 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\matching\MatchingServiceTest.java. Using fallback presentation compiler.
+2026.12.11 19:13:13 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\service\RessourceServiceTest.java
+2026.12.11 19:13:13 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\service\RessourceServiceTest.java. Using fallback presentation compiler.
+déc. 11, 2026 7:13:13 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 362
+2026.12.11 19:13:13 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\service\RessourceServiceTest.java. Using fallback presentation compiler.
+2026.12.11 19:13:13 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\service\RessourceServiceTest.java. Using fallback presentation compiler.
+2026.12.11 19:13:13 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/test/java/fr/miageconnect/backend/service/RessourceServiceTest.java. Output:
+
+2026.12.11 19:13:13 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\service\RessourceServiceTest.java. Using fallback presentation compiler.
+2026.12.11 19:13:13 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\service\RessourceServiceTest.java. Using fallback presentation compiler.
+2026.12.11 19:13:21 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java
+2026.12.11 19:13:21 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+2026.12.11 19:13:21 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+déc. 11, 2026 7:13:21 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 371
+2026.12.11 19:13:21 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+2026.12.11 19:13:22 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/controller/ProfilController.java. Output:
+
+2026.12.11 19:13:22 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+2026.12.11 19:13:21 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\test\java\fr\miageconnect\backend\service\RessourceServiceTest.java. Using fallback presentation compiler.
+2026.12.11 19:13:22 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\RessourceController.java
+2026.12.11 19:13:21 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\RessourceController.java. Using fallback presentation compiler.
+2026.12.11 19:13:22 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\RessourceController.java. Using fallback presentation compiler.
+2026.12.11 19:13:21 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\RessourceController.java. Using fallback presentation compiler.
+déc. 11, 2026 7:13:22 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 378
+2026.12.11 19:13:22 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/controller/RessourceController.java. Output:
+
+2026.12.11 19:13:23 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\RessourceController.java. Using fallback presentation compiler.
+2026.12.11 19:13:23 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\RessourceController.java. Using fallback presentation compiler.
+2026.12.11 19:13:23 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\RessourceExceptionHandler.java
+2026.12.11 19:13:23 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\RessourceExceptionHandler.java. Using fallback presentation compiler.
+déc. 11, 2026 7:13:23 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 385
+2026.12.11 19:13:23 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\RessourceExceptionHandler.java. Using fallback presentation compiler.
+2026.12.11 19:13:23 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\RessourceExceptionHandler.java. Using fallback presentation compiler.
+2026.12.11 19:13:23 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/controller/RessourceExceptionHandler.java. Output:
+
+2026.12.11 19:13:23 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\RessourceExceptionHandler.java. Using fallback presentation compiler.
+2026.12.11 19:13:23 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\RessourceExceptionHandler.java. Using fallback presentation compiler.
+2026.12.11 19:13:26 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\RessourceExceptionHandler.java. Using fallback presentation compiler.
+2026.12.11 19:13:26 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\dto\ressource\RessourceResponse.java
+2026.12.11 19:13:26 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\dto\ressource\RessourceResponse.java. Using fallback presentation compiler.
+2026.12.11 19:13:26 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\dto\ressource\RessourceResponse.java. Using fallback presentation compiler.
+2026.12.11 19:13:26 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\dto\ressource\RessourceResponse.java. Using fallback presentation compiler.
+2026.12.11 19:13:26 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/dto/ressource/RessourceResponse.java. Output:
+
+2026.12.11 19:13:27 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\dto\ressource\RessourceResponse.java. Using fallback presentation compiler.
+2026.12.11 19:13:26 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\dto\ressource\RessourceResponse.java. Using fallback presentation compiler.
+2026.12.11 19:13:52 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\dto\ressource\RessourceResponse.java. Using fallback presentation compiler.
+2026.12.11 19:14:16 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:14:16 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java
+2026.12.11 19:14:16 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:14:16 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:14:16 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:14:18 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:14:18 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:14:32 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:14:32 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:14:32 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:14:33 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:14:33 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:14:33 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:14:33 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:14:34 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:14:34 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/service/ProfilService.java. Output:
+
+2026.12.11 19:14:34 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:14:35 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java
+2026.12.11 19:14:35 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\service\ProfilService.java. Using fallback presentation compiler.
+2026.12.11 19:14:43 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+2026.12.11 19:14:43 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java
+2026.12.11 19:14:43 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+2026.12.11 19:14:43 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+2026.12.11 19:14:44 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+2026.12.11 19:14:44 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+2026.12.11 19:14:56 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+2026.12.11 19:14:56 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+2026.12.11 19:15:11 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+2026.12.11 19:15:11 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+2026.12.11 19:15:35 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+2026.12.11 19:15:35 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+2026.12.11 19:15:35 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+2026.12.11 19:15:35 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+2026.12.11 19:15:35 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+2026.12.11 19:15:35 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+2026.12.11 19:15:36 WARN  Running javac-semanticdb failed for file:///C:/Users/pc/Downloads/M1%20MIAGE/Projet-PRJ/backend/src/main/java/fr/miageconnect/backend/controller/ProfilController.java. Output:
+
+2026.12.11 19:15:36 WARN  no build target for: C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java
+2026.12.11 19:15:36 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\controller\ProfilController.java. Using fallback presentation compiler.
+2026.12.11 19:37:05 INFO  no build target found for C:\Users\pc\Downloads\M1 MIAGE\Projet-PRJ\backend\src\main\java\fr\miageconnect\backend\dto\ressource\RessourceResponse.java. Using fallback presentation compiler.
+2026.12.11 19:45:06 INFO  Shutting down server
+2026.12.11 19:45:06 INFO  Memory monitor stopped
+2026.12.11 19:45:06 INFO  shutting down Metals
+2026.12.11 19:45:06 INFO  Exiting server

@@ -1,0 +1,137 @@
+.profil-page {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.profil-introduction {
+  margin-bottom: 30px;
+}
+
+.profil-introduction h1 {
+  font-size: 30px;
+  color: #292b43;
+  margin: 12px 0;
+}
+
+.profil-introduction p {
+  color: #89899b;
+}
+
+.profil-form {
+  background: white;
+  padding: 35px;
+  border-radius: 20px;
+  border: 1px solid #ececf3;
+}
+
+.profil-avatar {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  background: #efecff;
+  color: #6858d8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 35px;
+  font-weight: bold;
+  margin-bottom: 25px;
+}
+
+.profil-form h2 {
+  color: #292b43;
+  margin-bottom: 25px;
+}
+
+.profil-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.profil-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.profil-field label {
+  font-weight: 600;
+  color: #55566b;
+}
+
+.profil-field input,
+.profil-field select,
+.profil-field textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #e1e1eb;
+  border-radius: 10px;
+  background: #fafaff;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+.profil-field-full {
+  grid-column: 1 / -1;
+}
+
+.profil-field textarea {
+  resize: vertical;
+}
+
+.profil-save-button {
+  margin-top: 30px;
+  padding: 15px 25px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(110deg, #6253d5, #8b70ed);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.profil-save-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.profil-message,
+.profil-erreur {
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.profil-message {
+  background: #e8f8ef;
+  color: #217a46;
+}
+
+.profil-erreur {
+  background: #fff0f0;
+  color: #c03939;
+}
+
+@media (max-width: 650px) {
+  .profil-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .profil-field-full {
+    grid-column: auto;
+  }
+
+  .profil-form {
+    padding: 20px;
+  }
+  .profil-security-form {
+  margin-top: 30px;
+}
+
+.profil-security-form > p {
+  color: #89899b;
+  margin-bottom: 25px;
+}
+}
