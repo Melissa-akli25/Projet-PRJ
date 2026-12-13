@@ -1,60 +1,182 @@
+cd /workspaces/Projet-PRJ/frontend/src/ressources
+cat > RessourcesPage.css << 'EOF'
 .ressources {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 1.5rem;
+  max-width: 1150px;
+  margin: 35px auto;
+  padding: 0 25px 60px;
+  color-scheme: light;
+  color: #292541;
+  text-align: left;
 }
 
 .ressources__identite,
 .ressources__formulaire {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
+  gap: 13px;
+  margin-bottom: 30px;
+  padding: 30px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 5px 25px rgba(45, 35, 90, 0.06);
 }
 
-.ressources__formulaire input,
-.ressources__formulaire textarea {
+.ressources h2,
+.ressources h3 {
+  color: #6550c7;
+  margin: 0 0 12px;
+}
+
+.ressources label {
   flex: 1 1 100%;
-  padding: 0.5rem;
+  font-weight: 600;
+  color: #39334f;
+}
+
+.ressources input,
+.ressources textarea,
+.ressources select {
+  flex: 1 1 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid #dedbea;
+  border-radius: 10px;
+  background: #fff;
+  color: #302b45;
+  font: inherit;
+  font-size: 15px;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.ressources input:focus,
+.ressources textarea:focus,
+.ressources select:focus {
+  outline: none;
+  border-color: #8068dc;
+  box-shadow: 0 0 0 3px rgba(112, 88, 208, 0.1);
+}
+
+.ressources textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.ressources button {
+  padding: 14px 22px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(120deg, #7058d0, #8b70e2);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(112, 88, 208, 0.2);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.ressources button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(112, 88, 208, 0.28);
+}
+
+.ressources button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
 }
 
 .ressources__erreur {
-  padding: 0.75rem;
-  border-radius: 6px;
-  background: #fdecea;
-  color: #b3261e;
+  margin-bottom: 20px;
+  padding: 16px;
+  border: 1px solid #ffd5d9;
+  border-radius: 11px;
+  background: #fff0f1;
+  color: #a52e38;
 }
 
 .ressources__liste {
   list-style: none;
+  margin: 0;
   padding: 0;
   display: grid;
-  gap: 0.75rem;
+  gap: 18px;
 }
 
 .ressources__carte {
-  padding: 1rem;
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  padding: 27px;
+  border: 1px solid #eeebf7;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 5px 20px rgba(45, 35, 90, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.ressources__carte:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(45, 35, 90, 0.1);
+}
+
+.ressources__carte p {
+  margin: 9px 0;
+  color: #69647b;
+  line-height: 1.6;
 }
 
 .ressources__etiquettes {
   display: flex;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
   font-size: 0.85rem;
-  margin-top: 0.5rem;
+  color: #69647b;
+}
+
+.ressources__etiquettes span {
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #f7f5ff;
+  border: 1px solid #eee9ff;
 }
 
 .ressources__statut--publiee { color: #1e7e34; }
 .ressources__statut--en_attente_validation { color: #b26a00; }
-.ressources__statut--refusee { color: #b3261e; }
+.ressources__statut--refusee { color: #a52e38; }
 
 .ressources__actions {
   display: flex;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.ressources__actions button {
+  padding: 10px 18px;
+  background: #f7f5ff;
+  color: #6550c7;
+  border: 1px solid #d9d1f5;
+  box-shadow: none;
+}
+
+.ressources__actions button:hover {
+  background: #eeeaff;
+  box-shadow: none;
 }
 
 .ressources__vide {
-  color: #777;
+  padding: 22px;
+  border-radius: 12px;
+  background: #fff;
+  color: #77718d;
 }
+
+@media (max-width: 650px) {
+  .ressources {
+    padding: 0 15px 40px;
+  }
+
+  .ressources__identite,
+  .ressources__formulaire {
+    padding: 22px;
+  }
+}
+EOF
