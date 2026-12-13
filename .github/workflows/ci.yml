@@ -45,6 +45,11 @@ jobs:
           java-version: '21'
           cache: maven
 
+      - name: Initialiser le schéma MySQL
+        run: |
+          mysql --host=127.0.0.1 --port=3306 --user=root --password=rootpass < database/migrations/miage_connect_f1.sql
+          mysql --host=127.0.0.1 --port=3306 --user=root --password=rootpass < database/migrations/miage_connect_f2.sql
+
       - name: Exécuter les tests
         working-directory: backend
         run: mvn -B test
