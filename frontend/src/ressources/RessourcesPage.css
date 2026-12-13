@@ -1,6 +1,4 @@
-cd /workspaces/Projet-PRJ/frontend/src/ressources
-cat > RessourcesPage.css << 'EOF'
-.ressources {
+﻿.ressources {
   max-width: 1150px;
   margin: 35px auto;
   padding: 0 25px 60px;
@@ -179,4 +177,42 @@ cat > RessourcesPage.css << 'EOF'
     padding: 22px;
   }
 }
-EOF
+
+.ressources__hero {
+  margin-bottom: 35px;
+  padding: 65px 25px;
+  border-radius: 22px;
+  background: linear-gradient(125deg, #5842b5, #9b83e9);
+  box-shadow: 0 12px 30px rgba(101, 80, 199, 0.18);
+  color: #fff;
+  text-align: center;
+}
+
+.ressources__hero h1 {
+  margin: 0 0 15px;
+  font-size: 34px;
+  color: #fff;
+}
+
+.ressources__hero p {
+  margin: 0;
+  font-size: 17px;
+  opacity: 0.95;
+}
+
+.ressources__identite label {
+  flex: 1 1 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (max-width: 650px) {
+  .ressources__hero {
+    padding: 45px 18px;
+  }
+
+  .ressources__hero h1 {
+    font-size: 25px;
+  }
+}
