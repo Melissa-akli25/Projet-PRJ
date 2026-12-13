@@ -33,6 +33,10 @@ public record Blocage(List<Observation> observations) {
 		return observations.stream().map(Observation::auteurId).distinct().count();
 	}
 
+	public long totalConfirmations() {
+		return observations.stream().mapToLong(Observation::confirmations).sum();
+	}
+
 	public boolean estEnCours(Instant maintenant, Duration ecartMax) {
 		return Duration.between(derniereObservation(), maintenant).compareTo(ecartMax) <= 0;
 	}
