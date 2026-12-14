@@ -1,0 +1,178 @@
+.gravite {
+    color-scheme: light;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 20px 48px;
+    color: #1f2937;
+}
+
+.gravite__hero {
+    padding: 28px 24px;
+    margin-bottom: 20px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: #fff;
+}
+
+.gravite__hero h1 {
+    margin: 0 0 8px;
+    font-size: 1.8rem;
+}
+
+.gravite__hero p {
+    margin: 0;
+    opacity: 0.92;
+}
+
+.gravite__barre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.gravite__barre label {
+    font-weight: 600;
+}
+
+.gravite__barre select {
+    min-width: 260px;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    background: #fff;
+    color: #1f2937;
+    font-size: 1rem;
+}
+
+.gravite__barre button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 10px;
+    background: #4f46e5;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.gravite__barre button:hover {
+    background: #4338ca;
+}
+
+.gravite__explication {
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #f9fafb;
+}
+
+.gravite__explication summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.gravite__explication ul {
+    margin: 12px 0 8px;
+    padding-left: 20px;
+}
+
+.gravite__message {
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: #f3f4f6;
+}
+
+.gravite__message--erreur {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.gravite__liste {
+    display: grid;
+    gap: 16px;
+}
+
+.gravite__carte {
+    --couleur: #6b7280;
+    padding: 18px 20px;
+    border: 1px solid #e5e7eb;
+    border-left: 6px solid var(--couleur);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.gravite__carte[data-niveau='FAIBLE'] {
+    --couleur: #2e9e5b;
+}
+
+.gravite__carte[data-niveau='MODERE'] {
+    --couleur: #d9a400;
+}
+
+.gravite__carte[data-niveau='ELEVE'] {
+    --couleur: #e8590c;
+}
+
+.gravite__carte[data-niveau='CRITIQUE'] {
+    --couleur: #c92a2a;
+}
+
+.gravite__carte-entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.gravite__badge {
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: var(--couleur);
+    color: #fff;
+    font-weight: 600;
+}
+
+.gravite__score {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--couleur);
+}
+
+.gravite__score small {
+    margin-left: 2px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #6b7280;
+}
+
+.gravite__jauge {
+    height: 10px;
+    margin-bottom: 14px;
+    border-radius: 999px;
+    background: #e5e7eb;
+    overflow: hidden;
+}
+
+.gravite__jauge-remplie {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--couleur);
+}
+
+.gravite__periode {
+    margin: 0 0 4px;
+    font-weight: 600;
+}
+
+.gravite__chiffres {
+    margin: 0 0 12px;
+    color: #6b7280;
+}
+
+.gravite__raisons {
+    margin: 0;
+    padding-left: 20px;
+}

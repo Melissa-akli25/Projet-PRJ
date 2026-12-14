@@ -4,13 +4,14 @@ import EquivalencePage from './equivalence/EquivalencePage'
 import EspaceTravail from './pages/EspaceTravail'
 import RessourcesPage from './ressources/RessourcesPage'
 import SignalementsPage from './signalements/SignalementsPage'
-
+import GravitePage from './gravite/GravitePage'
 const pages = [
   { id: 'matching', label: 'Matching' },
   { id: 'equivalences', label: 'Équivalences' },
   { id: 'espaces', label: 'Espaces de travail' },
   { id: 'ressources', label: 'Ressources' },
-  { id: 'signalements', label: 'Signalements' }
+  { id: 'signalements', label: 'Signalements' },
+  { id: 'gravite', label: 'Gravité' }
 ]
 
 function Navigation({ pageActive, onNaviguer }) {
@@ -206,6 +207,7 @@ function App() {
 
       {page === 'signalements' && <SignalementsPage />}
 
+      {page === 'gravite' && <GravitePage />}
       {page === 'matching' && (
         <MatchingPage
           etudiantsFiltres={etudiantsFiltres}
