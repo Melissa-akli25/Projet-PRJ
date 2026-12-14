@@ -1,4 +1,3 @@
-
 name: Backend CI
 
 on:
@@ -33,6 +32,7 @@ jobs:
 
     env:
       DB_PASSWORD: testpass
+      DB_TEST_PASSWORD: testpass
 
     steps:
       - name: Récupérer le code
@@ -49,6 +49,18 @@ jobs:
         run: |
           mysql --host=127.0.0.1 --port=3306 --user=root --password=rootpass < database/migrations/miage_connect_f1.sql
           mysql --host=127.0.0.1 --port=3306 --user=root --password=rootpass < database/migrations/miage_connect_f2.sql
+
+      - name: Initialiser la base de test
+        run: |
+          mysql --host=127.0.0.1 --port=3306 --user=root --password=rootpass -e "
+            CREATE DATABASE IF NOT EXISTS miage_connect_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+            CREATE USER 'miage_test_app'@'%' IDENTIFIED BY 'testpass';
+            GRANT ALL PRIVILEGES ON miage_connect_test.* TO 'miage_test_app'@'%';
+          "
+
+          sed 's/miage_connect/miage_connect_test/g' database/migrations/miage_connect_f1.sql | mysql --host=127.0.0.1 --port=3306 --user=root --password=rootpass
+
+          sed 's/miage_connect/miage_connect_test/g' database/migrations/miage_connect_f7.sql | mysql --host=127.0.0.1 --port=3306 --user=root --password=rootpass
 
       - name: Exécuter les tests
         working-directory: backend

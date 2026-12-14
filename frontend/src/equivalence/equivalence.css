@@ -1,5 +1,6 @@
 .eq-page {
-    max-width: 760px;
+    width: 100%;
+    max-width: none;
     margin: 3rem auto;
     padding: 2rem;
     background: #fff;

@@ -75,8 +75,15 @@ export default function EquivalencePage() {
   }
 
   return (
-    <section className="eq-page">
-      <h2>Équivalences de matières</h2>
+    <main className="container">
+      <header className="hero">
+        <h1>Trouvez les équivalences entre matières</h1>
+        <p>
+          Comparez les matières de différentes universités et découvrez celles qui présentent des contenus similaires.
+        </p>
+      </header>
+
+      <section className="eq-page">
 
       <form className="eq-form" onSubmit={rechercher}>
         <label htmlFor="search-mode">Mode de recherche</label>
@@ -182,6 +189,7 @@ export default function EquivalencePage() {
           ))}
         </ul>
       )}
-    </section>
+      </section>
+    </main>
   )
 }
