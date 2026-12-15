@@ -98,41 +98,47 @@ Les seuils sont vérifiés à la construction : un seuil manquant ou nul pour un
 
 ### Impact sur les couches
 
-- **BD** : script `database/migrations/miage_connect_f10.sql`, à exécuter après F7 :
+- **BD** : script `database/migrations/miage_connect_f10.sql`, à exécuter après F7 (la CI l'exécute aussi sur la base de test) :
   - `signalement_suivi` : `signalement_id` (clé primaire et clé étrangère vers `signalement`), `statut` (CHECK sur les 5 valeurs), `date_dernier_changement`, et un index (`statut`, `date_dernier_changement`) pour l'algorithme C ;
-  - `signalement_historique` : `id`, `signalement_id`, `ancien_statut` (nullable), `nouveau_statut`, `acteur_etudiant_id` (clé étrangère vers `etudiant`), `motif` (nullable), `date_changement`, et un index (`signalement_id`, `date_changement`) pour l'algorithme B.
+  - `signalement_historique` : `id`, `signalement_id`, `ancien_statut` (nullable), `nouveau_statut`, `acteur_etudiant_id` (clé étrangère vers `etudiant`), `motif` (nullable), `date_changement`, et un index (`signalement_id`, `date_changement`, `id`) pour l'algorithme B. Des contraintes CHECK garantissent que la 1ʳᵉ entrée démarre à SIGNALE, qu'un changement change réellement de statut et qu'un motif fait au moins 10 caractères.
 - **Back** : module `signalement/suivi`, organisé comme F7 :
   - `domain` en Java pur : `StatutSuivi`, `Motif`, `ChangementStatut`, `SuiviCourant`, `AnalyseurHistorique` et `AnalyseHistorique` (B), `DetecteurStagnation` et `Stagnation` (C), exceptions ;
-  - `application` : `SuiviSignalementService` ;
-  - `adapters` : persistance JPA et web.
-- **API** (`etudiantId` passé en paramètre, comme dans F7 ; erreurs au format `problem+json`) :
-  - `GET /api/v1/signalements/{id}/suivi` : statut, indicateurs (B) et historique. Codes : 200, 404, 409 si le signalement n'est pas publié ;
-  - `PATCH /api/v1/signalements/{id}/suivi?etudiantId=` avec le corps `{statut, motif}`. Codes : 200, 400 si le motif est absent ou invalide, 403 si l'étudiant n'est pas l'auteur, 404, 409 si la transition est interdite ou le signalement non publié ;
-  - `GET /api/v1/signalements/stagnants` : liste triée (C) avec statut, ancienneté, seuil et retard relatif. Code : 200.
-- **Front** : sur la page des signalements de F7, un badge de statut, un panneau de suivi (actions de l'auteur, chronologie, indicateurs) et une liste « En stagnation ».
+  - `entity` : `SignalementSuivi` (identifiant partagé avec le signalement, `changerStatut` applique A et renvoie la ligne d'historique) et `SignalementHistorique` (`@Immutable`, sans setter) ;
+  - `adapters` : repositories JPA (lecture avec verrou, historique trié, candidats de stagnation, signalements publiés sans suivi) et `SuiviMapper` (dates `LocalDateTime` en base, `Instant` dans le domaine) ;
+  - `application` : `SuiviSignalementService`, qui réutilise les exceptions de F7 (signalement introuvable, non publié, étudiant introuvable) ;
+  - `adapters/web` : `SuiviSignalementController`, `SuiviExceptionHandler` (limité au contrôleur de F10), DTO.
+- **API** (`etudiantId` passé en paramètre, comme dans F7 ; erreurs au format `problem+json` ; visible dans Swagger UI) :
+  - `GET /api/v1/signalements/{id}/suivi` : statut, indicateurs (B, durées en secondes) et chronologie. Codes : 200, 404, 409 si le signalement n'est pas publié ;
+  - `PATCH /api/v1/signalements/{id}/suivi?etudiantId=` avec le corps `{statut, motif}`. Codes : 200, 400 (statut absent ou inconnu, motif manquant ou invalide), 403 (pas l'auteur), 404, 409 (transition interdite, signalement non publié) ;
+  - `GET /api/v1/signalements/stagnants` : liste triée (C) avec titre, statut, ancienneté en heures, seuil en jours et retard relatif. Code : 200.
+- **Front** : dans `frontend/src/signalements/suivi/`, intégré à la page Signalements de F7 (14 lignes ajoutées) :
+  - sur chaque signalement publié, un panneau « Voir le suivi » avec le badge de statut, les indicateurs, la chronologie et, pour l'auteur seulement, les actions possibles (motif obligatoire pour un rejet ou une réouverture) ;
+  - en haut de la page, un encadré « Signalements en stagnation ».
 
 ### Critères d'acceptation
 
-*[x] = vérifié par un test automatisé du domaine.*
+*Tous les critères sont vérifiés par des tests automatisés (D = domaine, I = intégration, S = service, A = API).*
 
-- [ ] Un signalement publié a un suivi qui démarre à `SIGNALE`, à la date de publication ; un brouillon n'en a pas (409).
-- [ ] Seul l'auteur peut changer le statut (403 sinon) ; une transition absente du tableau est refusée (409).
-- [ ] Un rejet ou une réouverture sans motif de 10 à 500 caractères est refusé (400).
-- [ ] Chaque changement ajoute exactement une ligne à l'historique ; aucune ligne n'est modifiée ni supprimée.
-- [x] L'exemple de la fiche donne 24 h / 30 h / 48 h, un délai de prise en charge de 24 h, un délai de résolution de 102 h et 0 réouverture.
-- [x] Un historique incohérent (statut de départ différent du statut d'arrivée précédent, transition interdite, date qui recule) est détecté.
-- [x] Seuls les signalements non terminés dont le retard relatif atteint 1 sont listés en stagnation, triés comme indiqué ; RESOLU et REJETE n'y apparaissent jamais.
+- [x] Un signalement publié a un suivi qui démarre à `SIGNALE`, à la date de publication ; un brouillon n'en a pas (409). *(S, A)*
+- [x] Seul l'auteur peut changer le statut (403 sinon) ; une transition absente du tableau est refusée (409). *(D, S, A)*
+- [x] Un rejet ou une réouverture sans motif de 10 à 500 caractères est refusé (400). *(D, I, S, A)*
+- [x] Chaque changement ajoute exactement une ligne à l'historique ; aucune ligne n'est modifiée ni supprimée. *(I, S ; entité `@Immutable`)*
+- [x] L'exemple de la fiche donne 24 h / 30 h / 48 h, un délai de prise en charge de 24 h, un délai de résolution de 102 h et 0 réouverture. *(D, et I sur un historique relu depuis la base)*
+- [x] Un historique incohérent (statut de départ différent du statut d'arrivée précédent, transition interdite, date qui recule) est détecté. *(D)*
+- [x] Seuls les signalements non terminés dont le retard relatif atteint 1 sont listés en stagnation, triés comme indiqué ; RESOLU et REJETE n'y apparaissent jamais. *(D, I, S, A)*
 
 ### Limites connues
 
 - **L'auteur seul** change le statut : il relaie ce que l'administration lui indique. Aucun rôle de gestionnaire n'existe dans le projet pour l'instant.
 - `etudiantId` est transmis par le client, comme dans F7 : ce n'est pas une authentification.
 - Les **seuils de stagnation** (3, 5 et 10 jours) sont empiriques.
-- Le caractère non modifiable de l'historique est garanti par l'application, pas par la base (aucun trigger).
+- Le suivi démarre à la première consultation, pour ne pas modifier le code de F7 ; la détection de stagnation démarre d'abord les suivis manquants, pour ne pas oublier les signalements jamais consultés.
+- Le badge de statut s'affiche à l'ouverture du panneau : l'afficher sur toutes les cartes demanderait d'interroger l'API pour chaque signalement au chargement.
+- Le caractère non modifiable de l'historique est garanti par l'application (`@Immutable`), pas par la base (aucun trigger).
 - Le nombre de réouvertures n'est pas limité.
-- **Prérequis** : F7 doit être fusionnée dans `main`.
+- **Prérequis** : F7 doit être fusionnée dans `main` avant F10.
 
-## 2. Bilan (à compléter en fin de feature)
+## 2. Bilan
 
 ### Tests
 
@@ -140,33 +146,39 @@ Les seuils sont vérifiés à la construction : un seuil manquant ou nul pour un
 
 | Type | Nombre | Ce qui est vérifié |
 |---|---|---|
-| Domaine (JUnit) | 25 | Les 25 transitions et les motifs (A) ; l'exemple chiffré de la fiche, les réouvertures, la 1ʳᵉ sortie de SIGNALE, la propriété « somme des temps = durée totale », 5 types d'incohérence avec leur position (B) ; l'exemple de la fiche, le seuil inclusif, les statuts terminés ignorés, le tri sur trois niveaux, les seuils invalides, les dates limites (C) |
-| Service, intégration BD, API, front | 0 | À faire |
+| Domaine (JUnit) | 25 | Les 25 transitions et les motifs (A) ; l'exemple chiffré, les réouvertures, la 1ʳᵉ sortie de SIGNALE, la propriété « somme des temps = durée totale », 5 types d'incohérence avec leur position (B) ; l'exemple de la fiche, le seuil inclusif, les statuts terminés ignorés, le tri sur trois niveaux, les seuils invalides, les dates limites (C) |
+| Intégration (JPA, MySQL, exécutés par la CI) | 6 | Enregistrement du suivi et de l'historique, historique relu depuis la base et analysé par B, ordre (date, id), date qui ne recule pas, motif obligatoire, requête des candidats de stagnation, lecture avec verrou |
+| Service (Mockito) | 9 | Démarrage automatique du suivi, ligne d'historique enregistrée, refus (pas l'auteur, étudiant inconnu, rejet sans motif, transition interdite) sans rien enregistrer, stagnation avec démarrage des suivis manquants |
+| API (MockMvc) | 12 | Codes 200 / 400 / 403 / 404 / 409 / 500, validation du corps, transmission du motif, valeurs arrondies de la stagnation |
+| **Total** | **52** | |
 
-La revue du code a détecté un bug : la première version de `StatutSuivi` oubliait la transition PRIS_EN_CHARGE → RESOLU, ce qui faisait déclarer incohérent un historique valide. Un test le vérifie désormais.
+Le front a été vérifié par un build Vite, oxlint, et des scénarios d'utilisation joués sur une API simulée (le projet n'a pas d'outil de test côté front).
+
+La revue du code a détecté un bug : la première version de `StatutSuivi` oubliait la transition PRIS_EN_CHARGE → RESOLU, ce qui faisait déclarer incohérent un historique valide. Un test le vérifie désormais. Elle a aussi ajouté la vérification des seuils de stagnation à la construction.
 
 ### Part IA / part humaine
 
 <!-- Valeurs déclarées pour cette feature (mêmes axes que doc/part-ia.json) et explication des dépassements de plafond. -->
 
-*État après le domaine (15/12). Les axes « à venir » seront renseignés au fil des étapes.*
+*Valeurs finales de la feature.*
 
 | Compétence | Part IA | Plafond |
 |---|---|---|
 | Idéation | 40 % | 30 % |
 | Conception | 45 % | 30 % |
 | Spécification | 50 % | 40 % |
-| Algorithmique | 30% | 30 % |
+| Algorithmique | 30 % | 30 % |
 | Validation | 0 % | 20 % |
-| Code | 40 % | 70 % |
+| Code | 65 % | 70 % |
 | Tests | 60 % | 60 % |
-| CI/CD | à venir | 80 % |
+| CI/CD | 60 % | 80 % |
 | Rédaction | 70 % | 70 % |
 | Débogage | 40 % | 70 % |
 
 **Explication des dépassements.**
 - *Idéation, conception, spécification.* L'IA a analysé le besoin à partir de F7 et proposé le cycle de vie, les tables et trois pistes d'algorithme. Le responsable a pris les quatre décisions de conception : l'auteur seul change le statut, les statuts proposés, une table dédiée à F10 et la combinaison A + B + C.
-- *Algorithmique.* Les algorithmes B et C ont été écrits par le responsable. Valeur à déclarer selon l'aide reçue pour les écrire.
-- *Code.* L'algorithme A et les types du domaine ont été écrits par l'IA ; B et C par le responsable. L'IA a ajouté une correction (vérification des seuils) et remplacé la version minimale de `StatutSuivi`.
-- *Tests et débogage.* L'IA a écrit les 25 tests à partir des exemples et des critères de la fiche, et a détecté par la revue le bug de transition et l'absence de contrôle des seuils.
+- *Algorithmique.* Les algorithmes B et C ont été écrits par le responsable (un seul parcours pour B, `Instant`, position de l'erreur, dates limites pour la requête SQL) ; l'IA les a relus.
+- *Code.* L'algorithme A, les types du domaine, la persistance, le service, l'API et le front ont été générés par l'IA, puis relus, installés et testés par le responsable ; B et C sont du responsable. Chaque fichier porte une annotation qui précise le niveau d'aide.
+- *Tests et débogage.* L'IA a écrit les 52 tests à partir des exemples et des critères de la fiche ; le responsable les a exécutés. La revue de l'IA a détecté le bug de transition et l'absence de contrôle des seuils.
+- *CI/CD.* Une ligne ajoutée par l'IA au workflow commun pour créer les tables F10 dans la base de test.
 - *Rédaction.* La fiche a été rédigée par l'IA à partir des décisions du responsable.
