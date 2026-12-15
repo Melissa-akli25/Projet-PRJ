@@ -3,11 +3,13 @@ import './App.css'
 import EquivalencePage from './equivalence/EquivalencePage'
 import EspaceTravail from './pages/EspaceTravail'
 import RessourcesPage from './ressources/RessourcesPage'
+import SignalementsPage from './signalements/SignalementsPage'
 
 const pages = [
   { id: 'matching', label: 'Matching' },
   { id: 'espaces', label: 'Espaces de travail' },
-  { id: 'ressources', label: 'Ressources' }
+  { id: 'ressources', label: 'Ressources' },
+  { id: 'signalements', label: 'Signalements' }
 ]
 
 function Navigation({ pageActive, onNaviguer }) {
@@ -106,7 +108,6 @@ function MatchingPage({
         })}
       </div>
 
-      <EquivalencePage />
     </main>
   )
 }
@@ -182,7 +183,7 @@ function App() {
   })
 
   function naviguerVers(pageCible) {
-    if (pageCible === 'espaces') {
+    if (pageCible !== 'matching') {
       setProfilSelectionne(null)
     }
 
@@ -199,6 +200,8 @@ function App() {
       {page === 'espaces' && <EspaceTravail />}
 
       {page === 'ressources' && <RessourcesPage />}
+
+      {page === 'signalements' && <SignalementsPage />}
 
       {page === 'matching' && (
         <MatchingPage
