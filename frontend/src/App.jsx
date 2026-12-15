@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import EquivalencePage from './equivalence/EquivalencePage'
 import EspaceTravail from './pages/EspaceTravail'
+import RessourcesPage from './ressources/RessourcesPage'
 import SignalementsPage from './signalements/SignalementsPage'
 
 const pages = [
   { id: 'matching', label: 'Matching' },
-  { id: 'equivalences', label: 'Équivalences' },
   { id: 'espaces', label: 'Espaces de travail' },
+  { id: 'ressources', label: 'Ressources' },
   { id: 'signalements', label: 'Signalements' }
 ]
 
@@ -196,13 +197,13 @@ function App() {
         <Navigation pageActive={page} onNaviguer={naviguerVers} />
       </header>
 
-      {page === 'equivalences' ? (
-        <EquivalencePage />
-      ) : page === 'espaces' ? (
-        <EspaceTravail />
-      ) : page === 'signalements' ? (
-        <SignalementsPage />
-      ) : (
+      {page === 'espaces' && <EspaceTravail />}
+
+      {page === 'ressources' && <RessourcesPage />}
+
+      {page === 'signalements' && <SignalementsPage />}
+
+      {page === 'matching' && (
         <MatchingPage
           etudiantsFiltres={etudiantsFiltres}
           chargement={chargement}
