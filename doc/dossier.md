@@ -794,55 +794,70 @@ Les alternatives écartées sont la comparaison exacte seule, le codage phonéti
 
 ## 5. Développement du backend et de l'API REST
 
-Un **prototype en Java pur** des deux algorithmes est réalisé. Il compile, s'exécute et retrouve les résultats des exemples de la fiche. Il sera intégré dans `domain/entraide/`.
+Le backend de F5 suit l'organisation de F4 :
 
-Endpoints prévus (erreurs au format `problem+json`) :
+| Couche | Fichiers |
+|---|---|
+| Domaine (Java pur) | `domain/entraide/` : `NormalisateurCompetence`, `RapprocheurCompetences` (algorithme A), `DetecteurDemandesSimilaires` (algorithme B), `StatutDemande`, `LibelleCompetence` |
+| Persistance | `entity/DemandeEntraide`, `repository/DemandeEntraideRepository` ; `Etudiant`, `Matiere` et `Competence` sont lus avec l'`EntityManager` pour ne pas dupliquer les repositories de F1 |
+| Service | `service/DemandeEntraideService` : appelle les algorithmes du domaine, dédoublonne les compétences (« Java » = « JAVA ») et crée les nouvelles compétences |
+| API | `controller/DemandeEntraideController`, `controller/EntraideExceptionHandler`, `dto/entraide/` |
 
-| Méthode | Route | Rôle |
+Les erreurs sont renvoyées au format `problem+json`. L'étudiant qui agit est identifié par l'en-tête `X-Utilisateur-Id`, comme dans F4.
+
+| Méthode | Route | Codes |
 |---|---|---|
-| `POST` | `/api/v1/demandes-entraide` | Publier une demande |
-| `GET` | `/api/v1/demandes-entraide` | Rechercher (filtres : matière, compétence, statut) |
-| `GET` | `/api/v1/demandes-entraide/{id}` | Consulter une demande |
-| `PATCH` | `/api/v1/demandes-entraide/{id}/statut` | Changer le statut |
-| `POST` | `/api/v1/demandes-entraide/similaires` | Prévisualiser les demandes similaires |
-| `GET` | `/api/v1/competences/rapprochement` | Rapprocher un libellé du référentiel |
+| `POST` | `/api/v1/demandes-entraide` | 201 + `Location`, 400, 404, 422 (étudiant inactif) |
+| `GET` | `/api/v1/demandes-entraide?matiereId=&competenceId=&statut=&page=&taille=` | 200, 400 |
+| `GET` | `/api/v1/demandes-entraide/{id}` | 200, 404 |
+| `PATCH` | `/api/v1/demandes-entraide/{id}/statut` | 200, 403, 404, 409 |
+| `POST` | `/api/v1/demandes-entraide/similaires` | 200 |
+| `GET` | `/api/v1/competences/rapprochement?libelle=` | 200, 400 |
 
 ## 6. Développement du frontend
 
-Écrans prévus dans `frontend/src/entraide/` : un formulaire de publication (suggestions de compétences et encart des demandes similaires), une liste filtrable et une page de détail.
+Les écrans sont dans `frontend/src/entraide/` :
+
+- un formulaire de publication : chaque compétence saisie est rapprochée du référentiel (« JAVA » devient *Java*, « Programation objet » propose *Programmation objet*), et les demandes similaires déjà ouvertes s'affichent pendant la saisie, sans bloquer la publication ;
+- une liste filtrable (matière, compétence, statut) et paginée ;
+- le détail d'une demande et des boutons de changement de statut, réservés à l'auteur.
+
+Les appels passent par le proxy `/api` configuré dans `vite.config.js`. L'ajout d'un onglet « Entraide » dans la navigation est en cours.
 
 ## 7. Tests et validation
 
-Deux tests de scénario sont définis pour vérifier le comportement et les limites de l'algorithme :
+| Type | Nombre | Ce qui est vérifié |
+|---|---|---|
+| Domaine (JUnit) | 42 | Normalisation, propriétés de Levenshtein et de Jaccard, seuils, tri, transitions de statut, scénarios T1 et T2 |
+| API (MockMvc et Mockito) | 15 | Codes de retour, validation des données, filtres et pagination |
+
+Deux tests de scénario vérifient aussi les limites de l'algorithme :
 
 | Test | Résultat attendu |
 |---|---|
 | T1 : compétences « Java », « java » puis « Programmation Java » | « Java » et « java » sont fusionnées ; « Programmation Java » devient une nouvelle compétence |
 | T2 : compétences « POO » et « Programmation orientée objet » | Deux compétences distinctes : Levenshtein ne relie pas un sigle à sa forme longue |
 
-Les tests unitaires JUnit des algorithmes, du service et de l'API sont à réaliser.
+Les tests du service et les tests d'intégration avec la base restent à écrire.
 
 ## 8. Gestion du code et intégration continue
 
-Le développement de F5 est réalisé sur la branche :
-
-`feature/F5-demandes-entraide`
-
-Une issue GitHub suit l'avancement des cinq étapes de la démarche. La fiche d'idéation a été déposée sur la branche, et une Pull Request en brouillon vers `main` a été ouverte pour sa validation.
+Le développement de F5 est réalisé sur la branche `feature/F5-demandes-entraide`. L'issue #5 suit l'avancement des cinq étapes, et la Pull Request #7 regroupe la fiche et le code en vue de la fusion dans `main`.
 
 ## 9. État d'avancement de F5
 
 | Élément | État |
 |---|---|
-| Fiche d'idéation | Réalisée, en attente de validation |
-| Prototype des algorithmes (Java pur) | Réalisé |
-| Script SQL | À réaliser |
-| Entités, repositories et service | À réaliser |
-| API REST et gestion des erreurs | À réaliser |
-| Tests unitaires automatisés | À réaliser |
-| Interface React | À réaliser |
+| Fiche d'idéation | Réalisée |
+| Script SQL | Réalisé |
+| Domaine (algorithmes A et B) | Réalisé, 42 tests |
+| Entité, repository et service | Réalisés |
+| API REST et gestion des erreurs | Réalisées, 15 tests |
+| Interface React | Réalisée, intégration à la navigation en cours |
+| Tests du service et d'intégration | À réaliser |
+| Documentation Swagger | À réaliser (dépendance commune à l'équipe) |
 
-La fonctionnalité F5 a terminé sa phase d'idéation et dispose d'un prototype de ses deux algorithmes. Les prochaines étapes portent sur l'intégration dans le backend, une fois les repositories communs de F1 fusionnés dans `main`, puis sur l'API REST, les tests et l'interface React.
+F5 est développée de bout en bout. Il reste à l'intégrer à la navigation, à compléter les tests du service et d'intégration, puis à fusionner la Pull Request #7.
 
 
 # Avancement de la livraison v0.2.0 — F6 Constitution de groupes de travail
@@ -931,6 +946,55 @@ Les états vides sont également prévus, par exemple lorsqu'aucune demande n'a 
 | Tests de bout en bout avec plusieurs comptes étudiants | À réaliser |
 
 F6 dispose ainsi d'une première implémentation reliant la recherche de partenaires, les scores de compatibilité et le suivi des demandes. La prochaine étape est de valider le cycle complet entre deux comptes étudiants, depuis l'envoi d'une demande jusqu'à la constitution effective du groupe. Les règles définitives de capacité des groupes et la gestion de groupes de plusieurs membres devront également être vérifiées et documentées avant de considérer la fonctionnalité comme terminée.
+
+# Avancement de la livraison v0.2.0 — F10 Suivi des signalements
+
+Cette section présente les travaux réalisés par Hélios LOTT sur la fonctionnalité F10. La fiche détaillée se trouve dans `doc/features/F10-suivi-signalements.md`.
+
+## 1. Objectif de la fonctionnalité
+
+Une fois publié (F7), un signalement restait figé : rien n'indiquait s'il avait été pris en compte ou réglé. F10 ajoute aux signalements publiés un **cycle de vie de traitement** et un **historique non modifiable** de chaque changement. À partir de cet historique, F10 calcule le temps passé dans chaque statut et les délais de prise en charge et de résolution, et repère les signalements qui n'avancent plus.
+
+## 2. Modélisation et base de données
+
+F10 ne modifie pas les tables de F7. Le script `database/migrations/miage_connect_f10.sql` ajoute :
+
+| Table | Rôle |
+|---|---|
+| `signalement_suivi` | Statut courant d'un signalement publié et date du dernier changement ; index (`statut`, `date_dernier_changement`) pour la détection de stagnation |
+| `signalement_historique` | Journal des changements (ancien et nouveau statut, auteur, motif, date) ; index (`signalement_id`, `date_changement`, `id`) pour l'analyse |
+
+Des contraintes `CHECK` garantissent que la 1ʳᵉ entrée démarre à `SIGNALE`, qu'un changement change réellement de statut et qu'un motif fait au moins 10 caractères.
+
+## 3. Algorithmes
+
+| Algorithme | Principe | Complexité |
+|---|---|---|
+| A. Machine à états | 5 statuts (SIGNALE, PRIS_EN_CHARGE, EN_TRAITEMENT, RESOLU, REJETE) ; motif obligatoire pour un rejet ou une réouverture ; seul l'auteur agit | O(1) |
+| B. Analyse de l'historique | Un seul parcours : cohérence du journal, temps passé par statut, délais de prise en charge et de résolution, nombre de réouvertures | O(h) |
+| C. Détection de stagnation | Retard relatif r = ancienneté / seuil du statut (3, 5 ou 10 jours) ; signalements avec r ≥ 1, triés par r décroissant | O(s log s) |
+
+*Exemple (B) :* SIGNALE le 01/12 à 9h, pris en charge le 02/12 à 9h, en traitement le 03/12 à 15h, résolu le 05/12 à 15h. On obtient 24 h, 30 h et 48 h dans les trois statuts, un délai de prise en charge de 24 h et un délai de résolution de 102 h.
+
+## 4. Tests et validation
+
+Le domaine est couvert par **25 tests JUnit** : les transitions, les exemples chiffrés de la fiche, une propriété (la somme des temps est égale à la durée totale), cinq types d'incohérence de l'historique, et le tri des signalements en stagnation. La revue du code a corrigé une transition manquante (PRIS_EN_CHARGE → RESOLU).
+
+## 5. Gestion du code
+
+F10 est développée sur la branche `feature/F10-suivi-signalements`, créée à partir de la branche de F7 dont elle dépend. L'issue #14 suit l'avancement, et la Pull Request #15 sera fusionnée après celle de F7.
+
+## 6. État d'avancement de F10
+
+| Élément | État |
+|---|---|
+| Fiche d'idéation | Réalisée, en attente de validation |
+| Script SQL | Réalisé |
+| Domaine (algorithmes A, B, C) | Réalisé, 25 tests |
+| Entités, repositories et service | À réaliser |
+| API REST | À réaliser |
+| Interface React | À réaliser |
+
 
 # Authentification et gestion des comptes étudiants
 
