@@ -156,7 +156,7 @@ La revue du code a détecté un bug : la première version de `StatutSuivi` oubl
 | Idéation | 40 % | 30 % |
 | Conception | 45 % | 30 % |
 | Spécification | 50 % | 40 % |
-| Algorithmique | *à déclarer par le responsable* | 30 % |
+| Algorithmique | 30% | 30 % |
 | Validation | 0 % | 20 % |
 | Code | 40 % | 70 % |
 | Tests | 60 % | 60 % |
