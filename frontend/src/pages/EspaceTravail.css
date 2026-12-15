@@ -1,0 +1,294 @@
+
+/* ===== PAGE GENERALE ===== */
+
+.f3-page {
+  min-height: 100vh;
+  background: #f5f4fb;
+  color: #292541;
+  font-family: Arial, sans-serif;
+}
+
+.f3-navbar {
+  min-height: 75px;
+  background: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 7%;
+  box-shadow: 0 3px 15px rgba(40, 30, 90, 0.07);
+}
+
+.f3-navbar h2 {
+  color: #7058d0;
+  font-size: 25px;
+}
+
+.f3-navbar span {
+  color: #77718d;
+  font-size: 15px;
+}
+
+/* ===== CONTENU ===== */
+
+.f3-container {
+  max-width: 1150px;
+  margin: 35px auto;
+  padding: 0 25px 60px;
+}
+
+/* ===== BANNIERE ===== */
+
+.f3-hero {
+  background: linear-gradient(125deg, #5842b5, #9b83e9);
+  color: white;
+  text-align: center;
+  padding: 65px 25px;
+  border-radius: 22px;
+  margin-bottom: 35px;
+  box-shadow: 0 12px 30px rgba(101, 80, 199, 0.18);
+}
+
+.f3-hero h1 {
+  font-size: 34px;
+  margin-bottom: 15px;
+}
+
+.f3-hero p {
+  font-size: 17px;
+  opacity: 0.95;
+}
+
+/* ===== FORMULAIRE ===== */
+
+.f3-form {
+  background: white;
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 5px 25px rgba(45, 35, 90, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.f3-form h2,
+.f3-resultats h2 {
+  color: #6550c7;
+  font-size: 23px;
+  margin-bottom: 18px;
+}
+
+.f3-form > label {
+  font-weight: 600;
+  color: #39334f;
+  margin-top: 9px;
+}
+
+.f3-form input:not([type="checkbox"]):not([type="range"]),
+.f3-form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid #dedbea;
+  border-radius: 10px;
+  font-size: 15px;
+  background: #fff;
+  color: #302b45;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.f3-form input:focus,
+.f3-form select:focus {
+  outline: none;
+  border-color: #8068dc;
+  box-shadow: 0 0 0 3px rgba(112, 88, 208, 0.10);
+}
+
+/* ===== EQUIPEMENTS ===== */
+
+.f3-equipements {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 8px 0;
+}
+
+.f3-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  background: #f7f5ff;
+  border: 1px solid #eee9ff;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: 0.2s;
+  color: #49415f;
+}
+
+.f3-checkbox:hover {
+  background: #eeeaff;
+  border-color: #b7a8ef;
+}
+
+.f3-checkbox input {
+  accent-color: #7058d0;
+  width: 17px;
+  height: 17px;
+}
+
+/* ===== HORAIRES ===== */
+
+.f3-horaires {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.f3-horaires div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.f3-form input[type="range"] {
+  accent-color: #7058d0;
+  width: 100%;
+  cursor: pointer;
+}
+
+/* ===== BOUTON ===== */
+
+.f3-form button {
+  margin-top: 18px;
+  padding: 16px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(120deg, #7058d0, #8b70e2);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 0 5px 15px rgba(112, 88, 208, 0.20);
+}
+
+.f3-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(112, 88, 208, 0.28);
+}
+
+.f3-form button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+
+/* ===== RESULTATS ===== */
+
+.f3-resultats {
+  margin-top: 45px;
+}
+
+.f3-resultats > p {
+  color: #77718d;
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+}
+
+/* ===== CARTES DES ESPACES ===== */
+
+.f3-carte {
+  background: white;
+  padding: 27px;
+  margin: 18px 0;
+  border-radius: 17px;
+  border: 1px solid #eeebf7;
+  box-shadow: 0 5px 20px rgba(45, 35, 90, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.f3-carte:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(45, 35, 90, 0.10);
+}
+
+.f3-carte h3 {
+  color: #6550c7;
+  font-size: 21px;
+  margin: 0 0 13px;
+}
+
+.f3-carte p {
+  color: #69647b;
+  line-height: 1.6;
+  margin: 9px 0;
+}
+
+.f3-carte h4 {
+  color: #39334f;
+  margin: 20px 0 10px;
+}
+
+.f3-carte ul {
+  padding-left: 22px;
+  margin-bottom: 5px;
+}
+
+.f3-carte li {
+  color: #69647b;
+  margin: 9px 0;
+  line-height: 1.5;
+}
+
+/* ===== ERREURS ===== */
+
+.f3-erreur {
+  color: #a52e38;
+  background: #fff0f1;
+  border: 1px solid #ffd5d9;
+  padding: 16px;
+  border-radius: 11px;
+  margin-top: 20px;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 650px) {
+  .f3-navbar {
+    padding: 0 18px;
+  }
+
+  .f3-navbar h2 {
+    font-size: 20px;
+  }
+
+  .f3-navbar span {
+    font-size: 13px;
+  }
+
+  .f3-container {
+    padding: 0 15px 40px;
+  }
+
+  .f3-hero {
+    padding: 45px 18px;
+  }
+
+  .f3-hero h1 {
+    font-size: 25px;
+  }
+
+  .f3-form {
+    padding: 22px;
+  }
+
+  .f3-equipements,
+  .f3-horaires {
+    grid-template-columns: 1fr;
+  }
+
+  .f3-carte {
+    padding: 20px;
+  }
+}
