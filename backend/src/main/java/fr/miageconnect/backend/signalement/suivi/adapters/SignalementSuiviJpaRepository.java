@@ -4,6 +4,7 @@ package fr.miageconnect.backend.signalement.suivi.adapters;
  * Usage de l'IA : code technique généré par l'IA (Claude) sur le modèle de F7, relu par Hélios LOTT.
  */
 
+import fr.miageconnect.backend.entity.Signalement;
 import fr.miageconnect.backend.entity.SignalementSuivi;
 import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -38,4 +39,15 @@ public interface SignalementSuiviJpaRepository extends JpaRepository<Signalement
     List<SignalementSuivi> candidatsStagnation(@Param("limiteSignale") LocalDateTime limiteSignale,
                                                @Param("limitePriseEnCharge") LocalDateTime limitePriseEnCharge,
                                                @Param("limiteEnTraitement") LocalDateTime limiteEnTraitement);
+
+    /**
+     * Signalements publiés dont le suivi n'a pas encore démarré (aucune consultation depuis la publication).
+     * La détection de stagnation les initialise d'abord, sinon les signalements jamais regardés lui échapperaient.
+     */
+    @Query("""
+            select s from Signalement s
+            where s.statut = fr.miageconnect.backend.entity.StatutSignalement.PUBLIE
+              and not exists (select su from SignalementSuivi su where su.signalementId = s.id)
+            """)
+    List<Signalement> signalementsPubliesSansSuivi();
 }
