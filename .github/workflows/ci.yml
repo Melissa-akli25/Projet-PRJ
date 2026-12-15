@@ -62,6 +62,8 @@ jobs:
 
           sed 's/miage_connect/miage_connect_test/g' database/migrations/miage_connect_f7.sql | mysql --host=127.0.0.1 --port=3306 --user=root --password=rootpass
 
+          sed 's/miage_connect/miage_connect_test/g' database/migrations/miage_connect_f10.sql | mysql --host=127.0.0.1 --port=3306 --user=root --password=rootpass
+
       - name: Exécuter les tests
         working-directory: backend
         run: mvn -B test
