@@ -7,6 +7,8 @@ import {
   retirerConfirmation,
 } from './signalementsApi'
 import './signalements.css'
+import PanneauSuivi from './suivi/PanneauSuivi'
+import SignalementsStagnants from './suivi/SignalementsStagnants'
 
 // Le frontend ne dispose pas encore d'une identité de session.
 const ETUDIANT_ID_PROTOTYPE = 1
@@ -245,6 +247,9 @@ export default function SignalementsPage() {
         </form>
       </section>
 
+      {/* F10 : signalements en stagnation */}
+      <SignalementsStagnants />
+
       {chargement && (
         <p className="signalements-message" role="status">
           Chargement des signalements…
@@ -325,6 +330,15 @@ export default function SignalementsPage() {
                         : 'Publier'}
                     </button>
                   </div>
+                )}
+
+                {/* F10 : suivi du traitement (actions réservées à l'auteur) */}
+                {signalement.statut === 'PUBLIE' && (
+                  <PanneauSuivi
+                    signalementId={signalement.id}
+                    etudiantId={ETUDIANT_ID_PROTOTYPE}
+                    estAuteur={estAuteurCourant}
+                  />
                 )}
 
                 {signalement.statut === 'PUBLIE' && !estAuteurCourant && (
