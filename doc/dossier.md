@@ -957,7 +957,7 @@ Une fois publié (F7), un signalement restait figé : rien n'indiquait s'il avai
 
 ## 2. Modélisation et base de données
 
-F10 ne modifie pas les tables de F7. Le script `database/migrations/miage_connect_f10.sql` ajoute :
+F10 ne modifie pas les tables de F7. Le script `database/migrations/miage_connect_f10.sql`, exécuté après celui de F7, ajoute :
 
 | Table | Rôle |
 |---|---|
@@ -972,28 +972,68 @@ Des contraintes `CHECK` garantissent que la 1ʳᵉ entrée démarre à `SIGNALE`
 |---|---|---|
 | A. Machine à états | 5 statuts (SIGNALE, PRIS_EN_CHARGE, EN_TRAITEMENT, RESOLU, REJETE) ; motif obligatoire pour un rejet ou une réouverture ; seul l'auteur agit | O(1) |
 | B. Analyse de l'historique | Un seul parcours : cohérence du journal, temps passé par statut, délais de prise en charge et de résolution, nombre de réouvertures | O(h) |
-| C. Détection de stagnation | Retard relatif r = ancienneté / seuil du statut (3, 5 ou 10 jours) ; signalements avec r ≥ 1, triés par r décroissant | O(s log s) |
+| C. Détection de stagnation | Retard relatif r = ancienneté / seuil du statut (3, 5 ou 10 jours) ; signalements avec r ≥ 1, triés par r décroissant ; candidats obtenus par une requête indexée | O(s log s) |
 
 *Exemple (B) :* SIGNALE le 01/12 à 9h, pris en charge le 02/12 à 9h, en traitement le 03/12 à 15h, résolu le 05/12 à 15h. On obtient 24 h, 30 h et 48 h dans les trois statuts, un délai de prise en charge de 24 h et un délai de résolution de 102 h.
 
-## 4. Tests et validation
+## 4. Règles métier
 
-Le domaine est couvert par **25 tests JUnit** : les transitions, les exemples chiffrés de la fiche, une propriété (la somme des temps est égale à la durée totale), cinq types d'incohérence de l'historique, et le tri des signalements en stagnation. La revue du code a corrigé une transition manquante (PRIS_EN_CHARGE → RESOLU).
+- Seuls les signalements **publiés** ont un suivi ; il démarre à `SIGNALE`, à la date de publication.
+- Seul **l'auteur** du signalement peut changer son statut.
+- Un rejet ou une réouverture doit être justifié par un motif de 10 à 500 caractères.
+- `REJETE` est un état final ; `RESOLU` peut être rouvert.
+- L'historique n'est jamais modifié : chaque changement ajoute une ligne.
 
-## 5. Gestion du code
+## 5. Développement du backend et de l'API REST
 
-F10 est développée sur la branche `feature/F10-suivi-signalements`, créée à partir de la branche de F7 dont elle dépend. L'issue #14 suit l'avancement, et la Pull Request #15 sera fusionnée après celle de F7.
+| Couche | Contenu |
+|---|---|
+| Domaine (Java pur) | `signalement/suivi/domain` : les algorithmes A, B et C et leurs types |
+| Persistance | Entités `SignalementSuivi` et `SignalementHistorique` (`@Immutable`), repositories avec verrou et requête indexée de stagnation |
+| Service | `SuiviSignalementService` : démarrage du suivi, contrôle de l'auteur, appel des algorithmes ; réutilise les exceptions de F7 |
+| API | `SuiviSignalementController`, erreurs au format `problem+json`, documentée dans Swagger UI |
 
-## 6. État d'avancement de F10
+| Méthode | Route | Codes |
+|---|---|---|
+| `GET` | `/api/v1/signalements/{id}/suivi` | 200, 404, 409 (non publié) |
+| `PATCH` | `/api/v1/signalements/{id}/suivi?etudiantId=` | 200, 400, 403, 404, 409 |
+| `GET` | `/api/v1/signalements/stagnants` | 200 |
+
+## 6. Développement du frontend
+
+Le suivi est intégré à la page Signalements de F7 (`frontend/src/signalements/suivi/`) :
+
+- sur chaque signalement publié, un panneau « Voir le suivi » affiche le badge de statut, les indicateurs, la chronologie avec les motifs et, pour l'auteur seulement, les actions possibles ; le motif est demandé pour un rejet ou une réouverture ;
+- un encadré « Signalements en stagnation » liste les signalements en retard, avec leur retard relatif.
+
+## 7. Tests et validation
+
+| Type | Nombre |
+|---|---|
+| Domaine (JUnit) | 25 |
+| Intégration (JPA, MySQL, exécutés par la CI) | 6 |
+| Service (Mockito) | 9 |
+| API (MockMvc) | 12 |
+| **Total** | **52** |
+
+Les tests reprennent les exemples chiffrés de la fiche et vérifient une propriété de l'algorithme B : la somme des temps passés dans les statuts est égale à la durée totale du suivi. La revue du code a corrigé une transition manquante (PRIS_EN_CHARGE → RESOLU) et ajouté le contrôle des seuils de stagnation. Le front a été vérifié par un build Vite, oxlint et des scénarios d'utilisation.
+
+## 8. Gestion du code et intégration continue
+
+F10 est développée sur la branche `feature/F10-suivi-signalements`, créée à partir de la branche de F7 dont elle dépend. L'issue #14 suit l'avancement des cinq étapes, et la Pull Request #15 est fusionnée dans `main` après celle de F7. Le workflow de CI crée aussi les tables de F10 dans la base de test, pour exécuter les tests d'intégration.
+
+## 9. État d'avancement de F10
 
 | Élément | État |
 |---|---|
-| Fiche d'idéation | Réalisée, en attente de validation |
+| Fiche d'idéation | Réalisée |
 | Script SQL | Réalisé |
 | Domaine (algorithmes A, B, C) | Réalisé, 25 tests |
-| Entités, repositories et service | À réaliser |
-| API REST | À réaliser |
-| Interface React | À réaliser |
+| Entités, repositories et service | Réalisés, 15 tests |
+| API REST et gestion des erreurs | Réalisées, 12 tests |
+| Interface React | Réalisée |
+
+F10 est développée de bout en bout. Les limites connues (absence de rôle de gestionnaire, identification de l'étudiant par paramètre, seuils empiriques) sont détaillées dans la fiche.
 
 
 # Authentification et gestion des comptes étudiants
