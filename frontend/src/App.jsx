@@ -2,10 +2,9 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import Inscription from './pages/Inscription'
 import Connexion from './pages/Connexion'
-import Profil from './pages/Profil'
 import EquivalencePage from './equivalence/EquivalencePage'
 import EspaceTravail from './pages/EspaceTravail'
-
+import Profil from './pages/Profil'
 const navigation = [
   { id: 'dashboard', label: 'Tableau de bord', icon: '⌂' },
   { id: 'matching', label: 'Matching', icon: '◎' },

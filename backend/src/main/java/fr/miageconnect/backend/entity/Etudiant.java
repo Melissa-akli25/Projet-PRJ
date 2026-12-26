@@ -1,7 +1,8 @@
 package fr.miageconnect.backend.entity;
 
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -21,6 +22,7 @@ public class Etudiant {
     @Column(nullable = false, unique = true, length = 190)
     private String email;
 
+    // Mot de passe haché pour l'authentification
     @Column(name = "password_hash", length = 255)
     private String passwordHash;
 

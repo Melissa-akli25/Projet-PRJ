@@ -4,6 +4,7 @@ import fr.miageconnect.backend.entity.Etudiant;
 import fr.miageconnect.backend.entity.Formation;
 import fr.miageconnect.backend.repository.EtudiantRepository;
 import fr.miageconnect.backend.repository.FormationRepository;
+
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,11 +20,13 @@ public class ProfilService {
             EtudiantRepository etudiantRepository,
             FormationRepository formationRepository,
             PasswordEncoder passwordEncoder) {
+
         this.etudiantRepository = etudiantRepository;
         this.formationRepository = formationRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
+    // Consulter le profil
     @Transactional(readOnly = true)
     public Etudiant consulterProfil(Long id) {
         return etudiantRepository.findById(id)
@@ -31,6 +34,7 @@ public class ProfilService {
                         new IllegalArgumentException("Étudiant introuvable."));
     }
 
+    // Modifier les informations du profil
     @Transactional
     public Etudiant modifierProfil(
             Long id,
@@ -42,7 +46,23 @@ public class ProfilService {
 
         Etudiant etudiant = consulterProfil(id);
 
-        etudiantRepository.findByEmail(email.trim())
+        if (prenom == null || prenom.isBlank()
+                || nom == null || nom.isBlank()
+                || email == null || email.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Le prénom, le nom et l'email sont obligatoires.");
+        }
+
+        if (formationId == null) {
+            throw new IllegalArgumentException(
+                    "Veuillez sélectionner une formation.");
+        }
+
+        prenom = prenom.trim();
+        nom = nom.trim();
+        email = email.trim();
+
+        etudiantRepository.findByEmail(email)
                 .filter(existant -> !existant.getId().equals(id))
                 .ifPresent(existant -> {
                     throw new IllegalArgumentException(
@@ -53,16 +73,16 @@ public class ProfilService {
                 .orElseThrow(() ->
                         new IllegalArgumentException("Formation introuvable."));
 
-        etudiant.setPrenom(prenom.trim());
-        etudiant.setNom(nom.trim());
-        etudiant.setEmail(email.trim());
+        etudiant.setPrenom(prenom);
+        etudiant.setNom(nom);
+        etudiant.setEmail(email);
         etudiant.setPresentation(presentation);
         etudiant.setFormation(formation);
 
         return etudiantRepository.save(etudiant);
     }
 
-    // Modification du mot de passe
+    // Modifier le mot de passe
     @Transactional
     public void modifierMotDePasse(
             Long id,
@@ -76,6 +96,7 @@ public class ProfilService {
                 || etudiant.getPasswordHash() == null
                 || !passwordEncoder.matches(
                         ancienMotDePasse, etudiant.getPasswordHash())) {
+
             throw new IllegalArgumentException(
                     "Votre ancien mot de passe est incorrect.");
         }
@@ -92,11 +113,13 @@ public class ProfilService {
 
         if (passwordEncoder.matches(
                 nouveauMotDePasse, etudiant.getPasswordHash())) {
+
             throw new IllegalArgumentException(
                     "Le nouveau mot de passe doit être différent de l'ancien.");
         }
 
-        etudiant.setPasswordHash(passwordEncoder.encode(nouveauMotDePasse));
+        etudiant.setPasswordHash(
+                passwordEncoder.encode(nouveauMotDePasse));
 
         etudiantRepository.save(etudiant);
     }

@@ -126,12 +126,13 @@
   .profil-form {
     padding: 20px;
   }
-  .profil-security-form {
-  margin-top: 30px;
-}
+    .profil-security-form {
+    margin-top: 30px;
+  }
 
-.profil-security-form > p {
-  color: #89899b;
-  margin-bottom: 25px;
-}
+  .profil-security-form > p {
+    color: #89899b;
+    margin-bottom: 25px;
+  }
+
 }
