@@ -1,20 +1,23 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import './App.css'
-
+import Inscription from './pages/Inscription'
+import Connexion from './pages/Connexion'
 import EquivalencePage from './equivalence/EquivalencePage'
 import EspaceTravail from './pages/EspaceTravail'
-import RessourcesPage from './ressources/RessourcesPage'
-
+import Profil from './pages/Profil'
 const navigation = [
   { id: 'dashboard', label: 'Tableau de bord', icon: '⌂' },
   { id: 'matching', label: 'Matching', icon: '◎' },
   { id: 'groupes', label: 'Groupes de travail', icon: '♧' },
   { id: 'espaces', label: 'Espaces de travail', icon: '▦' },
-  { id: 'equivalence', label: 'Équivalence', icon: '⇄' }
+  { id: 'equivalence', label: 'Équivalence', icon: '⇄' },
+  { id: 'profil', label: 'Mon profil', icon: '👤' }
 ]
 
 function App() {
-  const [page, setPage] = useState('dashboard')
+  const [page, setPage] = useState('connexion')
+  const [estConnecte, setEstConnecte] = useState(false)
+  const [etudiantConnecte, setEtudiantConnecte] = useState(null)
   const [etudiants, setEtudiants] = useState([])
   const [chargement, setChargement] = useState(true)
   const [erreur, setErreur] = useState('')
@@ -22,7 +25,13 @@ function App() {
   const [profilSelectionne, setProfilSelectionne] = useState(null)
 
   useEffect(() => {
-    fetch('/api/v1/matching/1')
+    if (!estConnecte) return
+
+    if (!etudiantConnecte?.id) return
+
+    setChargement(true)
+    setErreur('')
+    fetch(`/api/v1/matching/${etudiantConnecte.id}`)
       .then(response => {
         if (!response.ok) throw new Error()
         return response.json()
@@ -30,7 +39,7 @@ function App() {
       .then(data => setEtudiants(data))
       .catch(() => setErreur('Impossible de charger les étudiants.'))
       .finally(() => setChargement(false))
-  }, [])
+  }, [estConnecte, etudiantConnecte?.id])
 
   const etudiantsFiltres = etudiants.filter(item => {
     const etudiant = item.candidat
@@ -47,6 +56,32 @@ function App() {
   function naviguerVers(pageCible) {
     setPage(pageCible)
     setProfilSelectionne(null)
+  }
+
+  function gererConnexion(etudiant) {
+    setEtudiantConnecte(etudiant)
+    setEstConnecte(true)
+    setPage('dashboard')
+    setChargement(true)
+    setErreur('')
+  }
+
+  if (!estConnecte) {
+    return (
+      <div className="auth-layout">
+        <main className="auth-content">
+          {page === 'connexion' && (
+            <Connexion
+              onInscription={() => naviguerVers('inscription')}
+              onConnexionReussie={gererConnexion}
+            />
+          )}
+          {page === 'inscription' && (
+            <Inscription onConnexion={() => naviguerVers('connexion')} />
+          )}
+        </main>
+      </div>
+    )
   }
 
   return (
@@ -78,10 +113,25 @@ function App() {
           ))}
         </nav>
 
+        <button
+          type="button"
+          className="sidebar-link"
+          onClick={() => {
+            setEstConnecte(false)
+            setEtudiantConnecte(null)
+            setPage('connexion')
+            setEtudiants([])
+            setProfilSelectionne(null)
+          }}
+        >
+          <span className="sidebar-icon">↪</span>
+          <span>Déconnexion</span>
+        </button>
+
         <div className="sidebar-footer">
-          <div className="user-avatar">M</div>
+          <div className="user-avatar">{etudiantConnecte?.prenom?.charAt(0) || 'E'}</div>
           <div>
-            <strong>Mon espace</strong>
+            <strong>{etudiantConnecte?.prenom} {etudiantConnecte?.nom}</strong>
             <span>Étudiant</span>
           </div>
         </div>
@@ -98,8 +148,8 @@ function App() {
           </div>
 
           <div className="topbar-profile">
-            <div className="user-avatar">M</div>
-            <span>Mon profil</span>
+            <div className="user-avatar">{etudiantConnecte?.prenom?.charAt(0) || 'E'}</div>
+            <span>{etudiantConnecte?.prenom} {etudiantConnecte?.nom}</span>
           </div>
         </header>
 
@@ -125,7 +175,7 @@ function App() {
           )}
 
           {page === 'groupes' && (
-            <GroupesPage />
+            <GroupesPage etudiantId={etudiantConnecte.id} />
           )}
 
           {page === 'espaces' && (
@@ -134,6 +184,10 @@ function App() {
 
           {page === 'equivalence' && (
             <EquivalencePage />
+          )}
+
+          {page === 'profil' && (
+            <Profil etudiantId={etudiantConnecte.id} />
           )}
 
         </main>
@@ -340,8 +394,7 @@ function MatchingPage({
   )
 }
 
-function GroupesPage() {
-  const etudiantId = 1
+function GroupesPage({ etudiantId }) {
 
   const [matieres, setMatieres] = useState([])
   const [matiereId, setMatiereId] = useState('')
@@ -362,7 +415,7 @@ function GroupesPage() {
       .catch(() => setErreur('Impossible de charger les matières.'))
 
     chargerDemandes()
-  }, [])
+  }, [etudiantId])
 
   async function chargerDemandes() {
     try {

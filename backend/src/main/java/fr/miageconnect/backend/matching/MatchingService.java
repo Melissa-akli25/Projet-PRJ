@@ -1,6 +1,8 @@
 package fr.miageconnect.backend.matching;
 
 import fr.miageconnect.backend.entity.Etudiant;
+import fr.miageconnect.backend.entity.Formation;
+import fr.miageconnect.backend.entity.Universite;
 import fr.miageconnect.backend.repository.EtudiantRepository;
 
 import org.springframework.http.HttpStatus;
@@ -8,8 +10,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.text.Normalizer;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
+import java.util.Objects;
 
 @Service
 public class MatchingService {
@@ -25,42 +30,55 @@ public class MatchingService {
     @Transactional(readOnly = true)
     public List<MatchingResult> trouverMeilleursMatchs(Long etudiantId) {
 
-        // Vérifier que l'étudiant existe
         Etudiant demandeur = etudiantRepository.findById(etudiantId)
                 .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND,
-                        "Étudiant introuvable"
-                ));
+                        HttpStatus.NOT_FOUND, "Étudiant introuvable"));
 
-        // Récupérer les étudiants actifs
+        String regionRecherchee = normaliser(demandeur.getRegion());
+        if (regionRecherchee.isBlank()) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Renseignez votre région dans votre profil pour utiliser le matching régional.");
+        }
+
         List<Etudiant> candidats = etudiantRepository.findByActifTrue();
 
         return candidats.stream()
+                // Ne pas se proposer soi-même.
+                .filter(c -> !Objects.equals(c.getId(), demandeur.getId()))
 
-                // Exclure l'étudiant qui effectue la recherche
-                .filter(c -> !c.getId().equals(demandeur.getId()))
-
-                // Exclure les étudiants sans formation
+                // Le candidat doit avoir une formation et une université renseignées.
                 .filter(c -> c.getFormation() != null
-                        && demandeur.getFormation() != null)
+                        && c.getFormation().getUniversite() != null
+                        && demandeur.getFormation() != null
+                        && demandeur.getFormation().getUniversite() != null)
 
-                // Exclure les étudiants de la même université
-                .filter(c -> !c.getFormation().getUniversite().getId()
-                        .equals(demandeur.getFormation()
-                                .getUniversite().getId()))
+                // Ne conserver que les étudiants de la même région.
+                // Les profils sans région sont ignorés : ils doivent compléter leur profil.
+                .filter(c -> regionRecherchee.equals(normaliser(c.getRegion())))
 
-                // Calculer le score de similarité
+                // Conserver la règle F1 : ne pas proposer les étudiants de la même université.
+                .filter(c -> !Objects.equals(
+                        c.getFormation().getUniversite().getId(),
+                        demandeur.getFormation().getUniversite().getId()))
+
+                // Le score F1 (formation, matières, compétences) reste inchangé.
                 .map(c -> new MatchingResult(
                         c,
-                        matchingAlgorithm.calculerScore(demandeur, c)
-                ))
+                        matchingAlgorithm.calculerScore(demandeur, c)))
 
-                // Classer les résultats du meilleur au moins bon
                 .sorted(Comparator.comparingDouble(
-                        (MatchingResult result) ->
-                                result.getCandidat().getScore()
-                ).reversed())
-
+                        (MatchingResult result) -> result.getCandidat().getScore())
+                        .reversed())
                 .toList();
+    }
+
+    private String normaliser(String valeur) {
+        if (valeur == null) {
+            return "";
+        }
+        String sansAccents = Normalizer.normalize(valeur.trim(), Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "");
+        return sansAccents.toLowerCase(Locale.ROOT).replaceAll("\\s+", " ");
     }
 }
