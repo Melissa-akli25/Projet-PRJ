@@ -29,6 +29,18 @@ public class Etudiant {
     @Column(columnDefinition = "TEXT")
     private String presentation;
 
+    @Column(length = 100)
+    private String ville;
+
+    @Column(length = 100)
+    private String region;
+
+    @Column(name = "mode_travail", length = 30)
+    private String modeTravail;
+
+    @Column(name = "objectifs_matching", columnDefinition = "TEXT")
+    private String objectifsMatching;
+
     @Column(nullable = false)
     private Boolean actif = true;
 
@@ -89,6 +101,38 @@ public class Etudiant {
 
     public void setPresentation(String presentation) {
         this.presentation = presentation;
+    }
+
+    public String getVille() {
+        return ville;
+    }
+
+    public void setVille(String ville) {
+        this.ville = ville;
+    }
+
+    public String getRegion() {
+        return region;
+    }
+
+    public void setRegion(String region) {
+        this.region = region;
+    }
+
+    public String getModeTravail() {
+        return modeTravail;
+    }
+
+    public void setModeTravail(String modeTravail) {
+        this.modeTravail = modeTravail;
+    }
+
+    public String getObjectifsMatching() {
+        return objectifsMatching;
+    }
+
+    public void setObjectifsMatching(String objectifsMatching) {
+        this.objectifsMatching = objectifsMatching;
     }
 
     public Boolean getActif() {

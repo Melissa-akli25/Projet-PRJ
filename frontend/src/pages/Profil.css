@@ -3,25 +3,16 @@
   margin: 0 auto;
 }
 
-.profil-introduction {
-  margin-bottom: 30px;
-}
-
-.profil-introduction h1 {
-  font-size: 30px;
-  color: #292b43;
-  margin: 12px 0;
-}
-
-.profil-introduction p {
-  color: #89899b;
-}
+.profil-introduction { margin-bottom: 30px; }
+.profil-introduction h1 { font-size: 30px; color: #292b43; margin: 12px 0; }
+.profil-introduction p { color: #89899b; }
 
 .profil-form {
-  background: white;
+  background: #fff;
   padding: 35px;
   border-radius: 20px;
   border: 1px solid #ececf3;
+  margin-bottom: 28px;
 }
 
 .profil-avatar {
@@ -38,101 +29,58 @@
   margin-bottom: 25px;
 }
 
-.profil-form h2 {
-  color: #292b43;
-  margin-bottom: 25px;
-}
-
-.profil-fields {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 25px;
-}
-
-.profil-field {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.profil-field label {
-  font-weight: 600;
-  color: #55566b;
-}
-
+.profil-form h2 { color: #292b43; margin: 0 0 22px; }
+.profil-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 25px; }
+.profil-field { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.profil-field label { font-weight: 600; color: #55566b; }
 .profil-field input,
 .profil-field select,
 .profil-field textarea {
+  box-sizing: border-box;
   width: 100%;
-  padding: 14px;
+  padding: 13px 14px;
   border: 1px solid #e1e1eb;
   border-radius: 10px;
   background: #fafaff;
   font-size: 15px;
   font-family: inherit;
+  color: #292b43;
 }
+.profil-field input:focus,
+.profil-field select:focus,
+.profil-field textarea:focus { outline: 2px solid #c9c1ff; border-color: #8b70ed; }
+.profil-field-full { grid-column: 1 / -1; }
+.profil-field textarea { resize: vertical; }
+.profil-field small { color: #89899b; }
 
-.profil-field-full {
-  grid-column: 1 / -1;
+.profil-preferences {
+  margin-top: 32px;
+  padding-top: 27px;
+  border-top: 1px solid #eeeef4;
 }
-
-.profil-field textarea {
-  resize: vertical;
-}
+.profil-preferences > p,
+.profil-security-form > p { color: #89899b; margin: -10px 0 22px; }
 
 .profil-save-button {
-  margin-top: 30px;
-  padding: 15px 25px;
-  border: none;
+  margin-top: 28px;
+  padding: 14px 24px;
+  border: 0;
   border-radius: 10px;
   background: linear-gradient(110deg, #6253d5, #8b70ed);
   color: white;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
 }
-
-.profil-save-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.profil-message,
-.profil-erreur {
-  padding: 14px;
-  border-radius: 10px;
-  margin-bottom: 20px;
-}
-
-.profil-message {
-  background: #e8f8ef;
-  color: #217a46;
-}
-
-.profil-erreur {
-  background: #fff0f0;
-  color: #c03939;
-}
+.profil-save-button:disabled { opacity: .6; cursor: not-allowed; }
+.profil-message, .profil-erreur { padding: 13px 15px; border-radius: 10px; margin-bottom: 20px; }
+.profil-message { background: #e8f8ef; color: #217a46; }
+.profil-erreur { background: #fff0f0; color: #c03939; }
+.profil-security-form { margin-top: 28px; }
 
 @media (max-width: 650px) {
-  .profil-fields {
-    grid-template-columns: 1fr;
-  }
-
-  .profil-field-full {
-    grid-column: auto;
-  }
-
-  .profil-form {
-    padding: 20px;
-  }
-    .profil-security-form {
-    margin-top: 30px;
-  }
-
-  .profil-security-form > p {
-    color: #89899b;
-    margin-bottom: 25px;
-  }
-
+  .profil-fields { grid-template-columns: 1fr; }
+  .profil-field-full { grid-column: auto; }
+  .profil-form { padding: 20px; }
+  .profil-save-button { width: 100%; }
 }

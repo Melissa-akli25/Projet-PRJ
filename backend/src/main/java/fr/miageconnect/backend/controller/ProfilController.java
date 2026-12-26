@@ -18,25 +18,20 @@ public class ProfilController {
         this.profilService = profilService;
     }
 
-    // Consulter le profil d'un étudiant
     @GetMapping("/{id}")
     @Transactional(readOnly = true)
     public ResponseEntity<?> consulterProfil(@PathVariable Long id) {
         try {
-            Etudiant etudiant = profilService.consulterProfil(id);
-            return ResponseEntity.ok(convertir(etudiant));
-
+            return ResponseEntity.ok(convertir(profilService.consulterProfil(id)));
         } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
+            return ResponseEntity.badRequest().body(new ErrorResponse(e.getMessage()));
         }
     }
 
-    // Modifier les informations du profil
     @PutMapping("/{id}")
     public ResponseEntity<?> modifierProfil(
             @PathVariable Long id,
             @RequestBody ProfilRequest request) {
-
         try {
             Etudiant etudiant = profilService.modifierProfil(
                     id,
@@ -44,43 +39,34 @@ public class ProfilController {
                     request.nom(),
                     request.email(),
                     request.presentation(),
-                    request.formationId()
-            );
-
+                    request.formationId(),
+                    request.ville(),
+                    request.region(),
+                    request.modeTravail(),
+                    request.objectifsMatching());
             return ResponseEntity.ok(convertir(etudiant));
-
         } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
+            return ResponseEntity.badRequest().body(new ErrorResponse(e.getMessage()));
         }
     }
 
-    // Changer le mot de passe
     @PutMapping("/{id}/mot-de-passe")
     public ResponseEntity<?> modifierMotDePasse(
             @PathVariable Long id,
             @RequestBody MotDePasseRequest request) {
-
         try {
             profilService.modifierMotDePasse(
                     id,
                     request.ancienMotDePasse(),
                     request.nouveauMotDePasse(),
-                    request.confirmationMotDePasse()
-            );
-
-            return ResponseEntity.ok(
-                    new MessageResponse(
-                            "Votre mot de passe a été modifié avec succès."
-                    )
-            );
-
+                    request.confirmationMotDePasse());
+            return ResponseEntity.ok(new MessageResponse(
+                    "Votre mot de passe a été modifié avec succès."));
         } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest()
-                    .body(new ErrorResponse(e.getMessage()));
+            return ResponseEntity.badRequest().body(new ErrorResponse(e.getMessage()));
         }
     }
 
-    // Conversion de l'entité en réponse API
     private ProfilResponse convertir(Etudiant etudiant) {
         return new ProfilResponse(
                 etudiant.getId(),
@@ -89,20 +75,24 @@ public class ProfilController {
                 etudiant.getEmail(),
                 etudiant.getPresentation(),
                 etudiant.getFormation().getId(),
-                etudiant.getFormation().getNom()
-        );
+                etudiant.getFormation().getNom(),
+                etudiant.getVille(),
+                etudiant.getRegion(),
+                etudiant.getModeTravail(),
+                etudiant.getObjectifsMatching());
     }
 
-    // Données reçues pour modifier le profil
     public record ProfilRequest(
             String prenom,
             String nom,
             String email,
             String presentation,
-            Long formationId
-    ) {}
+            Long formationId,
+            String ville,
+            String region,
+            String modeTravail,
+            String objectifsMatching) {}
 
-    // Données renvoyées pour consulter le profil
     public record ProfilResponse(
             Long id,
             String prenom,
@@ -110,17 +100,17 @@ public class ProfilController {
             String email,
             String presentation,
             Long formationId,
-            String formation
-    ) {}
+            String formation,
+            String ville,
+            String region,
+            String modeTravail,
+            String objectifsMatching) {}
 
-    // Données reçues pour changer le mot de passe
     public record MotDePasseRequest(
             String ancienMotDePasse,
             String nouveauMotDePasse,
-            String confirmationMotDePasse
-    ) {}
+            String confirmationMotDePasse) {}
 
     public record MessageResponse(String message) {}
-
     public record ErrorResponse(String message) {}
 }

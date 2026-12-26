@@ -20,21 +20,17 @@ public class ProfilService {
             EtudiantRepository etudiantRepository,
             FormationRepository formationRepository,
             PasswordEncoder passwordEncoder) {
-
         this.etudiantRepository = etudiantRepository;
         this.formationRepository = formationRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
-    // Consulter le profil
     @Transactional(readOnly = true)
     public Etudiant consulterProfil(Long id) {
         return etudiantRepository.findById(id)
-                .orElseThrow(() ->
-                        new IllegalArgumentException("Étudiant introuvable."));
+                .orElseThrow(() -> new IllegalArgumentException("Étudiant introuvable."));
     }
 
-    // Modifier les informations du profil
     @Transactional
     public Etudiant modifierProfil(
             Long id,
@@ -42,7 +38,11 @@ public class ProfilService {
             String nom,
             String email,
             String presentation,
-            Long formationId) {
+            Long formationId,
+            String ville,
+            String region,
+            String modeTravail,
+            String objectifsMatching) {
 
         Etudiant etudiant = consulterProfil(id);
 
@@ -52,17 +52,16 @@ public class ProfilService {
             throw new IllegalArgumentException(
                     "Le prénom, le nom et l'email sont obligatoires.");
         }
-
         if (formationId == null) {
-            throw new IllegalArgumentException(
-                    "Veuillez sélectionner une formation.");
+            throw new IllegalArgumentException("Veuillez sélectionner une formation.");
         }
 
         prenom = prenom.trim();
         nom = nom.trim();
         email = email.trim();
 
-        etudiantRepository.findByEmail(email)
+        final String emailFinal = email;
+        etudiantRepository.findByEmail(emailFinal)
                 .filter(existant -> !existant.getId().equals(id))
                 .ifPresent(existant -> {
                     throw new IllegalArgumentException(
@@ -70,19 +69,25 @@ public class ProfilService {
                 });
 
         Formation formation = formationRepository.findById(formationId)
-                .orElseThrow(() ->
-                        new IllegalArgumentException("Formation introuvable."));
+                .orElseThrow(() -> new IllegalArgumentException("Formation introuvable."));
 
         etudiant.setPrenom(prenom);
         etudiant.setNom(nom);
         etudiant.setEmail(email);
         etudiant.setPresentation(presentation);
         etudiant.setFormation(formation);
+        etudiant.setVille(nettoyer(ville));
+        etudiant.setRegion(nettoyer(region));
+        etudiant.setModeTravail(nettoyer(modeTravail));
+        etudiant.setObjectifsMatching(nettoyer(objectifsMatching));
 
         return etudiantRepository.save(etudiant);
     }
 
-    // Modifier le mot de passe
+    private String nettoyer(String valeur) {
+        return valeur == null || valeur.isBlank() ? null : valeur.trim();
+    }
+
     @Transactional
     public void modifierMotDePasse(
             Long id,
@@ -94,33 +99,23 @@ public class ProfilService {
 
         if (ancienMotDePasse == null || ancienMotDePasse.isBlank()
                 || etudiant.getPasswordHash() == null
-                || !passwordEncoder.matches(
-                        ancienMotDePasse, etudiant.getPasswordHash())) {
-
-            throw new IllegalArgumentException(
-                    "Votre ancien mot de passe est incorrect.");
+                || !passwordEncoder.matches(ancienMotDePasse, etudiant.getPasswordHash())) {
+            throw new IllegalArgumentException("Votre ancien mot de passe est incorrect.");
         }
-
         if (nouveauMotDePasse == null || nouveauMotDePasse.length() < 8) {
             throw new IllegalArgumentException(
                     "Le nouveau mot de passe doit contenir au moins 8 caractères.");
         }
-
         if (!nouveauMotDePasse.equals(confirmationMotDePasse)) {
             throw new IllegalArgumentException(
                     "Les deux nouveaux mots de passe ne correspondent pas.");
         }
-
-        if (passwordEncoder.matches(
-                nouveauMotDePasse, etudiant.getPasswordHash())) {
-
+        if (passwordEncoder.matches(nouveauMotDePasse, etudiant.getPasswordHash())) {
             throw new IllegalArgumentException(
                     "Le nouveau mot de passe doit être différent de l'ancien.");
         }
 
-        etudiant.setPasswordHash(
-                passwordEncoder.encode(nouveauMotDePasse));
-
+        etudiant.setPasswordHash(passwordEncoder.encode(nouveauMotDePasse));
         etudiantRepository.save(etudiant);
     }
 }
