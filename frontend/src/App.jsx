@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import './App.css'
 import Inscription from './pages/Inscription'
 import Connexion from './pages/Connexion'

@@ -1,4 +1,8 @@
 {
+<<<<<<< HEAD
+=======
+    "claudeCodeChat.permissions.yoloMode": true,
+>>>>>>> origin/main
     "files.watcherExclude": {
         "**/target/**": true
     }

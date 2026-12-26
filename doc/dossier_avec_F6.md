@@ -3,7 +3,7 @@ title: "StudentConnect"
 subtitle: "Dossier de projet — M1 MIAGE Apprentissage — v0.1.0-SNAPSHOT"
 author:
   - Yasmine HADDAG, Melissa AKLI, Kenza CHAHNAZ, Daniel BADOYAN, Hélios LOTT
-date: 1 décembre 2026
+date: 3 décembre 2026
 ---
 
 <!--
@@ -16,11 +16,11 @@ date: 1 décembre 2026
 
 | Membre | Compte GitHub | Email des commits (`git config user.email`) |
 |----------------------------|------------------------------|-----------------------------------------|
-| Yasmine HADDAG | [`@yasminehdg`](https://github.com/yasminehdg) | `email`(haddagyasmine9@gmail.com) |
-| Melissa AKLI | [`@Melissa-akli25`](https://github.com/Melissa-akli25) | `email`(melissa.akli2025@gmail.com) |
-| Kenza CHAHNAZ | [`@0Kenza0`](https://github.com/0Kenza0) | `email`(kenzachahnaz@outlook.fr) |
-| Daniel BADOYAN | [`@DanielBadoyan`](https://github.com/DanielBadoyan) | `email`(43003965@parisnanterre.fr) |
-| Hélios LOTT | [`@helioslt`](https://github.com/helioslt) | `email`(helioslott@gmail.com) |
+| Yasmine HADDAG | [`@yasminehdg`](https://github.com/yasminehdg) | `haddagyasmine9@gmail.com` |
+| Melissa AKLI | [`@Melissa-akli25`](https://github.com/Melissa-akli25) | `melissa.akli2025@gmail.com` |
+| Kenza CHAHNAZ | [`@0Kenza0`](https://github.com/0Kenza0) | `kenzachahnaz@outlook.fr` |
+| Daniel BADOYAN | [`@DanielBadoyan`](https://github.com/DanielBadoyan) | `43003965@parisnanterre.fr` |
+| Hélios LOTT | [`@helioslt`](https://github.com/helioslt) | `helioslott@gmail.com` |
 
 Chaque membre a vérifié que son email Git est associé à son compte GitHub, pour que ses commits lui soient bien attribués. **Dépôt** : <https://github.com/Melissa-akli25/Projet-PRJ> · **page de projet** : à compléter.
 
@@ -97,7 +97,7 @@ Le front transmet les demandes à l'API REST. Le back exécute les règles méti
 - Docker Compose : la conteneurisation de la base et de l'application reste à réaliser.
 - H2 : son utilisation pour les tests d'intégration n'est pas encore mise en place.
 
-**Qualité du code.** Les principes retenus pour le projet restent :
+**Qualité du code.** Les principes visés pour le projet sont :
 - **Clean Code** : noms métier explicites, fonctions courtes, pas de duplication, commentaires qui expliquent le *pourquoi* ;
 - **SOLID**, objets valeur immuables et invariants vérifiés à la construction ;
 - **design patterns** quand ils servent, nommés dans les fiches de features ;
@@ -255,7 +255,7 @@ Il prévoit :
 
 Le workflow est déclenché lors des pushs sur `main` et les branches `feature/**`, ainsi que lors des pull requests vers `main`.
 
-**État du workflow :** premier lancement en cours de vérification au moment de la rédaction. Le succès de la CI ne sera confirmé qu'après l'apparition d'un résultat vert dans GitHub Actions.
+**État du workflow :** le workflow s’exécute, mais le dernier lancement a échoué lors du chargement du contexte Spring, car le runner GitHub Actions ne dispose pas du serveur MySQL local utilisé par l’application. Les tests unitaires de l’algorithme et du service passent ; le test de démarrage de l’application (`contextLoads`) nécessite une configuration de test indépendante de la base locale, par exemple avec H2 ou un service MySQL dédié.
 
 ## 9. État d'avancement de F1
 
@@ -271,7 +271,7 @@ Le workflow est déclenché lors des pushs sur `main` et les branches `feature/*
 | Interface React | Réalisée et testée localement |
 | Tests unitaires | 10 tests réussis en local |
 | Branche Git publiée | Réalisée |
-| Workflow GitHub Actions | Créé|
+| Workflow GitHub Actions | Créé, échec au dernier lancement (connexion MySQL de test à configurer) |
 | Docker Compose | À intégrer |
 | Tag de version | À réaliser |
 
@@ -542,29 +542,6 @@ L'exécution des tests automatisés du backend et la validation complète de l'i
 La fonctionnalité F3 dispose d'une première version opérationnelle en local. Elle permet de rechercher des espaces de travail selon plusieurs contraintes et de classer les résultats à l'aide d'un score de pertinence.
 
 Les prochaines étapes portent sur la réalisation des tests automatisés, l'intégration définitive des migrations Flyway, la documentation de l'API et la revue de la Pull Request avant son intégration dans la branche principale.
-
-# Protocole d'usage de l'IA
-
-Principes fondamentaux à appliquer pendant tout le long de ce projet :
-
-- Vérifier au maximum les résultats qui vont nous être donnés par les intelligences artificielles que nous serons amenés à utiliser.
-- Chaque prompt devra être réfléchi et notre utilisation de l'IA devra être intelligemment pilotée afin de ne pas perdre le fil de notre travail et des algorithmes/codes que nous serons amenés à écrire.
-- Interdiction d'inclure du code qu'on ne comprend pas et de confier à l'IA des données personnelles.
-| Activité | Ce que fait l'humain | Ce que fait l'IA |
-|---|---|---|
-| Recherche du sujet et conception des objectifs du projet | Trouve le sujet du projet et réfléchit aux fonctionnalités techniques et algorithmiques à inclure. | Aide l'humain dans son choix des fonctionnalités, notamment par rapport à la pertinence vis-à-vis des consignes et pour éviter de faire un projet type « interface d'une simple base de données ». |
-| Algorithmes | Rassemble les attentes de rendu des algorithmes, puis les conçoit et les écrit en prenant en compte leur complexité. | Aide à comprendre les algorithmes de matching, de similarité, de classification et de scoring. Elle peut également vérifier le fonctionnement du code, l'annoter et proposer des améliorations. |
-| Code technique (API, configuration, front) | Relit chaque ligne générée, compile et adapte le code en fonction des besoins pour répondre au sujet. | Peut générer certaines parties, notamment les fonctions les plus complexes, et aider à comprendre les choix techniques. |
-| Tests | Définit les propriétés, vérifie les tests effectués et adapte les propositions de l'IA en fonction de l'avancée du projet. | Suggère les cas de test les plus courants, notamment pour les algorithmes de matching, de constitution des groupes et d'analyse des signalements. |
-| Débogage et revue | Analyse les erreurs et corrige en conséquence. | Propose des diagnostics et des pistes de résolution des bugs persistants. |
-
-Afin d’assurer une traçabilité de l’usage de l’IA dans notre projet, les codes entièrement générés seront annotés en conséquence avec la précision des technologies utilisées et le niveau d’utilisation (l’écriture complète étant le niveau le plus élevé et la simple demande de recommandations ou de perspectives d’amélioration étant plus faible).
-
-# Annexe : part IA / part humaine {#annexe-part-ia}
-
-![](part-ia.svg){.araignee}
-
-Valeurs dans `doc/part-ia.json`, régénérées à chaque compilation. <!-- Commenter honnêtement les dépassements de plafond. -->
 
 # Avancement de la livraison v0.1.0 — F4 Partage de ressources pédagogiques
  
@@ -867,3 +844,166 @@ Une issue GitHub suit l'avancement des cinq étapes de la démarche. La fiche d'
 
 La fonctionnalité F5 a terminé sa phase d'idéation et dispose d'un prototype de ses deux algorithmes. Les prochaines étapes portent sur l'intégration dans le backend, une fois les repositories communs de F1 fusionnés dans `main`, puis sur l'API REST, les tests et l'interface React.
 
+# Avancement de la livraison v0.2.0 — F6 Constitution de groupes de travail
+
+Cette section présente les travaux réalisés par Melissa AKLI sur la fonctionnalité F6.
+
+## 1. Objectif de la fonctionnalité
+
+F6 permet à un étudiant de rechercher des partenaires de travail inscrits dans une même matière, de leur envoyer une demande de collaboration et de constituer un groupe lorsque la demande est acceptée.
+
+La recherche des partenaires réutilise l'algorithme de matching développé pour F1. F6 ajoute le processus de demande et la gestion des groupes, sans modifier l'algorithme de F1.
+
+## 2. Modélisation et base de données
+
+Trois tables ont été ajoutées à la base MySQL `miage_connect` :
+
+| Table | Rôle |
+|---|---|
+| `groupe_travail` | Enregistrement du groupe, de son créateur, de la matière et de son statut. |
+| `groupe_travail_membre` | Association entre un groupe et ses étudiants membres, avec le score de compatibilité. |
+| `demande_groupe` | Enregistrement des demandes envoyées entre étudiants, de leur statut et du groupe créé après acceptation. |
+
+Le script SQL créé est `database/migrations/miage_connect_f6.sql`. Il a été exécuté dans MySQL et les trois tables ont été créées.
+
+La table `groupe_travail_membre` utilise une clé primaire composite (`groupe_id`, `etudiant_id`). Les nouvelles tables réutilisent les entités existantes `etudiant` et `matiere` de la base de données.
+
+## 3. Algorithme et règles de sélection des partenaires
+
+La recherche des partenaires s'appuie sur le calcul de compatibilité de F1, avec les pondérations suivantes :
+
+| Critère | Pondération |
+|---|---:|
+| Formation | 30 % |
+| Matières | 40 % |
+| Compétences | 30 % |
+
+Avant de présenter les candidats, le service applique les règles suivantes :
+
+- L'étudiant ne peut pas être proposé à lui-même.
+- Le candidat doit être inscrit à la matière sélectionnée et être actif.
+- Les étudiants de la même université que le demandeur sont exclus.
+- Les candidats doivent disposer d'une formation renseignée.
+- Les résultats sont classés par score de compatibilité décroissant.
+
+L'algorithme de matching de F1 est réutilisé : aucun changement n'a été apporté à `MatchingAlgorithm`.
+
+## 4. Règles métier et cycle de vie des demandes
+
+Le fonctionnement développé suit les étapes suivantes :
+
+1. L'étudiant sélectionne une matière.
+2. Il recherche les partenaires compatibles inscrits dans cette matière.
+3. Il peut envoyer une demande à un partenaire proposé.
+4. Le destinataire peut accepter ou refuser la demande.
+5. En cas d'acceptation, un groupe est créé et les deux étudiants sont enregistrés comme membres.
+6. La demande passe au statut `ACCEPTEE` et conserve l'identifiant du groupe créé.
+
+Les statuts utilisés pour les demandes sont `EN_ATTENTE`, `ACCEPTEE` et `REFUSEE`.
+
+Des contrôles empêchent notamment l'envoi d'une demande à soi-même, l'acceptation ou le refus par une personne autre que le destinataire, ainsi que le traitement d'une demande qui n'est plus en attente.
+
+La création actuellement implémentée à l'acceptation concerne deux étudiants : l'expéditeur et le destinataire. La gestion complète de groupes évolutifs de 2 à 4 membres reste à compléter.
+
+## 5. Développement du backend et de l'API REST
+
+Le backend F6 a été développé en Java avec Spring Boot, Spring Data JPA et Hibernate.
+
+### Nouveaux fichiers créés
+
+| Couche | Fichiers | Rôle |
+|---|---|---|
+| DTO | `DemandeGroupeRequest.java` | Représente les données nécessaires à l'envoi d'une demande. |
+| DTO | `DemandeGroupeResponse.java` | Structure les informations renvoyées au frontend, sans exposer directement les relations JPA. |
+| Entités | `DemandeGroupe.java`, `GroupeTravail.java` | Représentent les demandes et les groupes. |
+| Entités | `GroupeTravailMembre.java`, `GroupeTravailMembreId.java` | Représentent les membres d'un groupe et leur clé composite. |
+| Repositories | `DemandeGroupeRepository.java`, `GroupeTravailRepository.java` | Assurent l'accès aux demandes et aux groupes. |
+| Repository | `GroupeTravailMembreRepository.java` | Assure l'accès aux membres des groupes. |
+| Repository | `CandidatGroupeRepository.java` | Recherche les étudiants inscrits à une matière et actifs. |
+| Services | `ConstitutionGroupeService.java` | Recherche et classe les partenaires compatibles. |
+| Service | `DemandeGroupeService.java` | Gère l'envoi, la consultation, l'acceptation et le refus des demandes. |
+| Contrôleurs | `DemandeGroupeController.java`, `MatiereController.java` | Exposent les opérations de F6 et la liste des matières au frontend. |
+
+### API REST
+
+Les routes utilisées par le frontend sont :
+
+| Méthode | Endpoint | Rôle |
+|---|---|---|
+| `GET` | `/api/v1/matieres` | Récupérer les matières disponibles. |
+| `GET` | `/api/v1/demandes-groupe/partenaires/{etudiantId}/{matiereId}` | Rechercher les partenaires compatibles pour une matière. |
+| `POST` | `/api/v1/demandes-groupe` | Envoyer une demande de collaboration. |
+| `GET` | `/api/v1/demandes-groupe/recues/{etudiantId}` | Consulter les demandes reçues. |
+| `GET` | `/api/v1/demandes-groupe/envoyees/{etudiantId}` | Consulter les demandes envoyées. |
+| `PUT` | `/api/v1/demandes-groupe/{demandeId}/accepter/{etudiantId}` | Accepter une demande et créer le groupe. |
+| `PUT` | `/api/v1/demandes-groupe/{demandeId}/refuser/{etudiantId}` | Refuser une demande. |
+
+Un DTO de réponse a été ajouté afin de retourner des données simples au frontend : identifiants et noms des étudiants, matière, score de compatibilité, statut et date de création. Cela évite de renvoyer directement les entités JPA et leurs relations.
+
+## 6. Développement du frontend
+
+La fonctionnalité a été intégrée à l'application React existante.
+
+Les fichiers existants suivants ont été modifiés :
+
+- `frontend/src/App.jsx` : intégration de la page « Groupes de travail » dans la navigation et ajout du composant `GroupesPage`.
+- `frontend/src/App.css` : ajout des styles propres à l'écran F6.
+- `frontend/src/index.css` : remplacement de la feuille de style globale lors de la mise en place de l'interface.
+
+Aucun fichier React indépendant n'a été créé pour `GroupesPage` : le composant est intégré dans `App.jsx`.
+
+L'interface permet de sélectionner une matière, de rechercher les partenaires, d'afficher les scores de compatibilité, d'envoyer une demande et de consulter les demandes reçues et envoyées. Le destinataire dispose des actions d'acceptation et de refus.
+
+En attendant la mise en place de l'authentification et des profils étudiants, l'identifiant étudiant `1` est utilisé temporairement dans le frontend. L'authentification et les pages de profil sont prévues dans un travail séparé.
+
+## 7. Tests et validation
+
+Les vérifications réalisées à ce stade comprennent :
+
+- Création effective des trois tables F6 dans MySQL à partir du script SQL.
+- Vérification des routes de consultation des demandes reçues et envoyées.
+- Vérification du format JSON de `DemandeGroupeResponse`.
+- Vérification de la recherche de partenaires et de l'envoi d'une demande depuis l'interface.
+- Vérification du fonctionnement de l'envoi après sélection d'une matière.
+- Vérification de la récupération des informations de demande par le frontend après correction du format de réponse.
+
+Les tests automatisés unitaires, les tests d'intégration et une validation complète de tous les scénarios (acceptation, refus, cas limites et gestion de plusieurs membres) restent à réaliser. La compilation finale après les dernières modifications doit également être confirmée.
+
+## 8. Réutilisation et modifications de l'existant
+
+F6 s'appuie sur plusieurs éléments déjà présents dans le projet :
+
+| Fichier ou élément existant | Utilisation dans F6 |
+|---|---|
+| `MatchingAlgorithm.java` | Réutilisé pour calculer le score de compatibilité ; son code n'a pas été modifié. |
+| `MatchingResult.java` | Réutilisé pour transporter les résultats de matching. |
+| `EtudiantRepository.java` | Réutilisé pour retrouver les étudiants. |
+| `MatiereRepository.java` | Réutilisé pour retrouver les matières. |
+| Entités `Etudiant` et `Matiere` | Réutilisées comme références dans les nouvelles entités F6. |
+| `App.jsx` | Fichier existant modifié pour intégrer F6 à la navigation et à l'interface. |
+| `App.css` | Fichier existant modifié pour ajouter la présentation de F6. |
+| `index.css` | Fichier existant remplacé lors de la mise en place du style global. |
+
+Les fichiers et scripts développés par les autres membres pour leurs propres fonctionnalités ne sont pas inclus dans cette liste.
+
+## 9. État d'avancement de F6
+
+| Élément | État |
+|---|---|
+| Modélisation des données F6 | Réalisée |
+| Script SQL `miage_connect_f6.sql` | Créé et exécuté dans MySQL |
+| Entités JPA F6 | Créées |
+| Repositories F6 | Créés |
+| Recherche et classement des partenaires | Implémentés avec réutilisation de F1 |
+| Envoi et consultation des demandes | Implémentés et vérifiés manuellement |
+| Acceptation et refus des demandes | Implémentés ; validation complète à poursuivre |
+| Création d'un groupe de deux membres à l'acceptation | Implémentée |
+| DTO de réponse | Créé et vérifié |
+| API REST F6 | Implémentée et vérifiée manuellement sur certains endpoints |
+| Interface React F6 | Intégrée dans l'application |
+| Tests unitaires automatisés | À réaliser |
+| Tests d'intégration et scénarios complets | À réaliser |
+| Gestion de groupes de 2 à 4 membres | À compléter |
+| Authentification et profils étudiants | Prévus dans un travail séparé |
+
+La fonctionnalité F6 dispose d'une première implémentation reliant la base de données, le backend, l'API REST et le frontend. Elle permet de rechercher des partenaires, d'envoyer des demandes et de gérer leur réponse. Les prochaines étapes portent sur les tests automatisés, la validation complète du cycle d'acceptation et de refus, ainsi que la gestion de groupes pouvant accueillir jusqu'à quatre étudiants.
