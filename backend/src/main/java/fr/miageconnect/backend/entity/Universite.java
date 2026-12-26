@@ -1,4 +1,3 @@
-
 package fr.miageconnect.backend.entity;
 
 import jakarta.persistence.*;
@@ -20,11 +19,9 @@ public class Universite {
     @Column(length = 100)
     private String pays = "France";
 
-    // Constructeurs
     public Universite() {
     }
 
-    // Getters et setters
     public Long getId() {
         return id;
     }
