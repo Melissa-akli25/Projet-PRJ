@@ -3,6 +3,7 @@ import './App.css'
 
 import EquivalencePage from './equivalence/EquivalencePage'
 import EspaceTravail from './pages/EspaceTravail'
+import RessourcesPage from './ressources/RessourcesPage'
 
 const navigation = [
   { id: 'dashboard', label: 'Tableau de bord', icon: '⌂' },
